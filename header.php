@@ -20,9 +20,8 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-
 <!-- Barre de progression de lecture -->
-<div class="tg-reading-progress-bar" id="tg-reading-bar"></div>
+<div class="reading-progress-bar" id="prog"></div>
 
 <header class="site-header" id="site-header">
   

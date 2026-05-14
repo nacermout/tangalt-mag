@@ -2,11 +2,11 @@
  * Tangalt Magazine — Styles Spécifiques Grand Entretien V2
  * -------------------------------------------------------
  * Ces styles ne s'appliquent qu'au template single-grand-entretien.php.
- * Respecte scrupuleusement le layout validé dans le HTML V2 et le scoping tg-.
+ * Respecte scrupuleusement le layout validé dans le HTML V2.
  */
 
-/* Barre de progression fixe officielle (Section 4.1) */
-#tg-reading-bar {
+/* Barre de progression fixe */
+#prog {
   position: fixed;
   top: 0;
   left: 0;
@@ -18,13 +18,13 @@
 }
 
 /* --- Hero Section --- */
-.tg-entretien-v2 .tg-entretien-hero {
+.entretien-v2 .hero {
   max-width: 1100px;
   margin: 0 auto;
   padding: 4rem 2rem 0;
 }
 
-.tg-entretien-v2 .tg-entretien-badge-cat {
+.entretien-v2 .badge-cat {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
@@ -38,14 +38,14 @@
   border-radius: 0; /* Strict zero-radius per spec */
   margin-bottom: 1.8rem;
 }
-.tg-entretien-v2 .tg-entretien-badge-cat::before {
+.entretien-v2 .badge-cat::before {
   content: '';
   width: 18px;
   height: 1px;
   background: var(--flame);
 }
 
-.tg-entretien-v2 .tg-entretien-iname {
+.entretien-v2 .iname {
   font-family: 'EB Garamond', serif;
   font-size: clamp(2.8rem, 5vw, 4.4rem);
   font-weight: 800;
@@ -55,7 +55,7 @@
   margin-bottom: .35rem;
 }
 
-.tg-entretien-v2 .tg-entretien-isub {
+.entretien-v2 .isub {
   font-family: 'Fira Sans', sans-serif;
   font-size: .78rem;
   font-weight: 300;
@@ -66,7 +66,7 @@
 }
 
 /* --- Intro Grid --- */
-.tg-entretien-v2 .tg-entretien-igrid {
+.entretien-v2 .igrid {
   display: grid;
   grid-template-columns: 260px 1fr;
   gap: 3.5rem;
@@ -75,7 +75,7 @@
   border-bottom: 1px solid var(--border);
 }
 
-.tg-entretien-v2 .tg-entretien-pframe {
+.entretien-v2 .pframe {
   width: 260px;
   aspect-ratio: 3/4;
   background: var(--card);
@@ -84,14 +84,14 @@
   position: relative;
 }
 
-.tg-entretien-v2 .tg-entretien-pframe img {
+.entretien-v2 .pframe img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.tg-entretien-v2 .tg-entretien-pph {
+.entretien-v2 .pph {
   width: 100%;
   height: 100%;
   display: flex;
@@ -102,7 +102,7 @@
   background: linear-gradient(160deg, var(--card) 0%, var(--surface) 60%, var(--bg) 100%);
 }
 
-.tg-entretien-v2 .tg-entretien-pini {
+.entretien-v2 .pini {
   font-family: 'EB Garamond', serif;
   font-size: 4rem;
   font-weight: 600;
@@ -112,7 +112,7 @@
 }
 
 /* Motif géométrique en overlay */
-.tg-entretien-v2 .tg-entretien-pframe::after {
+.entretien-v2 .pframe::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -124,7 +124,7 @@
               repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(255,117,24,.06) 4px, rgba(255,117,24,.06) 5px);
 }
 
-.tg-entretien-v2 .tg-entretien-pcap {
+.entretien-v2 .pcap {
   font-family: 'Fira Sans', sans-serif;
   font-size: .63rem;
   color: var(--ink-faint);
@@ -134,11 +134,11 @@
   padding-left: .7rem;
 }
 
-.tg-entretien-v2 .tg-entretien-iright {
+.entretien-v2 .iright {
   padding-top: .4rem;
 }
 
-.tg-entretien-v2 .tg-entretien-chapo {
+.entretien-v2 .chapo {
   font-family: 'EB Garamond', serif;
   font-size: 1.28rem;
   font-style: italic;
@@ -149,7 +149,7 @@
   border-bottom: 1px solid var(--border);
 }
 
-.tg-entretien-v2 .tg-entretien-bio-box {
+.entretien-v2 .bio-box {
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 2px solid var(--flame);
@@ -157,7 +157,7 @@
   margin-bottom: 1.8rem;
 }
 
-.tg-entretien-v2 .tg-entretien-biolbl {
+.entretien-v2 .biolbl {
   font-family: 'Fira Sans', sans-serif;
   font-size: .56rem;
   letter-spacing: .2em;
@@ -167,7 +167,7 @@
   font-weight: 600;
 }
 
-.tg-entretien-v2 .tg-entretien-biotxt {
+.entretien-v2 .biotxt {
   font-family: 'Fira Sans', sans-serif;
   font-size: .82rem;
   line-height: 1.65;
@@ -175,7 +175,7 @@
   font-weight: 400;
 }
 
-.tg-entretien-v2 .tg-entretien-meta-line {
+.entretien-v2 .meta-line {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -184,19 +184,19 @@
   color: var(--ink-dim);
 }
 
-.tg-entretien-v2 .tg-entretien-meta-line .tg-entretien-by {
+.entretien-v2 .meta-line .by {
   color: var(--ink);
   font-weight: 500;
 }
 
 /* --- Corps Entretien --- */
-.tg-entretien-v2 .tg-entretien-body-content {
+.entretien-v2 .body-content {
   max-width: 780px;
   margin: 0 auto;
   padding: 3rem 2rem 5rem;
 }
 
-.tg-entretien-v2 .tg-entretien-itiit {
+.entretien-v2 .itiit {
   font-family: 'Fira Sans', sans-serif;
   font-size: .6rem;
   letter-spacing: .24em;
@@ -209,7 +209,7 @@
   font-weight: 600;
 }
 
-.tg-entretien-v2 .tg-entretien-itiit::after {
+.entretien-v2 .itiit::after {
   content: '';
   flex: 1;
   height: 1px;
@@ -217,18 +217,18 @@
 }
 
 /* Structures Questions/Réponses Flex */
-.tg-entretien-v2 .tg-entretien-qr-group {
+.entretien-v2 .qr-group {
   margin-bottom: 1.4rem;
 }
 
-.tg-entretien-v2 .tg-entretien-q-row {
+.entretien-v2 .q-row {
   display: flex;
   gap: .9rem;
   margin-bottom: .45rem;
   align-items: baseline;
 }
 
-.tg-entretien-v2 .tg-entretien-qm {
+.entretien-v2 .qm {
   font-family: 'EB Garamond', serif;
   font-size: 1.2rem;
   font-weight: 700;
@@ -239,7 +239,7 @@
   text-align: right;
 }
 
-.tg-entretien-v2 .tg-entretien-qt {
+.entretien-v2 .qt {
   font-family: 'EB Garamond', serif;
   font-size: 1.05rem;
   font-style: italic;
@@ -248,13 +248,13 @@
   color: var(--ink);
 }
 
-.tg-entretien-v2 .tg-entretien-r-row {
+.entretien-v2 .r-row {
   display: flex;
   gap: .9rem;
   align-items: baseline;
 }
 
-.tg-entretien-v2 .tg-entretien-rm {
+.entretien-v2 .rm {
   font-family: 'EB Garamond', serif;
   font-size: 1.2rem;
   font-weight: 700;
@@ -266,25 +266,25 @@
   text-align: right;
 }
 
-.tg-entretien-v2 .tg-entretien-rt {
+.entretien-v2 .rt {
   font-family: 'EB Garamond', serif;
   font-size: 1.05rem;
   line-height: 1.72;
   color: var(--ink);
 }
 
-.tg-entretien-v2 .tg-entretien-rt p + p {
+.entretien-v2 .rt p + p {
   margin-top: .5rem;
 }
 
 /* Tamazight Inline Stylisée */
-.tg-entretien-v2 .tg-entretien-rt .tam, .tg-entretien-v2 .tam-word {
+.entretien-v2 .rt .tam, .entretien-v2 .tam-word {
   color: var(--tam-light);
   font-style: italic;
 }
 
 /* --- Exergues V2 Pixel-Perfect --- */
-.tg-entretien-v2 .tg-entretien-exergue-card {
+.entretien-v2 .exergue-card {
   width: 210px;
   background: var(--card);
   border: 1px solid var(--border);
@@ -293,7 +293,7 @@
   position: relative;
 }
 
-.tg-entretien-v2 .tg-entretien-exergue-card::before {
+.entretien-v2 .exergue-card::before {
   content: '\201C';
   font-family: 'EB Garamond', serif;
   font-size: 3rem;
@@ -305,7 +305,7 @@
   left: .6rem;
 }
 
-.tg-entretien-v2 .tg-entretien-exergue-card p {
+.entretien-v2 .exergue-card p {
   font-family: 'EB Garamond', serif;
   font-size: 1.0rem;
   font-style: italic;
@@ -316,7 +316,7 @@
   margin: 0;
 }
 
-.tg-entretien-v2 .tg-entretien-exergue-card cite {
+.entretien-v2 .exergue-card cite {
   display: block;
   font-family: 'Fira Sans', sans-serif;
   font-size: .56rem;
@@ -327,39 +327,39 @@
   font-style: normal;
 }
 
-.tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-left {
+.entretien-v2 .exergue-card.pos-left {
   float: left;
   margin: .2rem 1.6rem .8rem 0;
 }
 
-.tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-right {
+.entretien-v2 .exergue-card.pos-right {
   float: right;
   margin: .2rem 0 .8rem 1.6rem;
 }
 
-.tg-entretien-v2 .tg-clearfix::after {
+.entretien-v2 .clearfix::after {
   content: '';
   display: table;
   clear: both;
 }
 
 /* Séparateur de fin */
-.tg-entretien-v2 .tg-entretien-sep-end {
+.entretien-v2 .sep-end {
   display: flex;
   align-items: center;
   gap: 1rem;
   margin: 2.5rem 0;
 }
 
-.tg-entretien-v2 .tg-entretien-sep-end::before,
-.tg-entretien-v2 .tg-entretien-sep-end::after {
+.entretien-v2 .sep-end::before,
+.entretien-v2 .sep-end::after {
   content: '';
   flex: 1;
   height: 1px;
   background: var(--border);
 }
 
-.tg-entretien-v2 .tg-entretien-sep-end span {
+.entretien-v2 .sep-end span {
   font-family: 'EB Garamond', serif;
   font-size: 1.4rem;
   color: var(--flame);
@@ -367,7 +367,7 @@
 }
 
 /* --- Pied d'Article Signé --- */
-.tg-entretien-v2 .tg-entretien-ft-sign {
+.entretien-v2 .ft-sign {
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 2px solid var(--ember);
@@ -379,13 +379,13 @@
   margin-top: 2rem;
 }
 
-.tg-entretien-v2 .tg-entretien-fti-sign {
+.entretien-v2 .fti-sign {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.tg-entretien-v2 .tg-entretien-av-sign {
+.entretien-v2 .av-sign {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -396,14 +396,14 @@
   flex-shrink: 0;
 }
 
-.tg-entretien-v2 .tg-entretien-av-sign span {
+.entretien-v2 .av-sign span {
   font-family: 'EB Garamond', serif;
   font-size: 1rem;
   font-weight: 700;
   color: #FFF;
 }
 
-.tg-entretien-v2 .tg-entretien-ftn-sign {
+.entretien-v2 .ftn-sign {
   font-family: 'Fira Sans', sans-serif;
   font-size: .82rem;
   font-weight: 500;
@@ -411,7 +411,7 @@
   margin: 0;
 }
 
-.tg-entretien-v2 .tg-entretien-ftr-sign {
+.entretien-v2 .ftr-sign {
   font-family: 'Fira Sans', sans-serif;
   font-size: .63rem;
   color: var(--ink-dim);
@@ -420,7 +420,7 @@
 }
 
 /* --- Bouton Back to Top --- */
-#tg-entretien-top-btn {
+#topb-v2 {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
@@ -439,31 +439,31 @@
   z-index: 900;
 }
 
-#tg-entretien-top-btn.on {
+#topb-v2.on {
   opacity: 1;
   visibility: visible;
 }
 
 /* --- Media Queries Responsive --- */
 @media (max-width: 768px) {
-  .tg-entretien-v2 .tg-entretien-igrid {
+  .entretien-v2 .igrid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
   
-  .tg-entretien-v2 .tg-entretien-pframe {
+  .entretien-v2 .pframe {
     width: 100%;
     aspect-ratio: 4/3;
   }
 
-  .tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-left,
-  .tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-right {
+  .entretien-v2 .exergue-card.pos-left,
+  .entretien-v2 .exergue-card.pos-right {
     float: none;
     width: 100%;
     margin: 1.5rem 0;
   }
   
-  .tg-entretien-v2 .tg-entretien-ft-sign {
+  .entretien-v2 .ft-sign {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;

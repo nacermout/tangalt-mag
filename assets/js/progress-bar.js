@@ -6,7 +6,7 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function() {
-    var bar = document.querySelector('.tg-reading-progress-bar');
+    var bar = document.querySelector('.reading-progress-bar');
     if (!bar) return;
 
     // Calculer la progression de lecture au scroll

@@ -485,7 +485,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ── Barre de progression ── */
-.tg-reading-progress-bar {
+.reading-progress-bar {
   position: fixed; top: 0; left: 0; z-index: 500;
   height: 2px; width: 0%;
   background: linear-gradient(90deg, var(--flame), var(--ember));

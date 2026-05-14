@@ -6,30 +6,24 @@
  */
 
 :root {
-  /* Fonds — Spec Mai 2026 */
-  --surface:      #faf8f5;   /* fond global */
-  --bg:           #faf8f5;   /* alias fallback */
-  --card:         #f4efe7;   /* fond encadrés */
+  /* Fonds */
+  --bg:           #F7F3EF;   /* Papier d'art — fond principal */
+  --surface:      #EFE7DC;   /* Surface légère */
+  --card:         #E8DDD4;   /* Carte, bloc */
   --header-bg:    #1A1410;   /* Fond sombre constant pour le header */
 
   /* Bordures */
-  --border:       #ddd0be;   /* bordures standard */
-  --border-light: #ede4d6;   /* bordures légères */
+  --border:       #D5C9BC;
+  --border-light: #E8DDD4;
 
   /* Texte */
-  --cream:        #f0ebe3;   /* titres clairs (mode sombre) */
-  --ink:          #2a1f14;   /* corps de texte */
-  --ink-dim:      #6b5a47;   /* texte secondaire */
-  --ink-faint:    #968574;   /* Métadonnées */
+  --ink:          #1A1410;   /* Noir noble et chaleureux */
+  --ink-dim:      #6B5744;   /* Texte atténué */
+  --ink-faint:    #A8917E;   /* Métadonnées */
 
   /* Couleurs principales */
   --flame:        #FF7518;   /* Orange flamme — accents primaires */
   --ember:        #BF5700;   /* Ocre braise — survol, secondaire */
-
-  /* Filets (Section 2.3) */
-  --rule-primary: linear-gradient(to right, #FF7518, #BF5700 60%, transparent);
-  --rule-thin:    linear-gradient(to right, #BF5700 40%, transparent);
-  --rule-neutral: linear-gradient(to right, #ddd0be 60%, transparent);
 
   /* Tamazight */
   --tam:          #8B6914;   /* Ocre tamazight (mode clair) */

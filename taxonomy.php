@@ -79,8 +79,8 @@ if ($term && isset($term->slug)) {
       font-size: 0.82rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--tam-light);
-      border: 1px solid var(--tam-pale);
+      color: #C8A052; /* var(--tam-light) */
+      border: 1px solid rgba(200, 160, 82, 0.45);
       padding: 0.5rem 1.5rem;
       margin-bottom: 1rem;
       font-weight: 700;
@@ -90,7 +90,7 @@ if ($term && isset($term->slug)) {
       content: '';
       width: 18px;
       height: 1px;
-      background: var(--tam-light);
+      background: #C8A052;
     }
 
     .lux-titre {
@@ -98,12 +98,12 @@ if ($term && isset($term->slug)) {
       font-size: clamp(2.8rem, 6vw, 5rem);
       font-weight: 800;
       line-height: .95;
-      color: var(--ink);
+      color: #FFFFFF;
       margin-bottom: .6rem;
       letter-spacing: -.02em;
     }
     .lux-titre em {
-      color: var(--tam-light);
+      color: #C8A052;
       font-style: normal;
       display: block;
       font-weight: 400;
@@ -116,7 +116,7 @@ if ($term && isset($term->slug)) {
       font-family: 'EB Garamond', serif;
       font-size: 1.2rem;
       font-style: italic;
-      color: var(--ink-dim);
+      color: rgba(255, 255, 255, 0.5);
       max-width: 680px;
       line-height: 1.7;
       margin: 1rem 0 1.8rem;
@@ -128,7 +128,7 @@ if ($term && isset($term->slug)) {
       gap: 3rem;
       flex-wrap: wrap;
       padding-top: 2.2rem;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid rgba(200, 160, 82, .15);
     }
     
     .lux-stat-item {
@@ -139,7 +139,7 @@ if ($term && isset($term->slug)) {
       font-family: 'EB Garamond', serif;
       font-size: 3rem;
       font-weight: 700;
-      color: var(--tam-light);
+      color: #C8A052;
       line-height: 1;
     }
     .lux-stat-label {
@@ -147,7 +147,7 @@ if ($term && isset($term->slug)) {
       font-size: .58rem;
       letter-spacing: .14em;
       text-transform: uppercase;
-      color: var(--ink-faint);
+      color: rgba(255, 255, 255, .3);
       margin-top: .3rem;
     }
 

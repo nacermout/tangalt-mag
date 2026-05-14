@@ -317,14 +317,16 @@ add_filter('excerpt_more', function() {
  * Enregistrement de 'genre', 'variante' et 'pays'
  */
 function tangalt_register_taxonomies() {
-    // 1. Genre éditorial (non-hiérarchique comme demandé Section 5.1)
+    // Genre éditorial
     register_taxonomy('genre', 'post', array(
-        'hierarchical'      => false,
+        'hierarchical'      => true,
         'labels'            => array(
             'name'              => _x('Genres éditoriaux', 'taxonomy general name', 'tangalt-mag'),
             'singular_name'     => _x('Genre éditorial', 'taxonomy singular name', 'tangalt-mag'),
             'search_items'      => __('Rechercher des genres', 'tangalt-mag'),
             'all_items'         => __('Tous les genres', 'tangalt-mag'),
+            'parent_item'       => __('Genre parent', 'tangalt-mag'),
+            'parent_item_colon' => __('Genre parent :', 'tangalt-mag'),
             'edit_item'         => __('Modifier le genre', 'tangalt-mag'),
             'update_item'       => __('Mettre à jour le genre', 'tangalt-mag'),
             'add_new_item'      => __('Ajouter un nouveau genre', 'tangalt-mag'),
@@ -338,40 +340,39 @@ function tangalt_register_taxonomies() {
         'show_in_rest'      => true,
     ));
 
-    // 2. Étiquettes (Taxonomie secondaire personnalisée — Section 5.2)
-    register_taxonomy('etiquette', 'post', array(
+    // Variante tamazight
+    register_taxonomy('variante', 'post', array(
         'hierarchical'      => false,
         'labels'            => array(
-            'name'              => _x('Étiquettes', 'taxonomy general name', 'tangalt-mag'),
-            'singular_name'     => _x('Étiquette', 'taxonomy singular name', 'tangalt-mag'),
-            'search_items'      => __('Rechercher des étiquettes', 'tangalt-mag'),
-            'all_items'         => __('Toutes les étiquettes', 'tangalt-mag'),
-            'edit_item'         => __('Modifier l\'étiquette', 'tangalt-mag'),
-            'update_item'       => __('Mettre à jour l\'étiquette', 'tangalt-mag'),
-            'add_new_item'      => __('Ajouter une nouvelle étiquette', 'tangalt-mag'),
-            'new_item_name'     => __('Nom de l\'étiquette', 'tangalt-mag'),
-            'menu_name'         => __('Étiquettes', 'tangalt-mag'),
+            'name'              => _x('Variantes tamazight', 'taxonomy general name', 'tangalt-mag'),
+            'singular_name'     => _x('Variante tamazight', 'taxonomy singular name', 'tangalt-mag'),
+            'search_items'      => __('Rechercher des variantes', 'tangalt-mag'),
+            'all_items'         => __('Toutes les variantes', 'tangalt-mag'),
+            'edit_item'         => __('Modifier la variante', 'tangalt-mag'),
+            'update_item'       => __('Mettre à jour la variante', 'tangalt-mag'),
+            'add_new_item'      => __('Ajouter une nouvelle variante', 'tangalt-mag'),
+            'menu_name'         => __('Variantes tamazight', 'tangalt-mag'),
         ),
         'show_ui'           => true,
         'show_admin_column' => true,
         'query_var'         => true,
-        'rewrite'           => array('slug' => 'etiquette'),
+        'rewrite'           => array('slug' => 'variante'),
         'show_in_rest'      => true,
     ));
 
-    // 3. Auteur Invité (Section 5.3)
+    // Auteurs et Contributeurs (Remplace les comptes utilisateurs WordPress)
     register_taxonomy('auteur_invite', 'post', array(
         'hierarchical'      => false,
         'labels'            => array(
-            'name'              => _x('Auteurs invités', 'taxonomy general name', 'tangalt-mag'),
-            'singular_name'     => _x('Auteur invité', 'taxonomy singular name', 'tangalt-mag'),
+            'name'              => _x('Auteurs & Contributeurs', 'taxonomy general name', 'tangalt-mag'),
+            'singular_name'     => _x('Auteur', 'taxonomy singular name', 'tangalt-mag'),
             'search_items'      => __('Rechercher des auteurs', 'tangalt-mag'),
             'all_items'         => __('Tous les auteurs', 'tangalt-mag'),
             'edit_item'         => __('Modifier l\'auteur', 'tangalt-mag'),
             'update_item'       => __('Mettre à jour l\'auteur', 'tangalt-mag'),
-            'add_new_item'      => __('Ajouter un nouvel auteur', 'tangalt-mag'),
+            'add_new_item'      => __('Ajouter un auteur', 'tangalt-mag'),
             'new_item_name'     => __('Nom de l\'auteur', 'tangalt-mag'),
-            'menu_name'         => __('Auteurs invités', 'tangalt-mag'),
+            'menu_name'         => __('Auteurs', 'tangalt-mag'),
         ),
         'show_ui'           => true,
         'show_admin_column' => true,
@@ -380,19 +381,63 @@ function tangalt_register_taxonomies() {
         'show_in_rest'      => true,
     ));
 
-
-    // 4. Numéro (Taxonomie chronologique — Section 8 Simulation)
-    register_taxonomy('numero', 'post', array(
+    // Pays / Région d'origine ou de d'étude
+    register_taxonomy('pays', 'post', array(
         'hierarchical'      => false,
         'labels'            => array(
-            'name'              => _x('Numéros', 'taxonomy general name', 'tangalt-mag'),
-            'singular_name'     => _x('Numéro', 'taxonomy singular name', 'tangalt-mag'),
-            'menu_name'         => __('Numéros', 'tangalt-mag'),
+            'name'              => _x('Pays / Régions', 'taxonomy general name', 'tangalt-mag'),
+            'singular_name'     => _x('Pays / Région', 'taxonomy singular name', 'tangalt-mag'),
+            'search_items'      => __('Rechercher des pays', 'tangalt-mag'),
+            'all_items'         => __('Tous les pays', 'tangalt-mag'),
+            'edit_item'         => __('Modifier le pays', 'tangalt-mag'),
+            'update_item'       => __('Mettre à jour le pays', 'tangalt-mag'),
+            'add_new_item'      => __('Ajouter un nouveau pays', 'tangalt-mag'),
+            'menu_name'         => __('Pays / Régions', 'tangalt-mag'),
         ),
         'show_ui'           => true,
         'show_admin_column' => true,
         'query_var'         => true,
+        'rewrite'           => array('slug' => 'pays'),
+        'show_in_rest'      => true,
+    ));
+
+    // 5. TAXONOMIE STRUCTURELLE : Numéro Éditorial
+    register_taxonomy('numero', 'post', array(
+        'labels' => array(
+            'name'              => _x('Numéros', 'taxonomy general name', 'tangalt-mag'),
+            'singular_name'     => _x('Numéro', 'taxonomy singular name', 'tangalt-mag'),
+            'search_items'      => __('Rechercher des numéros', 'tangalt-mag'),
+            'all_items'         => __('Tous les numéros', 'tangalt-mag'),
+            'edit_item'         => __('Modifier le numéro', 'tangalt-mag'),
+            'update_item'       => __('Mettre à jour le numéro', 'tangalt-mag'),
+            'add_new_item'      => __('Ajouter un nouveau numéro', 'tangalt-mag'),
+            'menu_name'         => __('Numéros / Éditions', 'tangalt-mag'),
+        ),
+        'hierarchical'      => false,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'query_var'         => true,
         'rewrite'           => array('slug' => 'numero'),
+        'show_in_rest'      => true,
+    ));
+
+    // 6. TAXONOMIE STRUCTURELLE : Dossiers Thématiques
+    register_taxonomy('dossier_thematique', 'post', array(
+        'labels' => array(
+            'name'              => _x('Dossiers', 'taxonomy general name', 'tangalt-mag'),
+            'singular_name'     => _x('Dossier', 'taxonomy singular name', 'tangalt-mag'),
+            'search_items'      => __('Rechercher des dossiers', 'tangalt-mag'),
+            'all_items'         => __('Tous les dossiers', 'tangalt-mag'),
+            'edit_item'         => __('Modifier le dossier', 'tangalt-mag'),
+            'update_item'       => __('Mettre à jour le dossier', 'tangalt-mag'),
+            'add_new_item'      => __('Ajouter un nouveau dossier', 'tangalt-mag'),
+            'menu_name'         => __('Dossiers Collections', 'tangalt-mag'),
+        ),
+        'hierarchical'      => false,
+        'show_ui'           => true,
+        'show_admin_column' => true,
+        'query_var'         => true,
+        'rewrite'           => array('slug' => 'dossier-collection'),
         'show_in_rest'      => true,
     ));
     
@@ -404,19 +449,18 @@ function tangalt_register_taxonomies() {
     // Alias spécifiques menus utilisateur
     add_rewrite_rule('^presentation-de-livre/?$', 'index.php?genre=livre', 'top');
 
-    // Règle pour les archives chronologiques par semaine (Section 9)
-    add_rewrite_rule('^archives/semaine/([0-9]{4})/([0-9]{1,2})/?$', 'index.php?year=$matches[1]&w=$matches[2]', 'top');
-
-    // 2. Règles de réécriture pour les archives de BASE de taxonomie (ex: /genre/, /auteur/, /etiquette/)
+    // 2. NOUVEAU : Règles de réécriture pour les archives de BASE de taxonomie (ex: /genre/, /pays/)
     add_rewrite_rule('^genre/?$', 'index.php?tangalt_tax_base=genre', 'top');
+    add_rewrite_rule('^pays/?$', 'index.php?tangalt_tax_base=pays', 'top');
+    add_rewrite_rule('^variante/?$', 'index.php?tangalt_tax_base=variante', 'top');
     add_rewrite_rule('^auteur/?$', 'index.php?tangalt_tax_base=auteur_invite', 'top');
-    add_rewrite_rule('^etiquette/?$', 'index.php?tangalt_tax_base=etiquette', 'top');
+    add_rewrite_rule('^dossier/?$', 'index.php?tangalt_tax_base=dossier_thematique', 'top');
     add_rewrite_rule('^numero/?$', 'index.php?tangalt_tax_base=numero', 'top');
 
-    // Unification Finale Architecture : Flush des permaliens une fois après modif (v12 Spec)
-    if (get_option('tangalt_permalinks_flushed_v12') !== 'yes') {
+    // Unification Finale Architecture : Flush des permaliens une fois après modif
+    if (get_option('tangalt_permalinks_flushed_v11') !== 'yes') {
         flush_rewrite_rules(false);
-        update_option('tangalt_permalinks_flushed_v12', 'yes');
+        update_option('tangalt_permalinks_flushed_v11', 'yes');
     }
 }
 add_action('init', 'tangalt_register_taxonomies');
@@ -445,7 +489,6 @@ add_filter('template_include', 'tangalt_taxonomy_base_template');
  * ── CUSTOM POST TYPE ÉVÉNEMENT (AGENDA) ──
  */
 function tangalt_register_cpts() {
-    // 1. Événement (Agenda)
     register_post_type('evenement', array(
         'labels'             => array(
             'name'               => _x('Événements', 'post type general name', 'tangalt-mag'),
@@ -474,38 +517,6 @@ function tangalt_register_cpts() {
         'menu_position'      => 5,
         'menu_icon'          => 'dashicons-calendar-alt',
         'supports'           => array('title', 'editor', 'thumbnail', 'custom-fields'),
-        'show_in_rest'       => true,
-    ));
-
-    // 2. Dossier (Requis Section 4)
-    register_post_type('dossier', array(
-        'labels'             => array(
-            'name'               => _x('Dossiers', 'post type general name', 'tangalt-mag'),
-            'singular_name'      => _x('Dossier', 'post type singular name', 'tangalt-mag'),
-            'menu_name'          => _x('Dossiers', 'admin menu', 'tangalt-mag'),
-            'name_admin_bar'     => _x('Dossier', 'add new on admin bar', 'tangalt-mag'),
-            'add_new'            => _x('Ajouter un dossier', 'dossier', 'tangalt-mag'),
-            'add_new_item'       => __('Ajouter un nouveau dossier', 'tangalt-mag'),
-            'new_item'           => __('Nouveau dossier', 'tangalt-mag'),
-            'edit_item'          => __('Modifier le dossier', 'tangalt-mag'),
-            'view_item'          => __('Voir le dossier', 'tangalt-mag'),
-            'all_items'          => __('Tous les dossiers', 'tangalt-mag'),
-            'search_items'       => __('Rechercher des dossiers', 'tangalt-mag'),
-            'not_found'          => __('Aucun dossier trouvé', 'tangalt-mag'),
-            'not_found_in_trash' => __('Aucun dossier trouvé dans la corbeille', 'tangalt-mag'),
-        ),
-        'public'             => true,
-        'publicly_queryable' => true,
-        'show_ui'            => true,
-        'show_in_menu'       => true,
-        'query_var'          => true,
-        'rewrite'            => array('slug' => 'dossier'),
-        'capability_type'    => 'post',
-        'has_archive'        => true,
-        'hierarchical'       => false,
-        'menu_position'      => 6,
-        'menu_icon'          => 'dashicons-portfolio',
-        'supports'           => array('title', 'editor', 'thumbnail', 'excerpt'),
         'show_in_rest'       => true,
     ));
 }
@@ -767,15 +778,15 @@ function tangalt_register_acf_fields() {
         return;
     }
 
-    // 1. Groupe : Surtitre (Section 6.1)
+    // 0. Groupe : Surtitre d'article (Dédié à la position haute)
     acf_add_local_field_group( array(
-        'key' => 'group_tg_surtitre',
-        'title' => 'Tangalt — Surtitre',
+        'key' => 'group_tangalt_kicker',
+        'title' => 'Surtitre',
         'fields' => array(
             array(
-                'key' => 'field_tg_surtitre',
-                'label' => 'Surtitre',
-                'name' => 'tg_surtitre',
+                'key' => 'field_tangalt_article_surtitre',
+                'label' => 'Surtitre de l\'article',
+                'name' => 'article_surtitre',
                 'type' => 'text',
                 'placeholder' => 'Ex: Mohammed Dib',
             ),
@@ -791,6 +802,7 @@ function tangalt_register_acf_fields() {
         ),
         'position' => 'acf_after_title',
         'style' => 'seamless',
+        'label_placement' => 'top',
     ) );
 
     // 1. Groupe : tangalt_article_meta
@@ -1054,61 +1066,66 @@ function tangalt_register_acf_fields() {
         ),
     ) );
 
-    // 2. Groupe : Critique littéraire (Section 6.2)
+    // 4. Groupe : tangalt_critique
     acf_add_local_field_group( array(
-        'key' => 'group_tg_critique',
-        'title' => 'Tangalt — Critique Littéraire (Détails de l\'œuvre)',
+        'key' => 'group_tangalt_critique',
+        'title' => 'Tangalt — Critique Littéraire',
         'fields' => array(
             array(
-                'key' => 'field_tg_crit_livre_titre',
-                'label' => 'Titre de l\'œuvre',
-                'name' => 'tg_crit_livre_titre',
+                'key' => 'field_tangalt_critique_tab_general',
+                'label' => 'Infos Générales',
+                'type' => 'tab',
+            ),
+            array(
+                'key' => 'field_tangalt_critique_auteur',
+                'label' => 'Auteur de l\'œuvre (Commun à tous)',
+                'name' => 'oeuvre_auteur',
                 'type' => 'text',
+                'wrapper' => array('width' => '100'),
+                'instructions' => 'Le nom de l\'auteur qui sera affiché tout en haut.',
             ),
             array(
-                'key' => 'field_tg_crit_livre_auteur',
-                'label' => 'Auteur(e) de l\'œuvre',
-                'name' => 'tg_crit_livre_auteur',
-                'type' => 'text',
+                'key' => 'field_tangalt_critique_tab_biblio',
+                'label' => 'Bibliographie & Livres',
+                'type' => 'tab',
             ),
             array(
-                'key' => 'field_tg_crit_livre_editeur',
-                'label' => 'Éditeur',
-                'name' => 'tg_crit_livre_editeur',
-                'type' => 'text',
+                'key' => 'field_tangalt_repeater_bridge',
+                'label' => 'Ses Œuvres (Répéteur Illimité)',
+                'name' => 'bibliographie_repeater', // Doit correspondre au nom de l'action add_action !
+                'type' => 'message',
+                'message' => 'Chargement du module répéteur...', // Sera écrasé par le hook render_field
+                'new_lines' => '',
+                'esc_html' => 0,
+            ),
+
+            array(
+                'key' => 'field_tangalt_critique_tab_verdict',
+                'label' => 'Le Verdict',
+                'type' => 'tab',
             ),
             array(
-                'key' => 'field_tg_crit_livre_annee',
-                'label' => 'Année d\'édition',
-                'name' => 'tg_crit_livre_annee',
-                'type' => 'number',
+                'key' => 'field_tangalt_critique_verdict',
+                'label' => 'Le Verdict de la rédaction',
+                'name' => 'verdict',
+                'type' => 'textarea',
+                'rows' => 3,
             ),
             array(
-                'key' => 'field_tg_crit_livre_pages',
-                'label' => 'Nombre de pages',
-                'name' => 'tg_crit_livre_pages',
-                'type' => 'number',
-            ),
-            array(
-                'key' => 'field_tg_crit_livre_isbn',
-                'label' => 'ISBN',
-                'name' => 'tg_crit_livre_isbn',
-                'type' => 'text',
-            ),
-            array(
-                'key' => 'field_tg_crit_livre_couverture',
-                'label' => 'Couverture du livre',
-                'name' => 'tg_crit_livre_couverture',
-                'type' => 'image',
-                'return_format' => 'array',
+                'key' => 'field_tangalt_critique_footnotes_text',
+                'label' => 'Notes de bas de page',
+                'name' => 'footnotes_text',
+                'type' => 'textarea',
+                'rows' => 4,
+                'instructions' => 'Une note par ligne.',
             ),
         ),
         'location' => array(
             array(
                 array(
-                    'param' => 'post_taxonomy',
+                    'param' => 'post_template',
                     'operator' => '==',
-                    'value' => 'genre:critique',
+                    'value' => 'single-critique.php',
                 ),
             ),
         ),
@@ -1290,38 +1307,78 @@ function tangalt_register_acf_fields() {
     ) );
 
     // 8. Groupe : tangalt_evenement
-    // 3. Groupe : Agenda (Section 6.3)
     acf_add_local_field_group( array(
-        'key' => 'group_tg_agenda',
-        'title' => 'Tangalt — Détails Événement (Agenda)',
+        'key' => 'group_tangalt_evenement',
+        'title' => 'Tangalt — Détails de l\'Événement',
         'fields' => array(
             array(
-                'key' => 'field_tg_evt_date_debut',
+                'key' => 'field_tangalt_ev_type',
+                'label' => 'Type d\'événement',
+                'name' => 'ev_type',
+                'type' => 'select',
+                'choices' => array(
+                    'colloque' => 'Colloque',
+                    'concert' => 'Concert',
+                    'salon' => 'Salon',
+                    'festival' => 'Festival',
+                    'commemoration' => 'Commémoration',
+                    'appel' => 'Appel à contributions',
+                ),
+            ),
+            array(
+                'key' => 'field_tangalt_ev_date_debut',
                 'label' => 'Date de début',
-                'name' => 'tg_evt_date_debut',
+                'name' => 'ev_date_debut',
                 'type' => 'date_picker',
-                'display_format' => 'd F Y',
-                'return_format' => 'Y-m-d',
+                'display_format' => 'd/m/Y',
+                'return_format' => 'd/m/Y',
             ),
             array(
-                'key' => 'field_tg_evt_date_fin',
-                'label' => 'Date de fin',
-                'name' => 'tg_evt_date_fin',
+                'key' => 'field_tangalt_ev_date_fin',
+                'label' => 'Date de fin (optionnelle)',
+                'name' => 'ev_date_fin',
                 'type' => 'date_picker',
-                'display_format' => 'd F Y',
-                'return_format' => 'Y-m-d',
+                'display_format' => 'd/m/Y',
+                'return_format' => 'd/m/Y',
             ),
             array(
-                'key' => 'field_tg_evt_lieu',
-                'label' => 'Nom du lieu',
-                'name' => 'tg_evt_lieu',
+                'key' => 'field_tangalt_ev_lieu',
+                'label' => 'Lieu de l\'événement',
+                'name' => 'ev_lieu',
                 'type' => 'text',
+                'placeholder' => 'ex: Centre culturel de Béjaïa',
             ),
             array(
-                'key' => 'field_tg_evt_ville',
+                'key' => 'field_tangalt_ev_ville',
                 'label' => 'Ville',
-                'name' => 'tg_evt_ville',
+                'name' => 'ev_ville',
                 'type' => 'text',
+            ),
+            array(
+                'key' => 'field_tangalt_ev_pays',
+                'label' => 'Pays',
+                'name' => 'ev_pays',
+                'type' => 'text',
+            ),
+            array(
+                'key' => 'field_tangalt_ev_gratuit',
+                'label' => 'Événement gratuit',
+                'name' => 'ev_gratuit',
+                'type' => 'true_false',
+                'ui' => 1,
+            ),
+            array(
+                'key' => 'field_tangalt_ev_billetterie',
+                'label' => 'Lien billetterie / information',
+                'name' => 'ev_billetterie',
+                'type' => 'url',
+            ),
+            array(
+                'key' => 'field_tangalt_ev_tangalt',
+                'label' => 'Tangalt présent / partenaire',
+                'name' => 'ev_tangalt',
+                'type' => 'true_false',
+                'ui' => 1,
             ),
         ),
         'location' => array(
@@ -1447,186 +1504,6 @@ function tangalt_register_acf_fields() {
                     'param' => 'page_template',
                     'operator' => '==',
                     'value' => 'page-numero.php',
-                ),
-            ),
-        ),
-    ) );
-
-    // 4. Groupe : Auteur Invité (Section 6.4)
-    acf_add_local_field_group( array(
-        'key' => 'group_tg_auteur_invite',
-        'title' => 'Tangalt — Auteur Invité',
-        'fields' => array(
-            array(
-                'key' => 'field_auteur_image',
-                'label' => 'Photo',
-                'name' => 'auteur_image',
-                'type' => 'image',
-                'return_format' => 'array',
-            ),
-            array(
-                'key' => 'field_auteur_role',
-                'label' => 'Rôle / Statut',
-                'name' => 'auteur_role',
-                'type' => 'text',
-                'placeholder' => 'Ex: Critique littéraire, Universitaire...',
-            ),
-        ),
-        'location' => array(
-            array(
-                array(
-                    'param' => 'taxonomy',
-                    'operator' => '==',
-                    'value' => 'auteur_invite',
-                ),
-            ),
-        ),
-    ) );
-
-    // 5. Groupe : Répertoire Tamazight (Section 6.5)
-    acf_add_local_field_group( array(
-        'key' => 'group_tg_repertoire',
-        'title' => 'Tangalt — Traduction Répertoire Tamazight',
-        'fields' => array(
-            array(
-                'key' => 'field_tg_rep_latin',
-                'label' => 'Version latine',
-                'name' => 'tg_rep_latin',
-                'type' => 'textarea',
-                'rows' => 4,
-            ),
-            array(
-                'key' => 'field_tg_rep_tifinagh',
-                'label' => 'Version tifinagh',
-                'name' => 'tg_rep_tifinagh',
-                'type' => 'textarea',
-                'rows' => 4,
-            ),
-            array(
-                'key' => 'field_tg_rep_trad',
-                'label' => 'Traduction française',
-                'name' => 'tg_rep_trad',
-                'type' => 'textarea',
-                'rows' => 4,
-            ),
-        ),
-        'location' => array(
-            array(
-                array(
-                    'param' => 'page_template',
-                    'operator' => '==',
-                    'value' => 'page-tamazight.php',
-                ),
-            ),
-            array(
-                array(
-                    'param' => 'page',
-                    'operator' => '==',
-                    'value' => 'tamazight',
-                ),
-            ),
-        ),
-    ) );
-
-    // 6. Groupe : Dossiers Éditoriaux (Section 6.6)
-    acf_add_local_field_group( array(
-        'key' => 'group_tg_dossier',
-        'title' => 'Tangalt — Paramètres du Dossier',
-        'fields' => array(
-            array(
-                'key' => 'field_tg_dos_numero',
-                'label' => 'Numéro du dossier',
-                'name' => 'tg_dos_numero',
-                'type' => 'text',
-            ),
-            array(
-                'key' => 'field_tg_dos_volume',
-                'label' => 'Volume',
-                'name' => 'tg_dos_volume',
-                'type' => 'text',
-            ),
-            array(
-                'key' => 'field_tg_dos_edito',
-                'label' => 'Éditorial de présentation',
-                'name' => 'tg_dos_edito',
-                'type' => 'textarea',
-                'rows' => 5,
-            ),
-            array(
-                'key' => 'field_tg_dos_cover',
-                'label' => 'Image de couverture de la revue physique',
-                'name' => 'tg_dos_cover',
-                'type' => 'image',
-                'return_format' => 'array',
-            ),
-            array(
-                'key' => 'field_tg_dos_pdf',
-                'label' => 'PDF complet téléchargeable',
-                'name' => 'tg_dos_pdf',
-                'type' => 'file',
-                'return_format' => 'array',
-            ),
-        ),
-        'location' => array(
-            array(
-                array(
-                    'param' => 'post_type',
-                    'operator' => '==',
-                    'value' => 'dossier',
-                ),
-            ),
-        ),
-    ) );
-
-    // 7. Groupe : Crédit Photo Médias (Section 6.7)
-    acf_add_local_field_group( array(
-        'key' => 'group_tg_images',
-        'title' => 'Tangalt — Crédit Média',
-        'fields' => array(
-            array(
-                'key' => 'field_tg_img_credit',
-                'label' => 'Crédit photo',
-                'name' => 'tg_img_credit',
-                'type' => 'text',
-                'placeholder' => '© Photographe / Agence',
-            ),
-        ),
-        'location' => array(
-            array(
-                array(
-                    'param' => 'attachment',
-                    'operator' => '==',
-                    'value' => 'all',
-                ),
-            ),
-        ),
-    ) );
-
-    // 8. Groupe : Éléments de Homepage (Section 6.8)
-    acf_add_local_field_group( array(
-        'key' => 'group_tg_home',
-        'title' => 'Tangalt — Éléments de la Page d\'Accueil',
-        'fields' => array(
-            array(
-                'key' => 'field_tg_home_titre',
-                'label' => 'Titre principal de la Une',
-                'name' => 'tg_home_titre',
-                'type' => 'text',
-            ),
-            array(
-                'key' => 'field_tg_home_intro',
-                'label' => 'Introduction de la revue',
-                'name' => 'tg_home_intro',
-                'type' => 'textarea',
-                'rows' => 3,
-            ),
-        ),
-        'location' => array(
-            array(
-                array(
-                    'param' => 'page_type',
-                    'operator' => '==',
-                    'value' => 'front_page',
                 ),
             ),
         ),
@@ -1777,15 +1654,50 @@ add_filter('admin_footer_text', fn() => 'Tangalt — Revue de littérature amazi
 add_filter('update_footer', fn() => 'Vol. ' . tangalt_get_volume() . ' / N° ' . tangalt_get_numero(), 11);
 
 /**
- * ── TYPOGRAPHIE FRANÇAISE AUTOMATIQUE — SPEC MAI 2026 ──
- * Respecte strictement les filtres de ponctuation et césures spécifiés.
- * Protège les balises HTML sous-jacentes pour ne pas casser le balisage.
+ * ── MARQUE FINALE D'ARTICLE (◆) ──
+ * Ajoute un losange orange à la fin du dernier paragraphe de chaque article.
  */
-function tangalt_typographie_fr($content) {
+function tangalt_add_final_mark($content) {
+    if (is_singular('post')) {
+        // Retrieve global author initials
+        $author_id = get_post_field('post_author', get_the_ID());
+        $author_name = get_the_author_meta('display_name', $author_id);
+        
+        $name_parts = explode(' ', trim($author_name));
+        $initials = '';
+        foreach ($name_parts as $part) {
+            if (!empty($part)) {
+                $initials .= mb_strtoupper(mb_substr($part, 0, 1)) . '. ';
+            }
+        }
+        $initials = trim($initials);
+        
+        $initials_html = '<span class="art-fin-initials" style="font-family:\'EB Garamond\',serif; font-size:1.1rem; font-weight:normal; font-style:normal; color:var(--flame); letter-spacing:0.05em; margin-left:0.5em; margin-right:0.2em;">' . esc_html($initials) . '</span>';
+        $mark = $initials_html . '<span class="art-fin-losange" aria-hidden="true"></span>';
+        
+        // Remplace la dernière balise </p> par le losange suivi de </p>
+        $content = preg_replace('/<\/p>\s*$/', $mark . '</p>', $content);
+        // Si pas de balises p, l'ajoute simplement à la fin
+        if (strpos($content, '<span class="art-fin-losange"') === false) {
+            $content .= ' ' . $mark;
+        }
+    }
+    return $content;
+}
+add_filter('the_content', 'tangalt_add_final_mark', 500);
+
+/**
+ * ── TYPOGRAPHIE FRANÇAISE AUTOMATIQUE ──
+ * Ajoute automatiquement des espaces insécables avant ! ? : ; » et après «
+ * ainsi qu'entre les chiffres et leurs unités, ou comme séparateur de milliers.
+ */
+function tangalt_french_typography($content) {
     if (empty($content)) return $content;
 
-    // Découper le contenu pour protéger l'intérieur des balises HTML
+    // Découper le contenu pour ignorer l'intérieur des balises HTML
     $chunks = preg_split('/(<[^>]*>)/', $content, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $nbsp = '&nbsp;';
+    $thin_nbsp = '&#8239;';
 
     foreach ($chunks as &$chunk) {
         // Ignorer les balises HTML
@@ -1793,44 +1705,37 @@ function tangalt_typographie_fr($content) {
             continue;
         }
 
-        // 1. Espace insécable fine avant : ; ! ? » et après «
-        $chunk = preg_replace('/\s([?!:;»])/u', "\u{202F}$1", $chunk);
-        $chunk = preg_replace('/(«)\s/u', "$1\u{202F}", $chunk);
+        // 1. Convertir les guillemets anglais/droits doubles en guillemets français
+        $chunk = preg_replace('/"([^"]+)"/u', '«' . $thin_nbsp . '$1' . $thin_nbsp . '»', $chunk);
+        $chunk = preg_replace('/(?:“|&#8220;)(.*?)(?:”|&#8221;)/u', '«' . $thin_nbsp . '$1' . $thin_nbsp . '»', $chunk);
+        
+        // Convertir les guillemets simples (utilisés comme citations) sans casser les apostrophes (l'arbre)
+        $chunk = preg_replace('/(?<=\s|^|[\(\[-])\'(.*?)\'(?=\s|$|[\)\].,?!:;])/u', '«' . $thin_nbsp . '$1' . $thin_nbsp . '»', $chunk);
+        $chunk = preg_replace('/(?:‘|&#8216;)(.*?)(?:’|&#8217;)/u', '«' . $thin_nbsp . '$1' . $thin_nbsp . '»', $chunk);
 
-        // 2. Espace insécable avant les unités et pourcentages
-        $chunk = preg_replace('/(\d)\s(%|km|m|cm|kg|g|€|\$|p\.)/u', "$1\u{00A0}$2", $chunk);
+        // 2. Nettoyer et forcer l'espace fine insécable (&#8239;) à l'intérieur des guillemets français déjà existants
+        $chunk = preg_replace('/(?:«|&laquo;)(?:\s|&nbsp;|&#160;|&#8239;)*/u', '«' . $thin_nbsp, $chunk);
+        $chunk = preg_replace('/(?:\s|&nbsp;|&#160;|&#8239;)*(?:»|&raquo;)/u', $thin_nbsp . '»', $chunk);
 
-        // 3. Guillemets droits → guillemets français
-        $chunk = preg_replace('/"([^"]+)"/u', '«\u{202F}$1\u{202F}»', $chunk);
-
-        // 4. Double tiret → tiret cadratin
-        $chunk = str_replace(' -- ', "\u{00A0}—\u{00A0}", $chunk);
+        // 3. Ponctuation double (avant : ; ? !) avec espace insécable standard
+        $chunk = preg_replace('/(?:&nbsp;|\s)+([:;?!])/u', $nbsp . '$1', $chunk);
+        
+        // 4. Séparateur de milliers (ex: 1 500)
+        $chunk = preg_replace('/(?<=\d)(?:&nbsp;|\s)+(?=\d{3}(?!\d))/u', $nbsp, $chunk);
+        
+        // 5. Nombres suivis d'unités (ex: 10 km, 3 %)
+        $chunk = preg_replace('/(\d)(?:&nbsp;|\s)+(%|€|\$|£|km|kg|m|cm|mm|g|mg|l|ml|h|min|s)(?!\w)/iu', '$1' . $nbsp . '$2', $chunk);
+        
+        // 6. Tirets cadratins (incises)
+        // Convertit --, les tirets demi-cadratins (&#8211;) ou cadratins (&#8212;, —) générés par WP
+        // et ajoute une espace insécable avant et après.
+        $chunk = preg_replace('/(?:\s|&nbsp;)*(?:--|&#8211;|&#8212;|—)(?:\s|&nbsp;)*/u', $nbsp . '—' . $nbsp, $chunk);
     }
 
     return implode('', $chunks);
 }
-add_filter('the_content', 'tangalt_typographie_fr', 12);
-
-/**
- * ── CALCUL DE LA SEMAINE ÉDITORIALE — SPEC SECTION 5.4 ──
- * Retourne les métadonnées de la semaine correspondant à la publication.
- */
-function tangalt_semaine_editoriale($post_id = null) {
-    $ts = get_the_date('U', $post_id);
-    $semaine = date('W', $ts);
-    $annee = date('Y', $ts);
-    $lundi = date_i18n('j F', strtotime('monday this week', $ts));
-    $dimanche = date_i18n('j F Y', strtotime('sunday this week', $ts));
-    return [
-        'semaine'  => $semaine,
-        'annee'    => $annee,
-        'lundi'    => $lundi,
-        'dimanche' => $dimanche,
-        'url_sem'  => home_url("/archives/semaine/{$annee}/{$semaine}/"),
-        'url_mois' => home_url("/archives/" . date('Y/m/', $ts)),
-        'url_an'   => home_url("/archives/{$annee}/"),
-    ];
-}
+// Prio 12: s'exécute après wpautop, wptexturize et do_shortcode pour ne pas perturber les attributs.
+add_filter('the_content', 'tangalt_french_typography', 12);
 
 /**
  * ── FILIGRANE AUTOMATIQUE À CHAQUE UPLOAD ──
@@ -2016,7 +1921,29 @@ function tangalt_set_default_genre_on_save($post_id, $post, $update) {
     }
 }
 
-    // Obsolète : Remplacé par le Groupe 4 officiel (Section 6.4)
+    // 10. Groupe : Auteur Invité (Taxonomy)
+    acf_add_local_field_group( array(
+        'key' => 'group_tangalt_auteur_invite',
+        'title' => 'Détails de l\'auteur invité',
+        'fields' => array(
+            array(
+                'key' => 'field_tangalt_auteur_image',
+                'label' => 'Photo de l\'auteur',
+                'name' => 'auteur_image',
+                'type' => 'image',
+                'return_format' => 'array',
+            ),
+        ),
+        'location' => array(
+            array(
+                array(
+                    'param' => 'taxonomy',
+                    'operator' => '==',
+                    'value' => 'auteur_invite',
+                ),
+            ),
+        ),
+    ) );
 
 /**
  * Masquer les Catégories natives WordPress
@@ -2102,31 +2029,12 @@ add_action('acf/save_post', 'tangalt_auto_create_wp_author', 20);
  * Crée les termes de base pour éviter les 404 sur les URLs de taxonomie
  */
 function tangalt_create_taxonomy_terms() {
-    // Vérifier si les termes ont déjà été créés (version spec v12)
-    if (get_option('tangalt_taxonomy_terms_created_v13') === 'yes') {
+    // Vérifier si les termes ont déjà été créés
+    if (get_option('tangalt_taxonomy_terms_created') === 'yes') {
         return;
     }
     
-    // 1. Création des 9 genres fixes obligatoires (Section 5.1)
-    $genres = array(
-        'grand-entretien' => 'Grand entretien',
-        'rencontre'       => 'Rencontre',
-        'critique'        => 'Critiques & études',
-        'livre'           => 'Bibliothèque & Livres',
-        'chronique'       => 'Chroniques & Billets',
-        'dossier'         => 'Dossiers & Reportages',
-        'reportage'       => 'Reportage',
-        'breves'          => 'Brèves',
-        'plumes'          => 'Plumes',
-    );
-    
-    foreach ($genres as $slug => $label) {
-        if (!term_exists($slug, 'genre')) {
-            wp_insert_term($label, 'genre', array('slug' => $slug));
-        }
-    }
-    
-    // 2. Création des termes pour la taxonomie auteur_invite
+    // Création des termes pour la taxonomie auteur_invite
     $auteurs = array(
         'Auteur Invité',
         'Contributeur',
@@ -2139,12 +2047,104 @@ function tangalt_create_taxonomy_terms() {
         }
     }
     
-    // Marquer que les termes ont été créés pour la spec v13
-    update_option('tangalt_taxonomy_terms_created_v13', 'yes');
+    // Création des termes pour la taxonomie variante
+    $variantes = array(
+        'Tifinagh',
+        'Latin',
+        'Arabe',
+        'Kabyle',
+        'Chaoui',
+        'Mozabite',
+    );
+    
+    foreach ($variantes as $variante) {
+        if (!term_exists($variante, 'variante')) {
+            wp_insert_term($variante, 'variante');
+        }
+    }
+    
+    // Création des termes pour la taxonomie pays
+    $pays = array(
+        'Algérie',
+        'Maroc',
+        'Tunisie',
+        'Libye',
+        'Mali',
+        'Niger',
+        'France',
+        'Canada',
+        'Québec',
+        'Belgique',
+        'Suisse',
+    );
+    
+    foreach ($pays as $pay) {
+        if (!term_exists($pay, 'pays')) {
+            wp_insert_term($pay, 'pays');
+        }
+    }
+    
+    // Marquer que les termes ont été créés
+    update_option('tangalt_taxonomy_terms_created', 'yes');
 }
 add_action('init', 'tangalt_create_taxonomy_terms');
 
-    // Obsolète : Remplacé par le Groupe 7 officiel (Section 6.7)
+    // 11. Groupe : Photo de Profil Utilisateur (WordPress Natif)
+    acf_add_local_field_group( array(
+        'key' => 'group_tangalt_user_photo',
+        'title' => 'Photo de l\'auteur (Profil)',
+        'fields' => array(
+            array(
+                'key' => 'field_tangalt_user_avatar',
+                'label' => 'Photo personnalisée',
+                'name' => 'custom_avatar',
+                'type' => 'image',
+                'return_format' => 'array',
+                'instructions' => 'Remplacera l\'avatar par défaut ou le géométrique.',
+            ),
+            array(
+                'key' => 'field_tangalt_user_role',
+                'label' => 'Profession / Statut',
+                'name' => 'author_role',
+                'type' => 'text',
+                'instructions' => 'Exemple: Critique littéraire, Écrivain, Universitaire...',
+                'placeholder' => 'ex: Critique littéraire',
+            ),
+        ),
+        'location' => array(
+            array(
+                array(
+                    'param' => 'user_form',
+                    'operator' => '==',
+                    'value' => 'all',
+                ),
+            ),
+        ),
+    ) );
+
+    // 12. Groupe : Métadonnées Médias (Crédit Photo)
+    acf_add_local_field_group( array(
+        'key' => 'group_tangalt_attachment_meta',
+        'title' => 'Informations additionnelles de l\'image',
+        'fields' => array(
+            array(
+                'key' => 'field_tangalt_attachment_credit',
+                'label' => 'Crédit Photo',
+                'name' => 'credit_photo',
+                'type' => 'text',
+                'placeholder' => 'ex: © John Doe / Magnum Photos',
+            ),
+        ),
+        'location' => array(
+            array(
+                array(
+                    'param' => 'attachment',
+                    'operator' => '==',
+                    'value' => 'all',
+                ),
+            ),
+        ),
+    ) );
 
 /**
  * Routage et redirections canoniques des archives de genres & collections.

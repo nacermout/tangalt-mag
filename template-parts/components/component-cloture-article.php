@@ -1,34 +1,35 @@
 <?php
 /**
- * Tangalt — Composant Clôture d'Article (Section 7.4)
- * Emplacement : template-parts/components/component-cloture-article.php
+ * Composant : Clôture Article Typographique
+ * ----------------------------------------------------
+ * Rendu fixe : Losange ◆ centré orange, initiales auteur Garamond italique orange.
+ * Strictement limité à ces deux éléments.
  */
+
 if (!defined('ABSPATH')) {
     exit;
 }
 
-// 1. Tenter de récupérer le nom de l'auteur invité
-$auteurs = get_the_terms(get_the_ID(), 'auteur_invite');
-if (!empty($auteurs) && !is_wp_error($auteurs)) {
-    $auteur = reset($auteurs);
-    $author_name = $auteur->name;
-} else {
-    $author_name = get_the_author();
-}
-
-// 2. Génération des initiales ponctuées (ex: N. M.)
-$name_parts = explode(' ', trim($author_name));
-$initials = '';
-foreach ($name_parts as $part) {
-    if (!empty($part)) {
-        $initials .= mb_strtoupper(mb_substr($part, 0, 1)) . '. ';
+$author_name = get_the_author();
+$initials = tangalt_get_initials($author_name);
+// Format avec points: J.D.
+$initials_dotted = '';
+if (!empty($initials)) {
+    $chars = str_split($initials);
+    foreach ($chars as $c) {
+        $initials_dotted .= $c . '.';
     }
 }
-$initials = trim($initials);
 ?>
-<div class="tg-cloture">
-    <span class="tg-cloture-diam">◆</span>
-    <?php if (!empty($initials)) : ?>
-        <span class="tg-cloture-initials"><?php echo esc_html($initials); ?></span>
+
+<div class="component-cloture-article" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; margin: 3rem auto; padding: 0; width: 100%;">
+    <!-- Losange Orange Centré -->
+    <div class="cloture-symbol" style="color: #FF7518; font-size: 1.2rem; line-height: 1;">◆</div>
+    
+    <!-- Initiales Garamond Italique Orange -->
+    <?php if (!empty($initials_dotted)) : ?>
+        <div class="cloture-initials" style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.1rem; color: #FF7518; letter-spacing: 0.05em; font-weight: 600;">
+            <?php echo esc_html($initials_dotted); ?>
+        </div>
     <?php endif; ?>
 </div>

@@ -1,24 +1,25 @@
 <?php
 /**
- * Tangalt — Composant Surtitre (Section 7.7)
- * Emplacement : template-parts/components/component-surtitre.php
+ * Composant : Surtitre (Global)
+ * ----------------------------------------------------
+ * Paramètre : texte du surtitre (via $args['text']) ou auto-détection via tangalt_get_surtitre().
+ * Rendu : Fira Sans xs tracking-widest uppercase orange, suivi d'un filet dégradé #FF7518 -> #BF5700.
  */
+
 if (!defined('ABSPATH')) {
     exit;
 }
 
-$surtitre = '';
-if (function_exists('get_field')) {
-    // Priorité au slug officiel du PDF 'article_surtitre', fallback sur 'tg_surtitre'
-    $surtitre = get_field('article_surtitre') ?: get_field('tg_surtitre');
-}
-if (empty($surtitre)) {
-    $surtitre = get_post_meta(get_the_ID(), 'article_surtitre', true) ?: get_post_meta(get_the_ID(), 'tg_surtitre', true);
-}
+$surtitre_text = isset($args['text']) ? $args['text'] : tangalt_get_surtitre();
 
-if (!empty($surtitre)) : ?>
-<div class="tg-surtitre-wrapper">
-    <div class="tg-surtitre"><?php echo esc_html($surtitre); ?></div>
-    <hr class="rule-primary tg-surtitre-rule">
+if (empty($surtitre_text)) {
+    return;
+}
+?>
+
+<div class="component-surtitre-wrapper" style="margin-bottom: 0.4rem; display: block; width: 100%;">
+    <div class="component-surtitre" style="font-family: 'EB Garamond', serif; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #FF7518; line-height: 1.2;">
+        <?php echo esc_html($surtitre_text); ?>
+    </div>
 </div>
-<?php endif; ?>
+

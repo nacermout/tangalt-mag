@@ -3,7 +3,7 @@
  * Component: Article Header Master (Definitive V3)
  * ----------------------------------------------------
  * Reconstruit pour l'architecture définitive Tangalt.
- * Ordre strict : Badge Genre -> Surtitre -> Titre H1.
+ * Ordre strict : Surtitre -> Titre H1 -> Badge Genre (pill sous titre).
  */
 
 if (!defined('ABSPATH')) {

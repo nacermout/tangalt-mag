@@ -18,7 +18,6 @@ if (!defined('ABSPATH')) {
 <?php endif; ?>
 
 <footer class="site-footer" role="contentinfo">
-
   <div class="footer-inner">
 
     <!-- Colonne 1 : Identité et Volume -->
@@ -193,7 +192,7 @@ if (!defined('ABSPATH')) {
     }
 
     // ── Barre de progression de lecture au défilement ──
-    const prog = document.getElementById('tg-reading-bar');
+    const prog = document.getElementById('prog');
     if (prog) {
       window.addEventListener('scroll', function() {
         const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;

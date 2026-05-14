@@ -1,21 +1,18 @@
 <?php
 /**
  * Tangalt Magazine — front-page.php
- * Page d'accueil fidèle à la maquette tangalt-homepage.html.
+ * Page d'accueil fidele a la maquette tangalt-homepage.html.
  * No emoji.
  */
 if (!defined('ABSPATH')) exit;
 get_header();
 
-// REQUÊTE OFFICIELLE CPT DOSSIER (Section 9.1)
-$dossier_query = new WP_Query(array('post_type'=>'dossier','posts_per_page'=>1));
-
+$dossier_query = new WP_Query(array('post_type'=>'post','posts_per_page'=>1,'tax_query'=>array(array('taxonomy'=>'genre','field'=>'slug','terms'=>'dossier'))));
 $poeme_query = new WP_Query(array('post_type'=>'post','posts_per_page'=>1,'tax_query'=>array(array('taxonomy'=>'genre','field'=>'slug','terms'=>'poesie'))));
 $poemes_list = new WP_Query(array('post_type'=>'post','posts_per_page'=>3,'tax_query'=>array(array('taxonomy'=>'genre','field'=>'slug','terms'=>'poesie'))));
 $chronique_query = new WP_Query(array('post_type'=>'post','posts_per_page'=>3,'tax_query'=>array(array('taxonomy'=>'genre','field'=>'slug','terms'=>array('chronique','billet'),'operator'=>'IN'))));
 $entretien_query = new WP_Query(array('post_type'=>'post','posts_per_page'=>1,'tax_query'=>array(array('taxonomy'=>'genre','field'=>'slug','terms'=>'grand-entretien'))));
 ?>
-
 
 <!-- Bande edition du jour -->
 <div class="edition-band">
@@ -300,7 +297,7 @@ $hero_grid_class = 'hg-' . min(max($count, 1), 9);
       </h2>
       <p class="amawal-desc">Le dictionnaire collaboratif du magazine -- <span class="tam">taqbaylit</span> &amp; francais, construit par la communaute des lecteurs.</p>
     </div>
-    <a href="<?php echo esc_url(home_url('/awalen')); ?>" class="amawal-cta">Explorer le dictionnaire</a>
+    <a href="<?php echo esc_url(home_url('/amawal')); ?>" class="amawal-cta">Explorer le dictionnaire</a>
   </div>
 </div>
 

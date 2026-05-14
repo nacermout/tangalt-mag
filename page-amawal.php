@@ -13,12 +13,12 @@ get_header();
 <style>
     /* SPEC SPECIFIC: AMAWAL PORTAL */
     .amawal-hero {
-      background: linear-gradient(135deg, var(--header-bg), var(--surface));
+      background: linear-gradient(135deg,#110C08, #231608);
       padding: 6rem 2rem 5rem;
       position: relative;
       overflow: hidden;
-      color: var(--ink);
-      border-bottom: 1px solid var(--border-light);
+      color: #fff;
+      border-bottom: 1px solid rgba(200,160,82,.15);
     }
     .amawal-hero::after {
       content: 'ⵣ';
@@ -28,7 +28,7 @@ get_header();
       transform: translateY(-50%);
       font-family: 'EB Garamond', serif;
       font-size: clamp(12rem, 20vw, 22rem);
-      color: var(--tam-pale);
+      color: rgba(200, 160, 82, 0.03);
       pointer-events: none;
     }
     .ah-inner {
@@ -59,7 +59,7 @@ get_header();
       font-family: 'EB Garamond', serif;
       font-size: 1.2rem;
       font-style: italic;
-      color: var(--ink-dim);
+      color: rgba(255,255,255,.45);
       max-width: 640px;
       margin: 0 auto 3rem;
       line-height: 1.7;
@@ -70,18 +70,17 @@ get_header();
       max-width: 600px;
       margin: 0 auto;
       display: flex;
-      background: var(--bg);
+      background: #FFF;
       border: 1px solid var(--tam-light);
-      box-shadow: 0 10px 40px var(--shadow);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
     }
     .al-input {
       flex: 1;
       padding: 1.2rem 1.5rem;
       border: none;
-      background: transparent;
       font-family: 'EB Garamond', serif;
       font-size: 1.2rem;
-      color: var(--ink);
+      color: #110C08;
       outline: none;
     }
     .al-input::placeholder { font-style: italic; opacity: .6; }
@@ -102,7 +101,7 @@ get_header();
 
     /* Alphabetic Navigation Bar */
     .alpha-nav-wrap {
-      background: var(--bg);
+      background: #FFF;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -126,7 +125,7 @@ get_header();
       font-family: 'EB Garamond', serif;
       font-weight: 700;
       font-size: 1rem;
-      color: var(--ink);
+      color: var(--cream);
       text-decoration: none;
       border: 1px solid transparent;
       transition: all .12s;
@@ -156,7 +155,7 @@ get_header();
       margin-top: 2rem;
     }
     .def-card {
-      background: var(--bg);
+      background: #FFF;
       border: 1px solid var(--border);
       padding: 1.8rem;
       transition: all 0.2s;
@@ -164,7 +163,7 @@ get_header();
     }
     .def-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 30px var(--shadow);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
       border-color: var(--tam-light);
     }
     .def-head {
@@ -192,7 +191,7 @@ get_header();
     .def-sense {
       font-family: 'EB Garamond', serif;
       font-size: 1.05rem;
-      color: var(--ink);
+      color: var(--cream);
       line-height: 1.5;
       margin-bottom: 0.8rem;
       font-weight: 600;
@@ -234,7 +233,7 @@ get_header();
       font-family: 'EB Garamond', serif;
       font-size: 1.4rem;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--cream);
       margin-bottom: 0.4rem;
     }
     .ac-text p {
@@ -244,7 +243,7 @@ get_header();
       color: var(--ink-dim);
     }
     .ac-btn {
-      background: var(--bg);
+      background: #FFF;
       border: 1px solid var(--border);
       padding: 0.8rem 1.6rem;
       font-family: 'Fira Sans', sans-serif;
@@ -252,7 +251,7 @@ get_header();
       letter-spacing: .1em;
       text-transform: uppercase;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--cream);
       text-decoration: none;
       white-space: nowrap;
       transition: 0.15s;
