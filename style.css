@@ -1,0 +1,1169 @@
+/*
+Theme Name: Tangalt Magazine TEST
+Theme URI: https://tangalt.com/
+Author: Nacer Mouterfi — Scriptaweb
+Author URI: https://scriptaweb.ca/
+Description: Thème WordPress natif pour Tangalt Magazine, revue hebdomadaire de littérature amazighe, basée à Montréal.
+Version: 1.0.0
+Tested up to: 6.5
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: tangalt-mag
+Tags: block-styles, one-column, translation-ready, accessibility-ready, custom-menu, featured-images
+*/
+
+/**
+ * ── 1. VARIABLES CSS GLOBALES (Section 2.1) ──
+ */
+:root {
+  /* Couleurs de marque */
+  --flame: #FF7518; /* orange primaire */
+  --ember: #BF5700; /* orange secondaire */
+
+  /* Surfaces */
+  --surface: #faf8f5; /* fond global */
+  --card: #f4efe7; /* fond encadrés */
+  --border: #ddd0be; /* bordures standard */
+  --border-light: #ede4d6; /* bordures légères */
+
+  /* Texte */
+  --cream: #f0ebe3; /* titres clairs (mode sombre) */
+  --ink: #2a1f14; /* corps de texte */
+  --ink-dim: #6b5a47; /* texte secondaire */
+
+  /* Filets */
+  --rule-primary: linear-gradient(to right, #FF7518, #BF5700 60%, transparent);
+  --rule-thin: linear-gradient(to right, #BF5700 40%, transparent);
+  --rule-neutral: linear-gradient(to right, #ddd0be 60%, transparent);
+}
+
+/**
+ * ── 2. RESET ET RÈGLES DE STRUCTURE ──
+ * Conformément au Design System de Tangalt, le site n'autorise
+ * aucun border-radius décoratif (zéro arrondi) sauf sur les avatars.
+ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important; /* Force stricte de zéro arrondi partout */
+}
+
+/* Exception pour les avatars ronds d'auteurs et de co-auteurs */
+.avatar, 
+.avatar-round, 
+.rp-av, 
+.rp-av span,
+.byline-initials, 
+.author-avatar-img,
+.tg-auteur-card img,
+img.avatar {
+  border-radius: 50% !important; /* Seuls les avatars ronds sont autorisés */
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+a:hover {
+  color: var(--flame);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Accessibilité focus */
+:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/**
+ * ── 3. ÉCHELLE TYPOGRAPHIQUE ET FAMILLES (Section 2.2) ──
+ */
+/* Titres — EB Garamond */
+.tg-titre-xl { font-family: 'EB Garamond', serif; font-size: clamp(2.2rem, 3.5vw, 3.2rem); }
+.tg-titre-lg { font-family: 'EB Garamond', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.tg-titre-md { font-family: 'EB Garamond', serif; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+
+/* UI — Fira Sans */
+.tg-label { font-family: 'Fira Sans', sans-serif; font-size: .5rem; letter-spacing: .22em; text-transform: uppercase; }
+.tg-meta  { font-family: 'Fira Sans', sans-serif; font-size: .62rem; }
+.tg-small { font-family: 'Fira Sans', sans-serif; font-size: .7rem; }
+
+/**
+ * ── 4. FILETS STANDARDS (Section 2.3) ──
+ */
+.rule-primary { height: 2px; border: none; background: var(--rule-primary); }
+.rule-thin    { height: 1px; border: none; background: var(--rule-thin); }
+.rule-neutral { height: 1px; border: none; background: var(--rule-neutral); }
+
+/**
+ * ── 5. GRILLE DE MISE EN PAGE (Section 2.4) ──
+ */
+/* Page article : 80% / 20% */
+.tg-single-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  align-items: start;
+}
+
+.tg-single-main {
+  padding: 3.5rem 3rem 4rem;
+}
+
+.tg-single-sidebar {
+  padding: 3.5rem 1.5rem 4rem 0;
+  position: sticky;
+  top: 3.5rem;
+}
+
+@media (max-width: 960px) {
+  .tg-single-wrap {
+    grid-template-columns: 1fr;
+  }
+  .tg-single-sidebar {
+    padding: 2rem 3rem 4rem;
+    position: static;
+  }
+}
+
+/**
+ * ── 6. RÈGLES TYPOGRAPHIQUES DE CONTENU (Section 3) ──
+ */
+/* Français — règles CSS obligatoires sur .tg-body (Section 3.1) */
+.tg-body {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: var(--ink);
+  text-align: justify;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  hyphenate-limit-lines: 2;
+  word-spacing: -.01em;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Kabyle latin (lang="kab" - Section 3.3) */
+[lang="kab"] {
+  hyphens: none; /* pas de dictionnaire kabyle */
+  word-spacing: -.02em; /* compensation à la justification */
+}
+
+/* Intertitres corps de texte (Section 3.4) */
+/* h2 — Fira Sans souple, pas d'italic forcé, pas de small-caps forcé */
+.tg-body h2 {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--flame);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.2rem 0 .9rem;
+}
+
+.tg-body h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* h3 — EB Garamond italique souple */
+.tg-body h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink);
+  margin: 1.8rem 0 .6rem;
+}
+
+/* Drop cap — premier paragraphe uniquement (Section 3.5) */
+.tg-body > p:first-of-type::first-letter {
+  float: left;
+  font-size: 4rem;
+  line-height: .82;
+  padding-right: .1em;
+  padding-top: .06em;
+  color: var(--flame);
+  font-weight: 700;
+}
+
+/* Exergues — trois variantes (Section 3.6) */
+.tg-exergue {
+  font-family: 'EB Garamond', serif;
+  font-size: .97rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  margin: 2rem 0;
+  width: 58%;
+}
+
+.tg-exergue::before {
+  content: '\201C';
+  font-size: 4.5rem;
+  line-height: .5;
+  color: var(--flame);
+  display: block;
+  margin-bottom: .4rem;
+}
+
+.tg-exergue-left {
+  float: left;
+  margin-right: 2rem;
+  text-align: left;
+  clear: left;
+}
+
+.tg-exergue-right {
+  float: right;
+  margin-left: 2rem;
+  text-align: right;
+  clear: right;
+}
+
+.tg-exergue-center {
+  float: none;
+  width: 65%;
+  margin: 2.5rem auto;
+  text-align: center;
+  clear: both;
+}
+
+/**
+ * ── 7. STYLES DES COMPOSANTS RÉUTILISABLES (Section 7) ──
+ */
+
+/* 7.1. Breadcrumb */
+.tg-breadcrumb {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .72rem;
+  color: var(--ink-dim);
+  margin-bottom: 1.8rem;
+}
+.tg-breadcrumb-sep {
+  margin: 0 .6rem;
+  opacity: .5;
+}
+.tg-breadcrumb-current {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 7.2. Author Card Sidebar */
+.tg-auteur-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 2.2rem 1.8rem 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.tg-auteur-avatar {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  margin: 0 auto 1.2rem;
+}
+.tg-auteur-avatar-initials {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 1.2rem;
+  background: linear-gradient(135deg, var(--flame), var(--ember));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+}
+.tg-auteur-nom {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .9rem;
+}
+.tg-auteur-bio {
+  font-family: 'EB Garamond', serif;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  margin-bottom: 1.4rem;
+}
+.tg-auteur-lien {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--flame);
+  display: inline-block;
+  transition: color .2s;
+}
+.tg-auteur-lien:hover {
+  color: var(--ember);
+}
+
+/* 7.3. Genre Badge */
+.tg-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  color: var(--ember);
+  background: transparent;
+  padding: .4rem 1.1rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  transition: all .2s;
+}
+.tg-badge:hover {
+  background: var(--ember);
+  color: #fff;
+  border-color: var(--ember);
+}
+
+/* 7.4. Typographical Closure */
+.tg-cloture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 3.5rem auto 2.5rem;
+  clear: both;
+}
+.tg-cloture-initials {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ember);
+  letter-spacing: .08em;
+}
+.tg-cloture-diam {
+  font-size: .9rem;
+  color: var(--flame);
+  margin-bottom: .6rem;
+}
+
+/* 7.5. Tags (Etiquettes) */
+.tg-etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin: 1.8rem 0;
+}
+.tg-etiquette-tag {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .68rem;
+  color: var(--ink-dim);
+  letter-spacing: .05em;
+  transition: color .15s;
+}
+.tg-etiquette-tag:hover {
+  color: var(--flame);
+}
+
+/* 7.6. Editorial Week Box */
+.tg-semaine-wrap {
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  text-align: left;
+}
+.tg-semaine-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .5rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: .4rem;
+}
+.tg-semaine-dates {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: .8rem;
+}
+.tg-semaine-link {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.tg-semaine-link:hover {
+  color: var(--flame);
+}
+
+/* 7.7. Surtitre */
+.tg-surtitre-wrapper {
+  margin-bottom: 1rem;
+}
+.tg-surtitre {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ember);
+  margin-bottom: .3rem;
+}
+.tg-surtitre-rule {
+  margin: .4rem 0 0;
+}
+
+/**
+ * ── 8. ZONES DE TEMPLATES SPÉCIFIQUES ──
+ */
+
+/* 8.1. Zone Hero Split (Section 4.3) */
+.tg-hero-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+  align-items: start;
+}
+.tg-hero-fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tg-hero-img-wrap {
+  position: relative;
+  border: 1px solid var(--border);
+}
+.tg-hero-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+.tg-filigrane {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 50px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.tg-hero-caption {
+  margin-top: .6rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .62rem;
+  color: var(--ink-dim);
+  line-height: 1.3;
+}
+.tg-caption-credit {
+  font-style: italic;
+  opacity: 0.8;
+}
+.tg-hero-chapo {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  border-left: 2px solid var(--flame);
+  padding-left: 2rem;
+  margin-top: .5rem;
+}
+
+/* 8.2. Fiche Technique Critique Littéraire (Section 5.2) */
+.tg-crit-fiche {
+  float: right;
+  width: 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  margin: .5rem 0 2rem 2rem;
+  box-sizing: border-box;
+}
+.tg-crit-couv {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  margin-bottom: .8rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+.tg-crit-details {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.tg-crit-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--flame);
+  margin-bottom: .4rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: .3rem;
+}
+.tg-crit-item {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .65rem;
+  color: var(--ink-dim);
+  line-height: 1.4;
+}
+.tg-crit-item-lbl {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 8.3. Méta Bar */
+.tg-meta-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: .75rem;
+}
+
+.tg-meta-bar .tg-badge,
+.tg-meta-bar .tg-etiquettes {
+  margin: 0;
+}
+
+/* Correctifs responsive */
+@media (max-width: 768px) {
+  .tg-hero-split { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tg-crit-fiche { float: none; width: 100%; margin: 2rem 0; }
+}
+
+/* 8.4. Flux Brèves Chronologiques */
+.tg-breves-timeline {
+  margin-top: 1.5rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  position: relative;
+}
+.tg-breve-item {
+  position: relative;
+}
+.tg-breve-item::before {
+  content: "✦";
+  position: absolute;
+  left: -1.85rem;
+  top: -0.1rem;
+  font-size: .85rem;
+  color: var(--ember);
+  background: var(--surface);
+  padding: 2px 0;
+}
+.tg-breve-meta {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .55rem;
+  color: var(--ember);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: .5rem;
+}
+.tg-breve-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: .6rem;
+}
+.tg-breve-content {
+  color: var(--ink-dim);
+}
+
+/* 8.5. Poésie Bilingue Immersive */
+.tg-poesie-tam-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.65rem;
+  font-style: italic;
+  color: var(--ember);
+  font-weight: 500;
+  margin-bottom: .5rem;
+}
+.tg-poesie-verses {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  text-align: left;
+  padding-left: 15%;
+  margin: 3rem 0;
+}
+.tg-poesie-strophe {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.tg-vers-tam {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--tam-light);
+  line-height: 1.5;
+  white-space: pre-line;
+  margin: 0;
+}
+.tg-vers-fr {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--ink-dim);
+  opacity: 0.85;
+  line-height: 1.5;
+  white-space: pre-line;
+  margin: 0;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border-light);
+}
+.tg-poesie-tifi-sep {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.78rem;
+  color: var(--ember);
+  letter-spacing: 1.5em;
+  text-align: left;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+  opacity: 0.4;
+}
+
+/* 8.6. Reportage Immersif */
+.tg-rep-dateline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ember);
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  padding: 0.4rem 1rem;
+  margin-bottom: 1.5rem;
+}
+.tg-rep-pin {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.tg-rep-date {
+  color: var(--ink-dim);
+  font-weight: 400;
+}
+.tg-rep-banner {
+  aspect-ratio: 16/7;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+.tg-rep-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Encadré Repères Terrain flottant */
+.tg-rep-box {
+  float: right;
+  width: 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  margin: .5rem 0 2rem 2rem;
+  box-sizing: border-box;
+}
+.tg-rep-box-lbl {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--flame);
+  margin-bottom: .6rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: .3rem;
+}
+.tg-rep-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: .5rem;
+  margin-bottom: .5rem;
+}
+.tg-rep-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.tg-rep-item-key {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .5rem;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+.tg-rep-item-val {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 768px) {
+  .tg-poesie-verses { padding-left: 5%; }
+  .tg-rep-box { float: none; width: 100%; margin: 2rem 0; }
+}
+
+/* 8.7. Gabarit Livre Focus */
+.tg-livre-hero {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 3rem;
+}
+.tg-livre-cover-3d {
+  aspect-ratio: 2/3;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: -5px 0 15px rgba(0,0,0,0.08);
+  position: relative;
+  border-left: 7px solid var(--flame);
+  height: 280px;
+  width: 190px;
+  overflow: hidden;
+}
+.tg-livre-cover-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tg-livre-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.tg-livre-author {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--ink-dim);
+  margin-top: -0.2rem;
+}
+.tg-livre-tech {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.62rem;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--border-light);
+  padding-top: 1rem;
+}
+
+.tg-livre-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-top: 0.5rem;
+}
+.tg-rating-dots {
+  display: flex;
+  gap: 0.3rem;
+}
+.tg-dot-filled {
+  color: var(--flame);
+  font-size: .7rem;
+  line-height: 1;
+}
+.tg-dot-empty {
+  color: var(--border);
+  font-size: .7rem;
+  line-height: 1;
+}
+.tg-livre-quote {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  margin: 3.5rem 0;
+  text-align: center;
+  position: relative;
+}
+.tg-livre-quote::before {
+  content: "“";
+  font-family: 'EB Garamond', serif;
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--flame);
+  opacity: 0.12;
+  position: absolute;
+  top: -.5rem;
+  left: 1.5rem;
+  line-height: 1;
+}
+.tg-livre-quote-txt {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--ink);
+  font-style: italic;
+  margin: 0;
+}
+.tg-livre-quote-cite {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  display: block;
+  margin-top: 1.2rem;
+}
+
+/* 8.8. Sommaire Dossier Thématique */
+.tg-dossier-section-lbl {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .65rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--flame);
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+.tg-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .tg-livre-hero { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
+  .tg-livre-cover-3d { margin: 0 auto; }
+  .tg-livre-tech, .tg-livre-rating { align-items: center; text-align: center; }
+}
+
+/* ==========================================================================
+   8. NOUVEAUX COMPOSANTS OFFICIELS (SECTION 7)
+   ========================================================================== */
+
+/* 8.1. Notes de bas de page (.tg-notes) */
+.tg-notes {
+  font-size: .78rem;
+  line-height: 1.6;
+  border-top: 1px dashed var(--border-light);
+  padding: 2.5rem 0;
+  margin-top: 3.5rem;
+  color: var(--ink-dim);
+}
+.tg-notes-label {
+  font-family: 'Fira Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--flame);
+  margin-bottom: 1.2rem;
+  font-weight: 700;
+  font-size: .68rem;
+}
+.tg-note-item {
+  display: flex;
+  gap: .6rem;
+  margin-bottom: .8rem;
+}
+.tg-note-num {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 8.2. Barre de Partage (.tg-actions-bar) */
+.tg-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: 1.2rem 0;
+  margin: 4rem 0;
+  font-family: 'Fira Sans', sans-serif;
+}
+.tg-share-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.tg-share-label {
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--ink);
+}
+.tg-share-btn {
+  font-size: .65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--flame);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  letter-spacing: .08em;
+  transition: color 0.15s ease;
+}
+.tg-share-btn:hover {
+  color: var(--ember);
+}
+.tg-edition-ref {
+  font-size: .62rem;
+  color: var(--ink-dim);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* 8.3. Bloc Verdict Spécifique (.tg-crit-verdict) */
+.tg-crit-verdict {
+  background: linear-gradient(135deg, rgba(255,117,24,0.03), rgba(191,87,0,0.06));
+  border-left: 4px solid var(--flame);
+  padding: 2.5rem;
+  margin: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.tg-crit-verdict::before {
+  content: "“";
+  position: absolute;
+  top: -1rem;
+  right: 1rem;
+  font-family: 'EB Garamond', serif;
+  font-size: 10rem;
+  color: var(--flame);
+  opacity: 0.05;
+  line-height: 1;
+  pointer-events: none;
+}
+.tg-crit-verdict-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--flame);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+.tg-crit-verdict-content {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.tg-crit-verdict-content p {
+  margin-bottom: 0; /* reset paragraph margin inside verdict */
+}
+
+/* 8.4. Livres de l'écrivain (.tg-livres-section) */
+.tg-livres-section {
+  margin-top: 4.5rem;
+  border-top: 1px solid var(--border-light);
+  padding-top: 3rem;
+}
+.tg-livres-section-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--flame);
+  margin-bottom: 2.2rem;
+}
+.tg-livres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.tg-livre-fiche {
+  display: flex;
+  gap: 1.5rem;
+  align-items: start;
+  background: var(--card);
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  transition: transform 0.2s ease;
+}
+.tg-livre-fiche:hover {
+  transform: translateY(-3px);
+}
+.tg-livre-timbre {
+  width: 72px;
+  height: 104px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-light);
+  background: var(--surface);
+  overflow: hidden;
+}
+.tg-livre-timbre img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tg-livre-timbre-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e9e1d8, #f4eedf);
+}
+.tg-livre-fiche-details {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.tg-livre-fiche-titre {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.tg-livre-fiche-auteur {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ember);
+  letter-spacing: .08em;
+}
+.tg-livre-fiche-meta {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .62rem;
+  color: var(--ink-dim);
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .tg-actions-bar { flex-direction: column; gap: 1rem; text-align: center; align-items: center; }
+  .tg-livres-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   9. PREMIUM MOBILE NAVIGATION (Section 4.1 Update)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .nav-burger {
+    display: flex;
+    z-index: 2001; 
+  }
+
+  .nav-inner {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--header-bg);
+    z-index: 2000;
+    padding: 4.5rem 2rem 2rem;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.4);
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+    border-top: none;
+  }
+
+  .nav-inner.open {
+    display: flex;
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: 1.1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .submenu {
+    position: static;
+    display: flex;
+    background: rgba(255,255,255,0.03);
+    border: none;
+    padding: 0 0 0 1rem;
+    box-shadow: none;
+  }
+
+  /* Backdrop Overlay */
+  .nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+  }
+  .nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}

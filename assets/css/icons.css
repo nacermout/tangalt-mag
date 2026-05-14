@@ -1,0 +1,27 @@
+/**
+ * Tangalt Magazine — Icons Helper CSS
+ * Styles utilitaires pour les icônes géométriques SVG.
+ */
+
+/* Alignement vertical des icônes inline */
+.section-label svg,
+.nav-link svg,
+.edition-date svg,
+.breve-meta svg {
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Icône dans les badges de genre */
+.genre-badge svg {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 0.3rem;
+}
+
+/* Animation subtile sur les icônes au hover */
+.tangalt-card-auteur:hover svg,
+.sidebar-article-item:hover svg {
+  transform: scale(1.1);
+  transition: transform .15s ease;
+}

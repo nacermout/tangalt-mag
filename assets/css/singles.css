@@ -1,0 +1,566 @@
+/**
+ * Tangalt Magazine — Singles & Articles Styles
+ * Styles de lecture pour tous les gabarits d'articles.
+/* Typographie dans le corps d'article */
+[lang="kab"] {
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -ms-hyphens: none !important;
+  word-spacing: -0.02em;
+}
+
+/* Chapô intégré via l'éditeur */
+.article-content .chapo,
+.chronique-content .chapo,
+.critique-content .chapo,
+.reportage-content .chapo,
+.livre-content .chapo,
+.dossier-content .chapo,
+.entretien-v2 .chapo {
+  font-family: 'EB Garamond', serif !important;
+  font-size: 1.25rem !important;
+  font-style: italic !important;
+  line-height: 1.6 !important;
+  color: var(--ink-dim) !important;
+  border-left: 2px solid var(--flame) !important;
+  padding-left: 1.2rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 2rem !important;
+}
+
+/* ── Surtitre Global d'Article ── */
+.article-surtitre {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--flame);
+  margin-bottom: 0.5rem;
+  display: block;
+  line-height: 1.3;
+}
+
+.article-content p,
+.chronique-content p,
+.critique-content p,
+.reportage-content p,
+.livre-content p,
+.dossier-content p,
+.entretien-v2 p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  hyphenate-limit-lines: 2;
+  word-spacing: -0.01em;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.article-content h2,
+.chronique-content h2,
+.critique-content h2,
+.reportage-content h2,
+.livre-content h2,
+.dossier-content h2 {
+  font-family: 'Fira Sans', sans-serif !important;
+  font-size: 1.5rem;
+  font-weight: 600 !important;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--ink);
+  text-transform: none !important; /* Forcé !important pour annuler les anciens styles TinyMCE */
+  font-style: normal !important;
+}
+
+.article-content h3,
+.chronique-content h3,
+.critique-content h3,
+.reportage-content h3 {
+  font-family: 'Fira Sans', sans-serif !important;
+  font-size: 1.1rem;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  text-transform: none !important; /* Libère la casse face aux anciens styles inline */
+  color: var(--flame);
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+  font-style: normal !important;
+}
+
+/* Harmonisation H4 (parfois utilisé via l'éditeur) */
+.article-content h4,
+.chronique-content h4,
+.critique-content h4,
+.reportage-content h4 {
+  font-family: 'Fira Sans', sans-serif !important;
+  font-size: 0.95rem;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em;
+  text-transform: none !important;
+  color: var(--ember);
+  margin-top: 1.8rem;
+  margin-bottom: 0.6rem;
+  font-style: normal !important;
+}
+
+/* Blockquotes dans les articles */
+.article-content blockquote,
+.chronique-content blockquote,
+.critique-content blockquote {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ink-dim);
+  border-left: 3px solid var(--flame);
+  padding: 1rem 0 1rem 1.5rem;
+  margin: 2rem 0;
+  background: var(--surface);
+}
+
+/* Images dans les articles */
+.article-content img,
+.chronique-content img,
+.critique-content img,
+.reportage-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 2rem 0;
+  border: 1px solid var(--border-light);
+}
+
+/* Figcaptions */
+.article-content figcaption,
+.chronique-content figcaption,
+.reportage-content figcaption {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-faint);
+  margin-top: 0.4rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
+
+/* Liens dans le contenu */
+.article-content a,
+.chronique-content a,
+.critique-content a,
+.reportage-content a,
+.dossier-content a {
+  color: var(--flame);
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+}
+
+.article-content a:hover,
+.chronique-content a:hover,
+.critique-content a:hover {
+  border-bottom-color: var(--flame);
+}
+
+/* Listes dans les articles */
+.article-content ul,
+.article-content ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.article-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+
+/* Responsive article containers */
+@media (max-width: 768px) {
+  .article-read-zone,
+  .chronique-read-zone,
+  .critique-read-zone,
+  .reportage-read-zone,
+  .livre-read-zone {
+    max-width: 100% !important;
+  }
+  
+  .article-sidebar-zone,
+  .article-sidebar {
+    display: none;
+  }
+  
+  .entretien-portrait-container {
+    max-height: 300px !important;
+  }
+}
+
+/* Pagination styles */
+.nav-links {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.nav-links .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--ink-dim);
+  transition: all .15s;
+}
+
+.nav-links .page-numbers.current,
+.nav-links .page-numbers:hover {
+  background-color: var(--flame);
+  border-color: var(--flame);
+  color: #fff;
+}
+
+.nav-links .prev,
+.nav-links .next {
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 1rem;
+}
+
+/* ── MARQUE FINALE D'ARTICLE ── */
+.art-fin-losange {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--flame);
+  transform: rotate(45deg);
+  margin-left: 0.5em;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ── ENCART LIVRE (Bas d'article) ── */
+.encart-livre {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--tam-light);
+  padding: 1.4rem 1.6rem;
+  margin: 2.5rem 0;
+  align-items: start;
+}
+
+.el-cover {
+  width: 100px;
+  aspect-ratio: 2/3;
+  background: linear-gradient(160deg, var(--card), var(--bg));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 3px 3px 0 var(--border);
+}
+
+/* Effet dos de livre */
+.el-cover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: rgba(200, 160, 82, 0.25);
+  z-index: 2;
+}
+
+.el-cover-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--ink-dim);
+  text-align: center;
+  padding: 0.5rem;
+  line-height: 1.3;
+  font-style: italic;
+}
+
+.el-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tam-light);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.el-label::before {
+  content: '';
+  width: 10px;
+  height: 1px;
+  background: var(--tam-light);
+}
+
+.el-titre {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 700 !important;
+  font-style: italic;
+  color: var(--ink) !important;
+  line-height: 1.2;
+  margin: 0 0 0.2rem 0 !important;
+}
+
+.el-auteur {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+  margin-bottom: 0.7rem;
+}
+
+.el-bib {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border-light);
+  padding-top: 0.7rem;
+}
+
+.el-bib-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.6rem;
+  border-right: 1px solid var(--border-light);
+}
+.el-bib-item:last-child {
+  border-right: none;
+}
+
+.el-bib-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.48rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.15rem;
+}
+
+.el-bib-val {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.el-bib-val.lang {
+  color: var(--tam-light);
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .encart-livre {
+    grid-template-columns: 80px 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .el-cover {
+    width: 80px;
+  }
+  .el-bib {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── LEXIQUE INLINE (Version A) ── */
+.lexique-inline {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.72rem;
+  line-height: 2;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--border-light);
+  padding-top: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+.lex-sep-double {
+  display: inline-block;
+  color: var(--border);
+  margin: 0 0.6rem;
+  font-size: 0.9rem;
+}
+
+.lex-head {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tam-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.8rem;
+  font-weight: 600;
+}
+
+/* Séparateur carré entre chaque entrée */
+.lex-sep {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: var(--border);
+  vertical-align: middle;
+  margin: 0 0.7rem;
+  flex-shrink: 0;
+}
+
+.lex-entry {
+  display: inline;
+}
+
+.lex-mot {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--tam-light);
+  font-weight: 600;
+}
+
+/* Les deux barres verticales */
+.lex-bar {
+  display: inline-block;
+  color: var(--border);
+  font-size: 0.7rem;
+  margin: 0 0.35rem;
+  font-style: normal;
+  letter-spacing: 0.05em;
+}
+
+.lex-def {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* Lien Awalen */
+.lex-link {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--flame);
+  border-bottom: 1px solid rgba(255, 117, 24, 0.25);
+  margin-left: 0.35rem;
+  cursor: pointer;
+  vertical-align: middle;
+  white-space: nowrap;
+  transition: border-color 0.12s;
+  text-decoration: none;
+}
+.lex-link:hover {
+  border-color: var(--flame);
+  color: var(--flame);
+}
+
+/* ==========================================================================
+   MODULE EXERGUE (PULLQUOTE) - CONFIGURATION PREMIUM
+   ========================================================================== */
+.exergue {
+    font-family: 'EB Garamond', serif !important;
+    font-size: 0.95rem !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+    color: var(--ink) !important;
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    margin-bottom: 1.5rem;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Le signe typographique géant hors-flux */
+.exergue::before {
+    content: '“';
+    position: absolute;
+    font-family: 'EB Garamond', serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--flame);
+    top: -15px;
+    font-style: normal;
+    user-select: none;
+}
+
+/* Positionnement du signe selon la variante */
+.exergue.gauche::before,
+.exergue.centre::before {
+    left: -2.2rem;
+}
+
+.exergue.droite::before {
+    content: '”'; /* Guillemet fermant (ou ouvert inversé) pour l'équilibre à droite */
+    right: -2.2rem;
+    left: auto;
+}
+
+.exergue.gauche {
+    float: left;
+    width: 58%;
+    max-width: none;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    margin-right: 2rem; /* Espace libéré pour le flux de texte */
+    margin-left: 2.2rem; /* Espace pour le guillemet */
+    text-align: left;
+}
+
+.exergue.droite {
+    float: right;
+    width: 58%;
+    max-width: none;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    margin-left: 2rem; /* Espace libéré pour le flux de texte */
+    margin-right: 2.2rem; /* Espace pour le guillemet */
+    text-align: right;
+}
+
+.exergue.centre {
+    float: none;
+    width: 58%;
+    margin: 2.5rem auto;
+    text-align: center;
+}
+
+/* Sécurité anti-collision des flottants */
+.exergue.gauche + p,
+.exergue.droite + p {
+    overflow: visible;
+}
+
+/* Adaptabilité Responsive Mobile */
+@media (max-width: 600px) {
+    .exergue.gauche, 
+    .exergue.droite,
+    .exergue.centre {
+        float: none;
+        width: 100%;
+        margin-left: 2.2rem;
+        margin-right: 1rem;
+        text-align: left;
+    }
+    .exergue.droite::before {
+        content: '“';
+        left: -2.2rem;
+        right: auto;
+    }
+}

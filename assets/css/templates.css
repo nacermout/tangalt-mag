@@ -1,0 +1,945 @@
+/**
+ * Tangalt Magazine — Styles Gabarits Spécifiques (Phase 3)
+ * ----------------------------------------------------
+ */
+
+/* ── Layout commun aux pages gabarits ── */
+.pb {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+.sh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+.sh h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sh em {
+  font-style: italic;
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+  margin-left: 0.5rem;
+}
+.sd {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 2rem 0 1.3rem;
+}
+.sd h3 {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.sd::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ════════════════════════════
+   1. PROFIL AUTEUR (author.php)
+   ════════════════════════════ */
+.profil-hero {
+  background: linear-gradient(135deg, #1A1208 0%, #2A1A08 70%, #110C08 100%);
+  padding: 4rem 0 0;
+  position: relative;
+  overflow: hidden;
+}
+.profil-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 24px, rgba(200,160,82,0.03) 24px, rgba(200,160,82,0.03) 25px);
+}
+.ph-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+}
+.ph-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 3rem;
+  align-items: end;
+  padding-bottom: 3rem;
+}
+.ph-portrait {
+  width: 200px;
+  height: 260px;
+  background: linear-gradient(160deg, var(--card), var(--surface));
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.ph-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ph-portrait::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50px;
+  height: 50px;
+  background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(200,160,82,0.06) 4px, rgba(200,160,82,0.06) 5px);
+}
+.ph-badge {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.54rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tam-light);
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ph-badge::before {
+  content: '';
+  width: 12px;
+  height: 1px;
+  background: var(--tam-light);
+}
+.ph-nom {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.ph-role {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 1.2rem;
+}
+.ph-stats {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.ps {
+  display: flex;
+  flex-direction: column;
+}
+.ps-n {
+  font-family: 'EB Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--tam-light);
+  line-height: 1;
+}
+.ps-l {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  margin-top: 0.15rem;
+}
+
+.profil-tabs {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+}
+.profil-tabs-i {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+}
+.ptab {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: none;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ptab.active {
+  color: var(--flame);
+  border-bottom-color: var(--flame);
+}
+
+.bio-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+.bio-text p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  line-height: 1.78;
+  color: var(--ink-dim);
+  margin-bottom: 1rem;
+}
+.bio-text p + p {
+  text-indent: 1.5em;
+}
+.bio-fiche {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.3rem;
+  margin-bottom: 1rem;
+}
+.bf-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.3rem;
+}
+.bf-val {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.97rem;
+  color: var(--ink);
+}
+
+.auteur-articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.aa {
+  background: var(--bg);
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: background 0.12s;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+.aa:hover {
+  background: var(--surface);
+}
+.aa-genre {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.aa-titre {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.3rem;
+  flex: 1;
+  transition: color 0.12s;
+}
+.aa:hover .aa-titre {
+  color: var(--flame);
+}
+.aa-date {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.54rem;
+  color: var(--ink-faint);
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ════════════════════════════
+   2. PAGE NUMÉRO (page-numero.php)
+   ════════════════════════════ */
+.numero-hero {
+  background: linear-gradient(135deg, #1A1208, #2A1A08, #110C08);
+  position: relative;
+  overflow: hidden;
+}
+.numero-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(30deg, transparent, transparent 20px, rgba(255,117,24,0.03) 20px, rgba(255,117,24,0.03) 21px);
+}
+.nh-watermark {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'EB Garamond', serif;
+  font-size: 20rem;
+  font-weight: 800;
+  color: rgba(255,117,24,0.04);
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.nh-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 5rem 2rem 4rem;
+  position: relative;
+}
+.nh-surtitre {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--flame);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+.nh-surtitre::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--flame);
+}
+.nh-titre {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 0.9;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.nh-titre span {
+  color: var(--flame);
+}
+.nh-date {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 2.5rem;
+}
+.nh-stats {
+  display: flex;
+  gap: 3rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.nhs {
+  display: flex;
+  flex-direction: column;
+}
+.nhs-n {
+  font-family: 'EB Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--flame);
+  line-height: 1;
+}
+.nhs-l {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+}
+
+.mot-editorial {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--flame);
+  padding: 2rem 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.me-label {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--flame);
+  margin-bottom: 0.8rem;
+}
+.me-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--ink-dim);
+}
+.me-sig {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sommaire-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.so-card {
+  background: var(--bg);
+  padding: 1.4rem;
+  cursor: pointer;
+  transition: background 0.12s;
+  display: flex;
+  gap: 0.9rem;
+  align-items: start;
+  text-decoration: none;
+}
+.so-card:hover {
+  background: var(--surface);
+}
+.so-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--flame);
+  opacity: 0.18;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 2rem;
+  text-align: right;
+}
+.so-genre {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.so-titre {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.2rem;
+  transition: color 0.12s;
+}
+.so-card:hover .so-titre {
+  color: var(--flame);
+}
+.so-auteur {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.58rem;
+  color: var(--ink-faint);
+}
+.num-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+.nn-btn {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: color 0.12s;
+}
+.nn-btn:hover {
+  color: var(--flame);
+}
+.nn-center {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+/* ════════════════════════════
+   3. PAGE DOSSIER INDEX (page-dossiers.php)
+   ════════════════════════════ */
+.dossier-hero {
+  background: linear-gradient(135deg, #1A1208, #2A1A08);
+  padding: 4rem 0 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.dossier-hero::after {
+  content: '▽';
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18rem;
+  color: rgba(255,117,24,0.04);
+  pointer-events: none;
+}
+.dh-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+}
+
+.dossiers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.dos-card {
+  background: var(--bg);
+  cursor: pointer;
+  transition: background 0.12s;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+}
+.dos-card:hover {
+  background: var(--surface);
+}
+.dos-cover {
+  height: 160px;
+  position: relative;
+  background: linear-gradient(160deg, var(--card), var(--surface));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+}
+.dos-cover-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--flame);
+  opacity: 0.12;
+}
+.dos-cover-label {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 1rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--flame);
+}
+.dos-body {
+  padding: 1.3rem;
+}
+.dos-titre {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+  transition: color 0.12s;
+}
+.dos-card:hover .dos-titre {
+  color: var(--flame);
+}
+.dos-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  margin-bottom: 0.7rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dos-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-light);
+}
+.dos-meta {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.55rem;
+  color: var(--ink-faint);
+}
+.dos-nb {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.55rem;
+  color: var(--flame);
+}
+
+/* ════════════════════════════
+   4. PAGE 404 (404.php)
+   ════════════════════════════ */
+.p404-wrap {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.p404-glyph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(15rem, 25vw, 28rem);
+  font-weight: 800;
+  color: var(--border);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+  letter-spacing: -0.05em;
+  opacity: 0.5;
+}
+.p404-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+.p404-badge {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--flame);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.p404-badge::before, .p404-badge::after {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--flame);
+}
+.p404-titre {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+.p404-proverbe {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--tam-light);
+  line-height: 1.65;
+  border-left: 2px solid var(--tam-light);
+  padding-left: 1.2rem;
+  margin: 1.5rem auto;
+  text-align: left;
+}
+.p404-trad {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--ink-faint);
+  padding-left: 1.2rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+.p404-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  margin-bottom: 2rem;
+}
+.p404-btns {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.p404-btn {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+.p404-btn.primary {
+  background: var(--flame);
+  color: #fff;
+  border: 1px solid var(--flame);
+}
+.p404-btn.primary:hover {
+  background: var(--ember);
+}
+.p404-btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-faint);
+}
+.p404-btn.secondary:hover {
+  border-color: var(--tam-light);
+  color: var(--tam-light);
+}
+
+/* ════════════════════════════
+   5. MENTIONS LÉGALES
+   ════════════════════════════ */
+.legal-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.legal-nav {
+  position: sticky;
+  top: 80px;
+}
+.legal-nav-item {
+  display: block;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  padding: 0.5rem 0.8rem;
+  border-left: 2px solid var(--border);
+  cursor: pointer;
+  transition: all 0.12s;
+  margin-bottom: 2px;
+  text-decoration: none;
+}
+.legal-nav-item:hover {
+  color: var(--ink);
+  border-left-color: var(--ink-faint);
+}
+.legal-nav-item.active {
+  color: var(--flame);
+  border-left-color: var(--flame);
+}
+.legal-section {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 80px;
+}
+.legal-h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.legal-h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1rem 0 0.4rem;
+}
+.legal-p {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.97rem;
+  line-height: 1.78;
+  color: var(--ink-dim);
+  margin-bottom: 0.7rem;
+}
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.68rem;
+}
+.legal-table th {
+  background: var(--surface);
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+}
+.legal-table td {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--border);
+  color: var(--ink-dim);
+}
+.legal-table tr:nth-child(even) td {
+  background: var(--surface);
+}
+
+/* ════════════════════════════
+   6. PLAN DU SITE
+   ════════════════════════════ */
+.sitemap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.sm-section {
+  background: var(--bg);
+  padding: 1.4rem;
+}
+.sm-titre {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--flame);
+}
+.sm-titre::before {
+  content: '';
+  width: 12px;
+  height: 1px;
+  background: var(--flame);
+}
+.sm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sm-item {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sm-item:last-child {
+  border-bottom: none;
+}
+.sm-link {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.97rem;
+  color: var(--ink-dim);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: color 0.12s;
+  text-decoration: none;
+}
+.sm-link:hover {
+  color: var(--flame);
+}
+.sm-link::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.sm-link:hover::before {
+  background: var(--flame);
+}
+.sm-sub {
+  margin-left: 1.2rem;
+  margin-top: 0.2rem;
+}
+.sm-sub .sm-item {
+  padding: 0.2rem 0;
+}
+.sm-sub .sm-link {
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+}
+.sm-sub .sm-link::before {
+  width: 3px;
+  height: 3px;
+}
+
+/* ════════════════════════════
+   RESPONSIVE
+   ════════════════════════════ */
+@media (max-width: 900px) {
+  .ph-grid, .bio-layout, .legal-layout {
+    grid-template-columns: 1fr;
+  }
+  .legal-nav {
+    position: static;
+    margin-bottom: 2rem;
+  }
+  .ph-portrait {
+    width: 160px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dossiers-grid, .auteur-articles, .sommaire-grid {
+    grid-template-columns: 1fr;
+  }
+  .sitemap-grid {
+    grid-template-columns: 1fr;
+  }
+  .nh-watermark {
+    display: none;
+  }
+  .mot-editorial {
+    padding: 1.5rem;
+  }
+  .ph-stats {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand entretien — Tangalt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#110C08; --surface:#1C1208; --card:#231608;
+      --border:#3A2510; --orange:#f58027; --ember:#C4601A;
+      --text:#E2C9A8; --dim:#8A6A4A; --tam:#C8A052; --cream:#F5ECD8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'EB Garamond',Georgia,serif;font-size:18px;line-height:1.75;min-height:100vh;}
+
+    #prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--ember));width:0%;z-index:200;transition:width .08s linear;}
+
+    .hdr{position:sticky;top:0;z-index:100;background:rgba(17,12,8,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+    .hdr-i{max-width:1100px;margin:0 auto;padding:0 2rem;height:52px;display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:'EB Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--orange);letter-spacing:.06em;text-decoration:none;}
+    .logo em{color:var(--dim);font-weight:400;font-size:.78rem;margin-left:.7rem;font-family:'Fira Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;font-style:normal;}
+    .nav{display:flex;gap:1.6rem;}
+    .nav a{font-family:'Fira Sans',sans-serif;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .15s;}
+    .nav a:hover{color:var(--orange);}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:0 auto;padding:4rem 2rem 0;}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;font-family:'Fira Sans',sans-serif;font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);border:1px solid var(--ember);padding:.28rem .9rem;border-radius:2px;margin-bottom:1.8rem;}
+    .badge::before{content:'';width:18px;height:1px;background:var(--orange);}
+    .iname{font-family:'EB Garamond',serif;font-size:clamp(2.8rem,5vw,4.4rem);font-weight:800;line-height:1.0;color:var(--cream);letter-spacing:-.01em;margin-bottom:.35rem;}
+    .isub{font-family:'Fira Sans',sans-serif;font-size:.78rem;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:2.5rem;}
+
+    /* Intro grid */
+    .igrid{display:grid;grid-template-columns:260px 1fr;gap:3.5rem;align-items:start;padding-bottom:3.5rem;border-bottom:1px solid var(--border);}
+    .pframe{width:260px;aspect-ratio:3/4;background:var(--card);border:1px solid var(--border);overflow:hidden;position:relative;}
+    .pph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;background:linear-gradient(160deg,#2C1A0A 0%,#1A0E06 60%,#0E0804 100%);}
+    .pini{font-family:'EB Garamond',serif;font-size:4rem;font-weight:600;color:var(--orange);opacity:.3;letter-spacing:.05em;}
+    .pframe::after{content:'';position:absolute;bottom:0;right:0;width:80px;height:80px;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(245,128,39,.06) 4px,rgba(245,128,39,.06) 5px),repeating-linear-gradient(-45deg,transparent,transparent 4px,rgba(245,128,39,.06) 4px,rgba(245,128,39,.06) 5px);}
+    .pcap{font-family:'Fira Sans',sans-serif;font-size:.63rem;color:var(--dim);margin-top:.6rem;line-height:1.4;border-left:1px solid var(--border);padding-left:.7rem;}
+    .iright{padding-top:.4rem;}
+    .chapo{font-family:'EB Garamond',serif;font-size:1.28rem;font-style:italic;line-height:1.65;color:var(--cream);margin-bottom:2rem;padding-bottom:1.8rem;border-bottom:1px solid var(--border);}
+    .bio{background:var(--card);border:1px solid var(--border);border-left:2px solid var(--orange);padding:1.2rem 1.4rem;margin-bottom:1.8rem;}
+    .biolbl{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;}
+    .biotxt{font-family:'Fira Sans',sans-serif;font-size:.82rem;line-height:1.65;color:var(--text);font-weight:300;}
+    .meta{display:flex;align-items:center;justify-content:space-between;font-family:'Fira Sans',sans-serif;font-size:.7rem;color:var(--dim);}
+    .meta .by{color:var(--text);font-weight:500;}
+
+    /* ── Corps entretien ── */
+    .body{max-width:780px;margin:0 auto;padding:3rem 2rem 5rem;}
+
+    .itiit{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:1rem;margin:2.8rem 0 1.4rem;}
+    .itiit:first-child{margin-top:0;}
+    .itiit::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* Q/R resserrés */
+    .qr{margin-bottom:1.4rem;}
+
+    .q{display:flex;gap:.9rem;margin-bottom:.45rem;align-items:baseline;}
+    .qm{font-family:'EB Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--orange);line-height:1;flex-shrink:0;width:1.8rem;text-align:right;}
+    .qt{font-family:'EB Garamond',serif;font-size:1.05rem;font-style:italic;font-weight:500;line-height:1.55;color:var(--cream);}
+
+    .r{display:flex;gap:.9rem;align-items:baseline;}
+    /* Initiale du répondant — même gabarit que T. mais crème atténué */
+    .rm{font-family:'EB Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--cream);opacity:.45;line-height:1;flex-shrink:0;width:1.8rem;text-align:right;}
+    .rt{font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.72;color:var(--text);}
+    .rt p+p{margin-top:.5rem;}
+    .rt.tam{color:var(--tam);font-style:italic;}
+
+    .t{color:var(--tam);font-style:italic;}
+    .tradnote{color:var(--dim);font-style:normal;font-size:.78rem;font-family:'Fira Sans',sans-serif;margin-top:.6rem;line-height:1.55;}
+
+    /* ── Exergues encadrés flottants ── */
+    .exergue{
+      width:210px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-top:2px solid var(--orange);
+      padding:1.1rem 1.1rem .9rem;
+      position:relative;
+    }
+    .exergue::before{
+      content:'\201C';
+      font-family:'EB Garamond',serif;
+      font-size:3rem;line-height:.8;
+      color:var(--orange);opacity:.18;
+      position:absolute;top:.3rem;left:.6rem;
+    }
+    .exergue p{
+      font-family:'EB Garamond',serif;
+      font-size:1.0rem;font-style:italic;
+      line-height:1.48;color:var(--cream);
+      position:relative;z-index:1;
+    }
+    .exergue cite{
+      display:block;
+      font-family:'Fira Sans',sans-serif;
+      font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--dim);margin-top:.65rem;font-style:normal;
+    }
+    .exergue.left{float:left;margin:.2rem 1.6rem .8rem 0;}
+    .exergue.right{float:right;margin:.2rem 0 .8rem 1.6rem;}
+    .clearfix::after{content:'';display:table;clear:both;}
+
+    /* Séparateur fin */
+    .sep{display:flex;align-items:center;gap:1rem;margin:2.5rem 0;}
+    .sep::before,.sep::after{content:'';flex:1;height:1px;background:var(--border);}
+    .sep span{font-family:'EB Garamond',serif;font-size:1.4rem;color:var(--orange);opacity:.45;}
+
+    /* Footer */
+    .ft{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--ember);padding:1.6rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+    .fti{display:flex;align-items:center;gap:1rem;}
+    .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--ember));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .av span{font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:#fff;}
+    .ftn{font-family:'Fira Sans',sans-serif;font-size:.82rem;font-weight:500;color:var(--cream);}
+    .ftr{font-family:'Fira Sans',sans-serif;font-size:.63rem;color:var(--dim);margin-top:.1rem;}
+    .fta{display:flex;gap:.7rem;}
+    .bs{display:flex;align-items:center;gap:.4rem;font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1.1rem;border:1px solid var(--border);color:var(--dim);background:transparent;cursor:pointer;transition:border-color .15s,color .15s;border-radius:2px;}
+    .bs:hover{border-color:var(--orange);color:var(--orange);}
+    .bp{display:flex;align-items:center;gap:.4rem;font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1.1rem;background:var(--orange);color:#fff;border:1px solid var(--orange);cursor:pointer;transition:background .15s;border-radius:2px;}
+    .bp:hover{background:var(--ember);border-color:var(--ember);}
+
+    #topb{position:fixed;bottom:2rem;right:2rem;width:38px;height:38px;background:var(--orange);border:none;border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:50;}
+    #topb.on{opacity:1;}
+    .tifi{color:var(--tam);}
+
+    @media(max-width:720px){
+      .igrid{grid-template-columns:1fr;}
+      .pframe{width:100%;aspect-ratio:4/3;}
+      .nav{display:none;}
+      .exergue.left,.exergue.right{float:none;width:100%;margin:1rem 0;}
+    }
+  </style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hdr">
+  <div class="hdr-i">
+    <a href="#" class="logo">Tangalt<em>Revue de littérature amazighe</em></a>
+    <nav class="nav">
+      <a href="#">Revue</a><a href="#">Entretiens</a><a href="#">Poèmes</a><a href="#">Critiques</a><a href="#">Amawal</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="badge">Grand entretien</div>
+  <h1 class="iname">Mariana Bendou</h1>
+  <p class="isub">Militante culturelle · Bucarest — Montréal</p>
+
+  <div class="igrid">
+    <div>
+      <div class="pframe">
+        <div class="pph">
+          <div class="pini">MB</div>
+          <div style="font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,128,39,.25);">Portrait</div>
+        </div>
+      </div>
+      <p class="pcap">Mariana Bendou, Montréal, 2025.<br>© Tangalt / Nacer Mouterfi</p>
+    </div>
+    <div class="iright">
+      <p class="chapo">Née en Roumanie d'un père kabyle et d'une mère moldave, Mariana Bendou a grandi entre deux langues et deux rives du monde. Aujourd'hui installée à Montréal, elle milite pour la sauvegarde de la littérature orale <span class="t">taqbaylit</span> et publie des traductions inédites de contes de la région de Béjaïa. Tangalt l'a rencontrée un soir de novembre, entre une répétition de chants <span class="t">izlan</span> et un atelier d'écriture pour la diaspora amazighe.</p>
+      <div class="bio">
+        <div class="biolbl">Repères</div>
+        <p class="biotxt">Mariana Bendou est née en 1981 à Bucarest. Docteure en littératures comparées de l'Université de Montréal, elle enseigne la traduction littéraire et dirige le collectif <em>Timura</em>, dédié à la valorisation des patrimoines amazighs en diaspora. Elle est l'auteure de <em>De l'autre côté du Djurdjura</em> (L'Harmattan, 2022) et de la traduction en français de <em>Tafunast igujilen</em>, recueil de contes kabyles traditionnels.</p>
+      </div>
+      <div class="meta">
+        <div>Entretien mené par&nbsp;<span class="by">Nacer Mouterfi</span></div>
+        <time>Novembre 2025 · Montréal</time>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="itiit">Entre deux rives</div>
+
+  <div class="qr">
+    <div class="q"><span class="qm">T.</span><span class="qt">Comment grandit-on entre une langue balkanique et une identité kabyle que l'on n'a jamais vraiment habitée géographiquement ?</span></div>
+    <div class="r"><span class="rm">MB.</span>
+      <div class="rt">
+        <p>On grandit dans l'entre-deux — et au début, on croit que c'est un manque. Mon père parlait kabyle avec lui-même, dans les moments intenses, quand il cherchait le mot juste ou quand il était en colère. Pour moi, enfant, c'était une langue de l'intériorité, inaccessible, presque sacrée. Je comprenais l'émotion avant les mots.</p>
+        <p>C'est beaucoup plus tard — à Montréal, au contact de la communauté — que j'ai compris que cet entre-deux n'était pas un déficit. C'était un point d'observation rare. Je n'avais pas la langue en héritage direct, mais j'avais le désir de la langue. Et le désir est parfois un meilleur moteur que l'évidence.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qr clearfix">
+    <div class="q"><span class="qm">T.</span><span class="qt">Il y a un mot kabyle, <span class="t">tafat</span>, que vous utilisez souvent dans vos écrits. Pourquoi celui-là en particulier ?</span></div>
+    <div class="r"><span class="rm">MB.</span>
+      <div class="rt">
+        <div class="exergue right">
+          <p>Le désir de la langue est parfois un meilleur moteur que l'héritage direct.</p>
+          <cite>— Mariana Bendou</cite>
+        </div>
+        <p><span class="t">Tafat</span> veut dire lumière, mais ce n'est pas la lumière brutale du soleil de midi. C'est la lumière qui revient — celle de l'aurore, ou celle que l'on rallume après une absence. Il y a dans ce mot une idée de résurgence que je ne retrouve ni en français ni en roumain avec la même densité.</p>
+        <p>Quand j'écris sur la diaspora, <span class="t">tafat</span> dit quelque chose que « renaissance » ou « renouveau » ne parvient pas à saisir. C'est une lumière qui a de la mémoire.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="itiit">Traduire ce qui résiste</div>
+
+  <div class="qr">
+    <div class="q"><span class="qm">T.</span><span class="qt">Votre traduction de <em>Tafunast igujilen</em> a été saluée pour sa fidélité à l'oralité. Comment traduit-on ce qui est fait pour être dit, pas écrit ?</span></div>
+    <div class="r"><span class="rm">MB.</span>
+      <div class="rt">
+        <p>C'est la question fondamentale. Le conte kabyle oral a une musique — des répétitions, des formules, des silences qui font partie du sens. Si vous les effacez pour produire un texte « propre », vous trahissez. Si vous les conservez tels quels, le lecteur francophone décroche parce que la répétition, dans sa culture de l'écrit, signifie une faute de style.</p>
+        <p>J'ai trouvé une voie médiane : conserver la structure répétitive mais varier très légèrement le lexique à chaque occurrence. C'est une trahison consentie, documentée, assumée — la seule honnêteté possible en traduction.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qr clearfix">
+    <div class="q"><span class="qm">T.</span><span class="qt">Vous évoquez « les mots orphelins » — ceux qu'aucune langue cible ne peut accueillir. Un exemple ?</span></div>
+    <div class="r"><span class="rm">MB.</span>
+      <div class="rt">
+        <div class="exergue left">
+          <p><span class="t">Agdud</span> n'a pas besoin d'un État pour exister. C'est précisément ce que le français ne sait pas dire.</p>
+          <cite>— Mariana Bendou</cite>
+        </div>
+        <p><span class="t">Agdud</span>. En kabyle, ce mot désigne à la fois le peuple, la communauté humaine et une forme de légitimité collective qui ne passe par aucune institution. C'est un mot politique au sens le plus archaïque — la force que tient une communauté du seul fait de son existence partagée.</p>
+        <p>En français, on peut dire « le peuple », « la communauté », « la nation » — mais aucun de ces mots ne porte ce sens de légitimité immanente, non délégée. <span class="t">Agdud</span> n'a pas besoin d'un État pour exister. C'est précisément ce que le français ne sait pas dire.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="itiit"><span class="tifi">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>&nbsp;· La langue en sa voix</div>
+
+  <div class="qr">
+    <div class="q"><span class="qm">T.</span><span class="qt">Nous vous posons la question en kabyle — <em>D acu i tebɣiḍ ad tiniḍ i yimdanen ara iɣren Tangalt ?</em></span></div>
+    <div class="r"><span class="rm">MB.</span>
+      <div class="rt tam">
+        <p>Ansi ara d-yili wayen i d-nniɣ ? Taqbaylit d tutlayt n wemdan. Mačči d tutlayt n yiɣerfan neɣ n tesnilest. Tutlayt ara neqqar ass-a « amaziɣ » d azal, d tiwizi, d tallalt. Ur tt-nessefk ara s teɣzi n wezwel, neɣ s teɣzi n tferrist. Nesseɛfu-tt acku d nutenti i d-yennzan wayen id-yella.</p>
+        <p class="tradnote">[Traduction : Comment pourrais-je dire ce que j'ai à dire ? Le kabyle est la langue de l'humain. Pas la langue des frontières ou de la linguistique. La langue que nous appelons aujourd'hui « amazighe » est une valeur, un lien, une liberté. Il ne faut pas la mesurer à l'étendue de son territoire. Nous la défendons parce que c'est elle qui a gardé ce qui existait.]</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="itiit">Tangalt et l'avenir de la revue</div>
+
+  <div class="qr clearfix">
+    <div class="q"><span class="qm">T.</span><span class="qt">Que représente pour vous l'existence d'une revue comme Tangalt dans l'espace culturel amazigh de la diaspora ?</span></div>
+    <div class="r"><span class="rm">MB.</span>
+      <div class="rt">
+        <div class="exergue right">
+          <p>Dans un contexte où tout pousse à l'éparpillement, la régularité est une forme de résistance.</p>
+          <cite>— Mariana Bendou</cite>
+        </div>
+        <p>Une revue, c'est d'abord une régularité. Le fait que Tangalt paraisse chaque lundi est politique en soi — cela dit : nous sommes là, nous continuons, la semaine n'est pas passée sans que la littérature amazighe ait été présente dans le monde. Dans un contexte où tout pousse à l'éparpillement, la régularité est une forme de résistance.</p>
+        <p>Mais Tangalt est aussi un espace de légitimation. Quand un poème paraît dans une revue qui a un nom, une ligne éditoriale, un comité de lecture — ce poème existe autrement. Il entre dans une tradition. <span class="t">Tangalt</span> — l'hirondelle — revient chaque année. C'est cela que la revue incarne : le retour, la fidélité, la <span class="t">tafat</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"><span>✦</span></div>
+
+  <div class="ft">
+    <div class="fti">
+      <div class="av"><span>NM</span></div>
+      <div>
+        <p class="ftn">Nacer Mouterfi</p>
+        <p class="ftr">Directeur de publication · Tangalt</p>
+      </div>
+    </div>
+    <div class="fta">
+      <button class="bs">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Partager
+      </button>
+      <button class="bp">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Sauvegarder
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<button id="topb" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">
+  <svg width="15" height="15" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  const prog = document.getElementById('prog');
+  const topb = document.getElementById('topb');
+  window.addEventListener('scroll', () => {
+    const st = document.documentElement.scrollTop;
+    const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    prog.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+    topb.classList.toggle('on', st > 400);
+  });
+</script>
+</body>
+</html>

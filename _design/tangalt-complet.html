@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Tangalt — Kit complet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#F7F3EF;--surface:#EFE7DC;--card:#E8DDD4;
+      --border:#D5C9BC;--border-light:#E8DDD4;
+      --ink:#1A1410;--ink-dim:#6B5744;--ink-faint:#A8917E;
+      --flame:#FF7518;--ember:#BF5700;
+      --tam:#8B6914;--tam-light:#C8A052;--tam-pale:#FBF5E6;
+      --cream:#1A1410;
+      /* Cinéma — violet nuit */
+      --ci:#2A1060;--ci-light:#7A50C8;--ci-pale:#F2EEFF;
+      /* Arts visuels — terre cuite */
+      --ar:#6A2A1A;--ar-light:#C4623A;--ar-pale:#FBF0EA;
+      /* Patrimoine oral — vert profond */
+      --po:#1A4A2A;--po-light:#3A9A5A;--po-pale:#EEF8F2;
+      /* Institutionnel — bleu ardoise */
+      --in:#1A2A4A;--in-light:#3A6AB5;--in-pale:#EEF3FB;
+    }
+    [data-theme="dark"]{
+      --bg:#110C08;--surface:#1C1208;--card:#231608;
+      --border:#3A2510;--border-light:#2E1C0E;
+      --ink:#E2C9A8;--ink-dim:#8A6A4A;--ink-faint:#5A4030;
+      --flame:#f58027;--ember:#C4601A;
+      --tam:#8B6914;--tam-light:#C8A052;--tam-pale:rgba(139,105,20,.12);
+      --cream:#F5ECD8;
+      --ci:#3A1A80;--ci-light:#9A70E8;--ci-pale:rgba(42,16,96,.15);
+      --ar:#8A3A28;--ar-light:#D4724A;--ar-pale:rgba(106,42,26,.12);
+      --po:#1E5A32;--po-light:#4AB56A;--po-pale:rgba(26,74,42,.12);
+      --in:#1E3258;--in-light:#4A7ACA;--in-pale:rgba(26,42,74,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s;}
+    a{color:inherit;text-decoration:none;}
+    .tam{color:var(--tam-light);font-style:italic;}
+    #prog{position:fixed;top:0;left:0;z-index:500;height:2px;width:0%;background:linear-gradient(90deg,var(--flame),var(--ember));transition:width .08s linear;}
+
+    /* ══ Kit nav ══ */
+    .kit-bar{position:sticky;top:0;z-index:300;background:rgba(26,20,16,.97);border-bottom:1px solid rgba(255,255,255,.07);}
+    .kit-top{max-width:1280px;margin:0 auto;padding:0 2rem;height:50px;display:flex;align-items:center;justify-content:space-between;}
+    .klogo{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:.04em;}
+    .klogo span{color:var(--flame);}
+    .kb-r{display:flex;align-items:center;gap:.7rem;}
+    .kb-m{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .65rem;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);background:none;cursor:pointer;transition:color .15s;}
+    .kb-m:hover{color:var(--flame);}
+    .kit-tabs{border-top:1px solid rgba(255,255,255,.06);overflow-x:auto;}
+    .kit-tabs::-webkit-scrollbar{height:2px;}
+    .kit-tabs::-webkit-scrollbar-thumb{background:var(--flame);}
+    .tabs-i{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;}
+    .tb{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);background:none;border:none;padding:.7rem 1.1rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;display:flex;align-items:center;gap:.4rem;}
+    .tb:hover{color:rgba(255,255,255,.75);}
+    .tb.active{color:#fff;border-bottom-color:var(--flame);}
+    .tpl{display:none;}.tpl.active{display:block;}
+
+    /* ══ Composants communs ══ */
+    .pb{max-width:1280px;margin:0 auto;padding:3rem 2rem 5rem;}
+    .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+    .sh h2{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--cream);}
+    .sh em{font-style:italic;color:var(--ink-faint);font-size:.95rem;margin-left:.4rem;}
+    .sd{display:flex;align-items:center;gap:.7rem;margin:2.2rem 0 1.3rem;}
+    .sd h3{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;}
+    .sd::after{content:'';flex:1;height:1px;background:var(--border);}
+    .vp{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid;padding-bottom:.1rem;display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;transition:color .15s;}
+    .vp::after{content:'→';}
+    .hero-band{position:relative;overflow:hidden;}
+    .hero-i{max-width:1280px;margin:0 auto;padding:4rem 2rem 3.5rem;position:relative;}
+    .h-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid;padding:.28rem .9rem;margin-bottom:1.6rem;}
+    .h-badge::before{content:'';width:14px;height:1px;}
+    .htit{font-family:'EB Garamond',serif;font-size:clamp(2.2rem,4.5vw,4.5rem);font-weight:800;line-height:.95;color:#fff;margin-bottom:.6rem;letter-spacing:-.02em;}
+    .htit em{display:block;font-style:normal;}
+    .hdesc{font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.4);max-width:600px;line-height:1.7;margin-bottom:2.5rem;}
+    .hstats{display:flex;gap:2.2rem;flex-wrap:wrap;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.08);}
+    .hs{display:flex;flex-direction:column;}
+    .hs-n{font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:700;line-height:1;}
+    .hs-l{font-family:'Fira Sans',sans-serif;font-size:.53rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.18rem;}
+
+    /* Grilles génériques */
+    .g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1.2rem;}
+    .g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1.2rem;}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1.2rem;}
+    .gc{background:var(--bg);padding:1.3rem;cursor:pointer;transition:background .15s;}
+    .gc:hover{background:var(--surface);}
+    .gc-type{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.35rem;}
+    .gc-titre{font-family:'EB Garamond',serif;font-size:1.02rem;font-weight:700;color:var(--cream);margin-bottom:.2rem;line-height:1.2;transition:color .12s;}
+    .gc-meta{font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);margin-bottom:.4rem;}
+    .gc-desc{font-family:'EB Garamond',serif;font-size:.87rem;font-style:italic;line-height:1.52;color:var(--ink-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .gc-tags{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.5rem;}
+    .gtag{font-family:'Fira Sans',sans-serif;font-size:.49rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .38rem;border:1px solid var(--border);color:var(--ink-faint);}
+    .gtag.ref{color:var(--flame);border-color:rgba(255,117,24,.2);}
+
+    /* Vedette artiste */
+    .ved{display:grid;grid-template-columns:180px 1fr;gap:2rem;border:1px solid var(--border);padding:1.8rem;cursor:pointer;transition:background .15s;margin-bottom:1rem;}
+    .ved:hover{background:var(--surface);}
+    .ved-p{aspect-ratio:3/4;background:linear-gradient(160deg,var(--card),var(--surface));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+    .ved-ini{font-family:'EB Garamond',serif;font-size:3rem;font-weight:700;opacity:.2;}
+    .ved-b .vt{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem;}
+    .ved-b .vt::before{content:'';width:12px;height:1px;}
+    .ved-nom{font-family:'EB Garamond',serif;font-size:clamp(1.6rem,2.5vw,2.4rem);font-weight:800;line-height:1;color:var(--cream);margin-bottom:.25rem;}
+    .ved-dates{font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem;}
+    .ved-desc{font-family:'EB Garamond',serif;font-size:.97rem;line-height:1.7;color:var(--ink-dim);margin-bottom:.8rem;}
+    .ved-films{font-family:'EB Garamond',serif;font-size:.88rem;font-style:italic;line-height:1.6;color:var(--ink-dim);}
+    .ved-films strong{color:var(--cream);font-style:normal;}
+
+    /* Tags pill */
+    .tp{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border:1px solid var(--border);color:var(--ink-faint);display:inline-block;margin:.15rem .15rem 0 0;}
+
+    /* ═══════════════════════
+       CINÉMA
+    ═══════════════════════ */
+    .ci-hero{background:linear-gradient(135deg,#0A0418 0%,#160830 60%,#110C08 100%);}
+    .ci-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(122,80,200,.04) 20px,rgba(122,80,200,.04) 21px);}
+    .ci-hero::after{content:'🎬';position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:14rem;opacity:.04;pointer-events:none;}
+    .gc:hover .gc-titre{color:var(--ci-light);}
+
+    /* ═══════════════════════
+       ARTS VISUELS
+    ═══════════════════════ */
+    .ar-hero{background:linear-gradient(135deg,#200A04 0%,#2A1008 60%,#110C08 100%);}
+    .ar-gc:hover .gc-titre{color:var(--ar-light);}
+
+    /* ═══════════════════════
+       PATRIMOINE ORAL
+    ═══════════════════════ */
+    .po-hero{background:linear-gradient(135deg,#081A0E 0%,#0E2A18 60%,#110C08 100%);}
+    .proverbe-card{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--po-light);padding:1.4rem 1.6rem;margin-bottom:.8rem;cursor:pointer;transition:background .15s;}
+    .proverbe-card:hover{background:var(--surface);}
+    .pv-tam{font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--tam-light);margin-bottom:.35rem;line-height:1.5;}
+    .pv-fr{font-family:'EB Garamond',serif;font-size:.95rem;color:var(--ink-dim);margin-bottom:.4rem;font-style:italic;}
+    .pv-theme{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);}
+    .conte-card{background:var(--bg);border:1px solid var(--border);padding:1.4rem;cursor:pointer;transition:background .15s;}
+    .conte-card:hover{background:var(--surface);}
+    .co-titre{font-family:'EB Garamond',serif;font-size:1.08rem;font-weight:700;color:var(--cream);margin-bottom:.25rem;}
+    .conte-card:hover .co-titre{color:var(--po-light);}
+    .co-tam{font-family:'EB Garamond',serif;font-size:.88rem;font-style:italic;color:var(--tam-light);margin-bottom:.3rem;}
+    .co-desc{font-family:'EB Garamond',serif;font-size:.87rem;font-style:italic;line-height:1.52;color:var(--ink-dim);}
+
+    /* ═══════════════════════
+       FONCTIONNEL
+    ═══════════════════════ */
+
+    /* Infolettre */
+    .newsletter-hero{
+      background:linear-gradient(135deg,#1A1208,#2A1A08);
+      border:1px solid var(--border);
+      border-top:3px solid var(--flame);
+      padding:4rem 3rem;
+      text-align:center;
+      margin-bottom:3rem;
+      position:relative;overflow:hidden;
+    }
+    .newsletter-hero::before{content:'✉';position:absolute;font-size:16rem;color:rgba(255,117,24,.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+    .nl-badge{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);margin-bottom:1rem;}
+    .nl-titre{font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;color:#fff;line-height:1.05;margin-bottom:.6rem;}
+    .nl-titre em{color:var(--flame);font-style:normal;}
+    .nl-desc{font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.4);max-width:550px;margin:0 auto 2.5rem;line-height:1.65;}
+    .nl-form{display:flex;gap:0;max-width:500px;margin:0 auto;background:var(--border);border:1px solid var(--border);}
+    .nl-input{flex:1;background:var(--bg);border:none;outline:none;padding:.85rem 1.2rem;font-family:'EB Garamond',serif;font-size:1rem;color:var(--ink);}
+    [data-theme="dark"] .nl-input{background:var(--card);color:var(--cream);}
+    .nl-input::placeholder{color:var(--ink-faint);font-style:italic;}
+    .nl-btn{background:var(--flame);border:none;color:#fff;padding:.85rem 1.6rem;font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .15s;white-space:nowrap;}
+    .nl-btn:hover{background:var(--ember);}
+    .nl-prefs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.5rem;}
+    .nl-pref{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.08em;padding:.25rem .8rem;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.4);cursor:pointer;transition:all .15s;}
+    .nl-pref:hover,.nl-pref.active{border-color:var(--flame);color:#fff;background:rgba(255,117,24,.15);}
+    .nl-stats{display:flex;gap:3rem;justify-content:center;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.07);}
+    .nl-stat{text-align:center;}
+    .nl-stat-n{font-family:'EB Garamond',serif;font-size:2rem;font-weight:700;color:var(--flame);}
+    .nl-stat-l{font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.15rem;}
+
+    /* Page Contribuer */
+    .contrib-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2.5rem;}
+    .step{background:var(--bg);padding:1.8rem 1.4rem;position:relative;}
+    .step-num{font-family:'EB Garamond',serif;font-size:3rem;font-weight:800;color:var(--flame);opacity:.15;line-height:1;margin-bottom:.4rem;}
+    .step-titre{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.4rem;}
+    .step-desc{font-family:'Fira Sans',sans-serif;font-size:.63rem;line-height:1.55;color:var(--ink-dim);}
+    .contrib-genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2.5rem;}
+    .cg{background:var(--bg);padding:1.2rem;cursor:pointer;transition:background .15s;border-top:2px solid transparent;}
+    .cg:hover{background:var(--surface);border-top-color:var(--flame);}
+    .cg-icon{font-size:1.4rem;margin-bottom:.4rem;}
+    .cg-nom{font-family:'EB Garamond',serif;font-size:1.02rem;font-weight:700;color:var(--cream);margin-bottom:.2rem;}
+    .cg:hover .cg-nom{color:var(--flame);}
+    .cg-desc{font-family:'Fira Sans',sans-serif;font-size:.62rem;line-height:1.5;color:var(--ink-dim);}
+    .cg-req{font-family:'Fira Sans',sans-serif;font-size:.55rem;color:var(--flame);margin-top:.4rem;}
+    .contrib-form-zone{background:var(--surface);border:1px solid var(--border);padding:2.5rem;}
+    .form-label{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.4rem;margin-top:1.2rem;}
+    .form-label:first-child{margin-top:0;}
+    .form-input,.form-select,.form-textarea{width:100%;background:var(--bg);border:1px solid var(--border);padding:.7rem 1rem;font-family:'EB Garamond',serif;font-size:1rem;color:var(--ink);outline:none;transition:border-color .15s;}
+    [data-theme="dark"] .form-input,[data-theme="dark"] .form-select,[data-theme="dark"] .form-textarea{background:var(--card);color:var(--cream);}
+    .form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--flame);}
+    .form-textarea{min-height:120px;resize:vertical;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .form-submit{background:var(--flame);border:none;color:#fff;padding:.85rem 2.5rem;font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .15s;margin-top:1.5rem;}
+    .form-submit:hover{background:var(--ember);}
+    .form-note{font-family:'Fira Sans',sans-serif;font-size:.62rem;color:var(--ink-faint);margin-top:.7rem;font-style:italic;}
+
+    /* Archives */
+    .archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;}
+    .archive-card{background:var(--bg);padding:1rem 1.1rem;cursor:pointer;transition:background .15s;border-top:2px solid transparent;}
+    .archive-card:hover{background:var(--surface);border-top-color:var(--flame);}
+    .arc-vol{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--flame);margin-bottom:.2rem;}
+    .arc-num{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--cream);line-height:1;}
+    .archive-card:hover .arc-num{color:var(--flame);}
+    .arc-date{font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);margin-top:.2rem;}
+    .arc-nb{font-family:'Fira Sans',sans-serif;font-size:.55rem;color:var(--ink-faint);margin-top:.3rem;}
+    .archive-vol-header{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tam-light);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.8rem;}
+    .archive-vol-header::after{content:'';flex:1;height:1px;background:var(--border);}
+
+    /* Agenda */
+    .agenda-mois{margin-bottom:2.5rem;}
+    .mois-header{font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--flame);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;}
+    .mois-header::after{content:'';flex:1;height:1px;background:var(--border);}
+    .event-item{display:grid;grid-template-columns:70px 1fr;gap:1.2rem;padding:1.2rem 0;border-bottom:1px solid var(--border);align-items:start;}
+    .event-item:last-child{border-bottom:none;}
+    .ev-date{text-align:center;}
+    .ev-day{font-family:'EB Garamond',serif;font-size:2rem;font-weight:700;color:var(--flame);line-height:1;}
+    .ev-month{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+    .ev-type{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--flame);margin-bottom:.25rem;}
+    .ev-titre{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--cream);margin-bottom:.2rem;}
+    .ev-lieu{font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);margin-bottom:.3rem;}
+    .ev-desc{font-family:'EB Garamond',serif;font-size:.88rem;font-style:italic;line-height:1.5;color:var(--ink-dim);}
+    .ev-badge{display:inline-block;font-family:'Fira Sans',sans-serif;font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;padding:.12rem .42rem;margin-top:.4rem;border:1px solid;}
+
+    /* ═══════════════════════
+       INSTITUTIONNEL
+    ═══════════════════════ */
+
+    /* À propos */
+    .about-hero{background:linear-gradient(135deg,#0A1220,#0E1A30,#110C08);}
+    .timeline-about{position:relative;padding:0 0 2rem;}
+    .timeline-about::before{content:'';position:absolute;left:120px;top:0;bottom:0;width:2px;background:linear-gradient(var(--in-light),rgba(58,106,181,.1));}
+    .ta-item{display:flex;gap:0;margin-bottom:1.3rem;align-items:start;}
+    .ta-year{width:110px;flex-shrink:0;font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:var(--in-light);text-align:right;padding-right:1.2rem;padding-top:.2rem;}
+    .ta-dot{width:10px;height:10px;border-radius:50%;background:var(--in-light);border:2px solid var(--bg);margin-top:.35rem;flex-shrink:0;position:relative;z-index:1;}
+    .ta-content{flex:1;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--border);margin-left:1.1rem;}
+    .ta-titre{font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:var(--cream);margin-bottom:.25rem;}
+    .ta-desc{font-family:'Fira Sans',sans-serif;font-size:.63rem;line-height:1.55;color:var(--ink-dim);}
+    .equipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;}
+    .eq-card{background:var(--bg);padding:1.3rem;transition:background .15s;cursor:pointer;}
+    .eq-card:hover{background:var(--surface);}
+    .eq-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--in),var(--in-light));display:flex;align-items:center;justify-content:center;margin-bottom:.7rem;}
+    .eq-av span{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:700;color:#fff;}
+    .eq-nom{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--cream);margin-bottom:.15rem;}
+    .eq-card:hover .eq-nom{color:var(--in-light);}
+    .eq-role{font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--in-light);margin-bottom:.3rem;}
+    .eq-desc{font-family:'EB Garamond',serif;font-size:.85rem;font-style:italic;line-height:1.5;color:var(--ink-dim);}
+    .info-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid;padding:1.4rem 1.6rem;margin-bottom:1.2rem;}
+    .ib-label{font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem;}
+    .ib-val{font-family:'EB Garamond',serif;font-size:1rem;color:var(--cream);line-height:1.55;}
+    .ib-sub{font-family:'Fira Sans',sans-serif;font-size:.62rem;color:var(--ink-faint);margin-top:.3rem;}
+
+    /* Prix Tangalt */
+    .prix-hero{background:linear-gradient(135deg,#201808,#2A2008,#110C08);}
+    .prix-hero::after{content:'✦';position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:16rem;color:rgba(212,160,23,.04);}
+    .prix-annuel{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--mu-gold, #D4A017);padding:2rem;margin-bottom:2rem;}
+    .pa-annee{font-family:'EB Garamond',serif;font-size:3.5rem;font-weight:800;color:var(--tam-light);opacity:.18;line-height:1;margin-bottom:-.5rem;}
+    .pa-titre{font-family:'EB Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--cream);margin-bottom:.3rem;}
+    .pa-desc{font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:var(--ink-dim);line-height:1.65;margin-bottom:1rem;}
+    .pa-categories{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.7rem;}
+    .pa-cat{background:var(--bg);border:1px solid var(--border);padding:.8rem 1rem;}
+    .pa-cat-nom{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tam-light);margin-bottom:.2rem;}
+    .pa-cat-desc{font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);}
+    .pa-cta{display:inline-flex;align-items:center;gap:.5rem;font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;background:var(--tam-light);color:#fff;padding:.6rem 1.4rem;margin-top:1.2rem;cursor:pointer;transition:background .15s;}
+    .pa-cta::after{content:'→';}
+    .pa-cta:hover{background:var(--tam);}
+
+    /* Bibliothèque numérique */
+    .bib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1.5rem;}
+    .bib-card{background:var(--bg);padding:1.3rem;cursor:pointer;transition:background .15s;}
+    .bib-card:hover{background:var(--surface);}
+    .bib-icon{font-size:1.8rem;margin-bottom:.5rem;}
+    .bib-type{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tam-light);margin-bottom:.3rem;}
+    .bib-titre{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:700;font-style:italic;color:var(--cream);margin-bottom:.2rem;line-height:1.2;}
+    .bib-card:hover .bib-titre{color:var(--tam-light);}
+    .bib-auteur{font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);margin-bottom:.35rem;}
+    .bib-desc{font-family:'EB Garamond',serif;font-size:.87rem;font-style:italic;line-height:1.52;color:var(--ink-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .bib-acc{display:inline-flex;align-items:center;gap:.3rem;font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tam-light);margin-top:.6rem;transition:gap .1s;}
+    .bib-acc:hover{gap:.5rem;}
+    .bib-acc::after{content:'↓ PDF';}
+
+    /* Moteur recherche avancée */
+    .search-advanced{background:var(--surface);border:1px solid var(--border);padding:2rem;margin-bottom:2rem;}
+    .search-big{display:flex;gap:1px;background:var(--border);margin-bottom:1.2rem;}
+    .sb-input{flex:1;background:var(--bg);border:none;outline:none;padding:1rem 1.3rem;font-family:'EB Garamond',serif;font-size:1.1rem;color:var(--ink);}
+    [data-theme="dark"] .sb-input{background:var(--card);color:var(--cream);}
+    .sb-input::placeholder{color:var(--ink-faint);font-style:italic;}
+    .sb-btn{background:var(--ink);color:var(--bg);border:none;padding:1rem 1.8rem;font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .15s;}
+    [data-theme="dark"] .sb-btn{background:var(--cream);color:var(--ink);}
+    .sb-btn:hover{background:var(--flame);color:#fff;}
+    .search-filters{display:flex;flex-wrap:wrap;gap:.5rem;}
+    .sf-group{display:flex;flex-direction:column;gap:.3rem;min-width:140px;}
+    .sf-label{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);}
+    .sf-select{background:var(--bg);border:1px solid var(--border);padding:.4rem .7rem;font-family:'Fira Sans',sans-serif;font-size:.65rem;color:var(--ink);outline:none;cursor:pointer;}
+    [data-theme="dark"] .sf-select{background:var(--card);color:var(--cream);}
+    .sf-select:focus{border-color:var(--flame);}
+
+    /* Responsive */
+    @media(max-width:768px){
+      .g2,.g3,.g4{grid-template-columns:1fr;}
+      .contrib-steps{grid-template-columns:1fr 1fr;}
+      .form-row{grid-template-columns:1fr;}
+      .ved{grid-template-columns:1fr;}
+      .ved-p{max-width:140px;aspect-ratio:1;}
+    }
+    @media(max-width:480px){
+      .contrib-steps{grid-template-columns:1fr;}
+      .archive-grid{grid-template-columns:repeat(3,1fr);}
+    }
+  </style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div class="kit-bar">
+  <div class="kit-top">
+    <a href="/" class="klogo">T<span>a</span>ngalt</a>
+    <div class="kb-r">
+      <span style="font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.22);">Kit complet v3</span>
+      <button class="kb-m" id="modeBtn">☾</button>
+    </div>
+  </div>
+  <div class="kit-tabs">
+    <div class="tabs-i">
+      <button class="tb active" onclick="go('cinema',this)">🎬 Cinéma</button>
+      <button class="tb" onclick="go('arts',this)">🎨 Arts visuels</button>
+      <button class="tb" onclick="go('oral',this)">📜 Patrimoine oral</button>
+      <button class="tb" onclick="go('newsletter',this)">✉ Infolettre</button>
+      <button class="tb" onclick="go('contribuer',this)">✍ Contribuer</button>
+      <button class="tb" onclick="go('archives',this)">📚 Archives</button>
+      <button class="tb" onclick="go('agenda',this)">📅 Agenda</button>
+      <button class="tb" onclick="go('recherche',this)">🔍 Recherche</button>
+      <button class="tb" onclick="go('apropos',this)">ℹ À propos</button>
+      <button class="tb" onclick="go('prix',this)">✦ Prix Tangalt</button>
+      <button class="tb" onclick="go('bibliotheque',this)">📖 Bibliothèque</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  CINÉMA AMAZIGH
+═══════════════════════════════════ -->
+<div id="tpl-cinema" class="tpl active">
+  <div class="hero-band ci-hero">
+    <div class="hero-i">
+      <div class="h-badge" style="color:var(--ci-light);border-color:rgba(122,80,200,.35);">Septième art amazigh</div>
+      <h1 class="htit">Cinéma<em style="color:var(--ci-light);">amazigh & kabyle</em></h1>
+      <p class="hdesc">Des premiers films algériens aux documentaires de la diaspora — un cinéma qui cherche son identité, sa langue et sa place dans le monde.</p>
+      <div class="hstats">
+        <div class="hs"><span class="hs-n" style="color:var(--ci-light);">85+</span><span class="hs-l">Cinéastes répertoriés</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--ci-light);">200+</span><span class="hs-l">Films référencés</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--ci-light);">1954</span><span class="hs-l">Premier film kabyle</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--ci-light);">8</span><span class="hs-l">Festivals recensés</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb">
+    <div class="sh"><div><h2>Cinéastes fondateurs <em>— Algérie</em></h2></div><a href="/cinema/cineastes" class="vp" style="color:var(--ci);border-color:var(--ci);">Répertoire complet</a></div>
+
+    <div class="ved" style="border-left:3px solid var(--ci-light);">
+      <div class="ved-p"><div class="ved-ini" style="color:var(--ci-light);">MA</div></div>
+      <div class="ved-b">
+        <div class="vt" style="color:var(--ci-light);"><span style="background:var(--ci-light);"></span>Cinéaste · Algérie</div>
+        <div class="ved-nom">Merzak Allouache</div>
+        <div class="ved-dates" style="color:var(--ci-light);">Né en 1944 · Alger, Algérie</div>
+        <p class="ved-desc">Le cinéaste algérien le plus important de sa génération. <em>Omar Gatlato</em> (1976) révolutionne le cinéma algérien en filmant la vie quotidienne d'un jeune Algérois avec humour et lucidité. Ses films documentent la société algérienne avec une acuité sans égale, de l'indépendance à la décennie noire en passant par les années 2000. Une œuvre de 20 films qui traverse toutes les crises de l'Algérie moderne.</p>
+        <div class="ved-films"><strong>Omar Gatlato</strong> (1976) · <strong>Bab El-Oued City</strong> (1994) · <strong>Harragas</strong> (2009) · <strong>Normal!</strong> (2011) · <strong>Enquête au paradis</strong> (2017)</div>
+      </div>
+    </div>
+
+    <div class="ved" style="border-left:3px solid var(--ci-light);">
+      <div class="ved-p"><div class="ved-ini" style="color:var(--ci-light);">MK</div></div>
+      <div class="ved-b">
+        <div class="vt" style="color:var(--ci-light);"><span style="background:var(--ci-light);"></span>Cinéaste · Kabylie</div>
+        <div class="ved-nom">Abderrahmane Sissako</div>
+        <div class="ved-dates" style="color:var(--ci-light);">Né en 1961 · Mauritanie/Mali — Paris</div>
+        <p class="ved-desc">Cinéaste mauritanien d'expression berbère et française. <em>Bamako</em> (2006) met en scène le procès symbolique de la Banque mondiale et du FMI dans une cour d'un village malien. <em>Timbuktu</em> (2014) — Ours d'or à Berlin — dénonce l'occupation jihadiste du Nord Mali touareg avec une beauté formelle déchirante.</p>
+        <div class="ved-films"><strong>Bamako</strong> (2006) · <strong>Timbuktu</strong> (2014, Ours d'or Berlin) · <strong>En attendant le bonheur</strong> (2002)</div>
+      </div>
+    </div>
+
+    <div class="sd"><h3 style="color:var(--ci-light);">Cinéma documentaire amazigh</h3></div>
+    <div class="g3">
+      <div class="gc"><div class="gc-type" style="color:var(--ci-light);">Documentaire · Taqbaylit</div><div class="gc-titre">La Colline oubliée</div><div class="gc-meta">Adapté du roman de Mammeri · 1996</div><div class="gc-desc">Adaptation cinématographique du roman fondateur de Mammeri. Premier long métrage en taqbaylit dans l'histoire du cinéma algérien.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--ci-light);">Documentaire · Touareg</div><div class="gc-titre">Tinariwen — le blues du désert</div><div class="gc-meta">Documentaire · 2014</div><div class="gc-desc">Portrait du groupe Tinariwen et de la naissance du blues touareg dans les camps de réfugiés. La musique comme résistance identitaire.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--ci-light);">Fiction · Kabylie</div><div class="gc-titre">Matoub Lounès, mon frère</div><div class="gc-meta">Malika Matoub · 1999</div><div class="gc-desc">Documentaire-portrait de Malika Matoub sur son frère assassiné. Témoignage et mémoire d'une figure de la résistance culturelle kabyle.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--ci-light);">Court métrage · Diaspora</div><div class="gc-titre">Une journée au soleil</div><div class="gc-meta">Arezki Metref · Marie-Joëlle Rupp · 2017</div><div class="gc-desc">Les cafés berbères en France comme espaces culturels et politiques. Histoire de l'immigration kabyle à travers ses lieux de sociabilité.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--ci-light);">Animation · Amazigh</div><div class="gc-titre">Jugurtha — le guerrier amazigh</div><div class="gc-meta">Production algérienne · 2020</div><div class="gc-desc">Film d'animation sur la vie du roi numide Jugurtha, symbole de la résistance amazighe à Rome. Premier long métrage d'animation sur ce sujet.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--ci-light);">Festival · Algérie</div><div class="gc-titre">Festival du film amazigh — Tizi Ouzou</div><div class="gc-meta">Annuel · Tizi Ouzou</div><div class="gc-desc">Festival annuel dédié au cinéma amazigh. Films en taqbaylit, documentaires culturels et rencontres avec les cinéastes kabyles.</div><div class="gc-tags"><span class="gtag">Festival</span><span class="gtag ref">Annuel</span></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  ARTS VISUELS
+═══════════════════════════════════ -->
+<div id="tpl-arts" class="tpl">
+  <div class="hero-band ar-hero" style="background:linear-gradient(135deg,#200A04 0%,#2A1008 60%,#110C08 100%);">
+    <div style="position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:14rem;color:rgba(196,98,58,.04);pointer-events:none;">✦</div>
+    <div class="hero-i">
+      <div class="h-badge" style="color:var(--ar-light);border-color:rgba(196,98,58,.35);">Peinture · Sculpture · Calligraphie · Design</div>
+      <h1 class="htit">Arts visuels<em style="color:var(--ar-light);">amazighs</em></h1>
+      <p class="hdesc">Du tatouage traditionnel kabyle aux installations contemporaines — un art millénaire qui réinvente ses formes sans jamais perdre ses racines géométriques et symboliques.</p>
+      <div class="hstats">
+        <div class="hs"><span class="hs-n" style="color:var(--ar-light);">60+</span><span class="hs-l">Artistes répertoriés</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--ar-light);">5</span><span class="hs-l">Disciplines majeures</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--ar-light);">∞</span><span class="hs-l">Siècles de tradition</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb">
+    <div class="sh"><div><h2>Artistes <em>— Peintres, sculpteurs, graphistes</em></h2></div></div>
+
+    <div class="ved" style="border-left:3px solid var(--ar-light);">
+      <div class="ved-p"><div class="ved-ini" style="color:var(--ar-light);">RT</div></div>
+      <div class="ved-b">
+        <div class="vt" style="color:var(--ar-light);"><span style="background:var(--ar-light);"></span>Peintre · Kabylie</div>
+        <div class="ved-nom">Rachid Tighilt</div>
+        <div class="ved-dates" style="color:var(--ar-light);">Algérie · Contemporain</div>
+        <p class="ved-desc">Peintre kabyle reconnu, d'abord connu pour ses toiles aux couleurs du terroir kabyle. Ses œuvres mêlent symbolisme amazigh et expressionnisme contemporain. Contributeur à Tangalt, il explore également l'écriture — les beaux-arts ne constituent qu'une partie de son œuvre créatrice totale.</p>
+        <div class="ved-films"><strong>Tableaux de Kabylie</strong> · Expositions en Algérie et en diaspora · Tangalt a consacré un portrait à son œuvre complète (déc. 2025)</div>
+      </div>
+    </div>
+
+    <div class="sd"><h3 style="color:var(--ar-light);">Arts traditionnels amazighs</h3></div>
+    <div class="g4">
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Tradition · Kabylie</div><div class="gc-titre">Poterie kabyle</div><div class="gc-desc">La poterie féminine kabyle — formes géométriques, motifs symboliques en rouge et noir sur fond naturel. Patrimoine de l'UNESCO.</div></div>
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Tradition · Touareg</div><div class="gc-titre">Art du cuir & métal</div><div class="gc-desc">Selles, sacoches, bijoux et amulettes touarègues. Géométrie subtile, symboles de protection, travail de l'argent et du cuivre.</div></div>
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Textile · Maroc</div><div class="gc-titre">Tapis amazighs</div><div class="gc-desc">Tapis berbères du Moyen Atlas, du Haut Atlas et du Souss. Géométries abstraites qui constituent un langage visuel codé transmis de mère en fille.</div></div>
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Graphisme · Tifinagh</div><div class="gc-titre">Tifinagh comme art graphique</div><div class="gc-desc">L'alphabet amazigh tifinagh détourné par les artistes contemporains — typographie, street art, design identitaire. Une esthétique en pleine renaissance.</div></div>
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Corps · Tradition</div><div class="gc-titre">Tatouages & henné berbères</div><div class="gc-desc">Les tatouages traditionnels kabyles et berbères — motifs géométriques porteurs de sens, protection, fertilité, identité tribale. Art du corps en voie de redécouverte.</div></div>
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Architecture · Tradition</div><div class="gc-titre">Architecture villageoise kabyle</div><div class="gc-desc">Le village kabyle comme œuvre d'art collective — organisation spatiale, décorations des façades, intégration dans le paysage montagnard.</div></div>
+    </div>
+
+    <div class="sd"><h3 style="color:var(--ar-light);">Art contemporain amazigh</h3></div>
+    <div class="g3">
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Peinture · Diaspora</div><div class="gc-titre">Zineb Sedira</div><div class="gc-meta">🇩🇿 🇫🇷 🇬🇧 · Née en 1963</div><div class="gc-desc">Artiste algéro-française et britannique. Représente la France à la Biennale de Venise 2022. Œuvre sur la mémoire coloniale et l'identité diasporique algérienne.</div></div>
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Installation · Algérie</div><div class="gc-titre">Ammar Bouras</div><div class="gc-meta">🇩🇿 Algérie · Contemporain</div><div class="gc-desc">Artiste et commissaire d'exposition. Travail sur la mémoire collective algérienne, les archives et le patrimoine visuel amazigh.</div></div>
+      <div class="gc ar-gc"><div class="gc-type" style="color:var(--ar-light);">Street art · Tifinagh</div><div class="gc-titre">Mouvement Tifinagh urbain</div><div class="gc-meta">Kabylie · Maroc · Diaspora</div><div class="gc-desc">Artistes urbains qui utilisent les caractères tifinagh comme matière graphique dans le street art. Visibilité de la langue dans l'espace public.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  PATRIMOINE ORAL
+═══════════════════════════════════ -->
+<div id="tpl-oral" class="tpl">
+  <div class="hero-band po-hero">
+    <div class="hero-i">
+      <div class="h-badge" style="color:var(--po-light);border-color:rgba(58,154,90,.35);">Proverbes · Contes · Tradition orale</div>
+      <h1 class="htit">Patrimoine<em style="color:var(--po-light);">oral amazigh</em></h1>
+      <p class="hdesc">Avant l'écriture, il y avait la voix. Les <span class="tam">timuɣar</span> (proverbes), les contes, les devinettes et les légendes — la bibliothèque vivante d'un peuple qui a survécu en parlant.</p>
+      <div class="hstats">
+        <div class="hs"><span class="hs-n" style="color:var(--po-light);">2000+</span><span class="hs-l">Proverbes collectés</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--po-light);">400+</span><span class="hs-l">Contes répertoriés</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--po-light);">∞</span><span class="hs-l">Siècles de transmission</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb">
+
+    <!-- Proverbes -->
+    <div class="sh"><div><h2>Proverbes <span class="tam">timuɣar</span> <em>— La sagesse en une phrase</em></h2></div><a href="/oral/proverbes" class="vp" style="color:var(--po);border-color:var(--po);">Répertoire complet</a></div>
+
+    <div class="sd"><h3 style="color:var(--po-light);">Sagesse & Vie sociale</h3></div>
+    <div class="proverbe-card">
+      <div class="pv-tam">« Awɣen-t wid is-nnan : ul-ik yesɛa sser. »</div>
+      <div class="pv-fr">« Ils l'ont vaincu ceux qui lui ont dit : ton cœur a de la valeur. »</div>
+      <div class="pv-theme">Thème : Flatterie · Ruse · Relations humaines</div>
+    </div>
+    <div class="proverbe-card">
+      <div class="pv-tam">« Aqcic ara yettrun ur yezmir ad yekk aksum n weglaḍ. »</div>
+      <div class="pv-fr">« L'enfant qui pleure ne peut pas manger la viande de la poule. »</div>
+      <div class="pv-theme">Thème : Patience · Travail · Effort</div>
+    </div>
+    <div class="proverbe-card">
+      <div class="pv-tam">« Taddart ur tesɛi win ara s-yessiwlen s tidett. »</div>
+      <div class="pv-fr">« Le village n'a pas quelqu'un qui lui parle en vérité. »</div>
+      <div class="pv-theme">Thème : Vérité · Courage civil · Société</div>
+    </div>
+    <div class="proverbe-card">
+      <div class="pv-tam">« Leqbayel d imi n uẓar — ma yebḍa yettuɣal. »</div>
+      <div class="pv-fr">« Les Kabyles sont comme la bouche du ravin — s'il se divise, il revient. »</div>
+      <div class="pv-theme">Thème : Unité · Cohésion · Identité kabyle</div>
+    </div>
+    <div class="proverbe-card">
+      <div class="pv-tam">« Ameẓẓyan n tmeddit yeqqar d amɣar n tifawt. »</div>
+      <div class="pv-fr">« Le petit du soir se dit grand de l'aurore. »</div>
+      <div class="pv-theme">Thème : Croissance · Temps · Patience</div>
+    </div>
+    <div class="proverbe-card">
+      <div class="pv-tam">« Tutlayt d igenni, ma teɣli ur tkerrez. »</div>
+      <div class="pv-fr">« La langue est comme le ciel — si elle tombe, elle ne laboure pas. »</div>
+      <div class="pv-theme">Thème : Langue · Parole · Responsabilité</div>
+    </div>
+
+    <div class="sd"><h3 style="color:var(--po-light);">Proverbes Touareg · Tamahaq</h3></div>
+    <div class="proverbe-card" style="border-left-color:var(--tam-light);">
+      <div class="pv-tam">« Assouf d afus n umaḍal. »</div>
+      <div class="pv-fr">« La nostalgie est la main du monde. »</div>
+      <div class="pv-theme">Thème : Exil · Désir · Mémoire · Tamahaq (Touareg)</div>
+    </div>
+    <div class="proverbe-card" style="border-left-color:var(--tam-light);">
+      <div class="pv-tam">« Tafukt ur tettili ɣef yiwet n taddart. »</div>
+      <div class="pv-fr">« Le soleil n'est pas uniquement pour un seul village. »</div>
+      <div class="pv-theme">Thème : Justice · Universalité · Partage</div>
+    </div>
+
+    <!-- Contes -->
+    <div class="sh" style="margin-top:2.5rem;"><div><h2>Contes <span class="tam">tullas</span> <em>— Récits fondateurs</em></h2></div><a href="/oral/contes" class="vp" style="color:var(--po);border-color:var(--po);">Répertoire complet</a></div>
+
+    <div class="g3">
+      <div class="conte-card">
+        <div class="co-titre">Tafunast igujilen — La génisse des orphelins</div>
+        <div class="co-tam">Tafunast igujilen</div>
+        <div class="gc-meta">Collecté par Boulifa · Kabylie · Fin XIX<sup>e</sup> s.</div>
+        <div class="co-desc">Une génisse magique nourrit des orphelins. Conte de générosité et de justice immanente. Le plus célèbre des contes kabyles, traduit en français par Mariana Bendou (INALCO, 2024).</div>
+        <div class="gc-tags"><span class="gtag" style="color:var(--po-light);border-color:rgba(58,154,90,.2);">Taqbaylit</span><span class="gtag ref">Publié</span></div>
+      </div>
+      <div class="conte-card">
+        <div class="co-titre">La fille de l'agellid</div>
+        <div class="co-tam">Yelli-s n uqellid</div>
+        <div class="gc-meta">Tradition kabyle</div>
+        <div class="co-desc">Conte fondateur de l'éthique kabyle selon Nacer Mouterfi. La fille du roi qui choisit la vérité contre le pouvoir. Base morale de la culture amazighe.</div>
+        <div class="gc-tags"><span class="gtag" style="color:var(--po-light);border-color:rgba(58,154,90,.2);">Taqbaylit</span><span class="gtag">Éthique</span></div>
+      </div>
+      <div class="conte-card">
+        <div class="co-titre">Amghrar n temdint — Le sage de la ville</div>
+        <div class="co-tam">Amɣar n temdint</div>
+        <div class="gc-meta">Tradition kabyle · Région de Béjaïa</div>
+        <div class="co-desc">Un vieillard teste la sagesse des jeunes du village avec des énigmes. Conte d'apprentissage sur la connaissance transmise et l'intelligence pratique.</div>
+        <div class="gc-tags"><span class="gtag" style="color:var(--po-light);border-color:rgba(58,154,90,.2);">Taqbaylit</span><span class="gtag">Sagesse</span></div>
+      </div>
+      <div class="conte-card">
+        <div class="co-titre">L'oiseau de la tempête</div>
+        <div class="co-tam">Ajgu n lḥa</div>
+        <div class="gc-meta">Tradition kabyle · Variant du conte d'Amour et Psyché</div>
+        <div class="co-desc">La fille emportée par un mystérieux époux-oiseau — version kabyle du mythe d'Amour et Psyché, cité par Apulée. Lien direct entre tradition amazighe et antiquité latine.</div>
+        <div class="gc-tags"><span class="gtag" style="color:var(--po-light);border-color:rgba(58,154,90,.2);">Taqbaylit</span><span class="gtag">Mythe</span></div>
+      </div>
+      <div class="conte-card">
+        <div class="co-titre">Tin Hinan — la reine des Touareg</div>
+        <div class="co-tam">Tin Hinan</div>
+        <div class="gc-meta">Tradition touarègue · Ahaggar, Algérie</div>
+        <div class="co-desc">La reine légendaire des Touareg de l'Ahaggar. Son tombeau existe réellement (découvert en 1925). Mythe fondateur de l'identité touarègue et de la matrilinéarité.</div>
+        <div class="gc-tags"><span class="gtag" style="color:var(--tam-light);border-color:rgba(200,160,82,.2);">Tamahaq</span><span class="gtag">Légende</span></div>
+      </div>
+      <div class="conte-card">
+        <div class="co-titre">Jugurtha le roi indomptable</div>
+        <div class="co-tam">Yugurten</div>
+        <div class="gc-meta">Numidie antique · Histoire-légende</div>
+        <div class="co-desc">Le roi numide qui résista à Rome — figure de résistance amazighe par excellence, à la frontière entre histoire et mythe fondateur. Yugurten en kabyle.</div>
+        <div class="gc-tags"><span class="gtag">Numidie</span><span class="gtag ref">Histoire</span></div>
+      </div>
+    </div>
+
+    <!-- Nouvelles / Tullist -->
+    <div class="sh" style="margin-top:2rem;"><div><h2>Genre <span class="tam">tullist</span> <em>— La nouvelle en tamazight</em></h2></div><a href="/oral/tullist" class="vp" style="color:var(--po);border-color:var(--po);">Toutes les nouvelles</a></div>
+    <div class="info-box" style="border-left-color:var(--po-light);">
+      <div class="ib-label" style="color:var(--po-light);">Qu'est-ce que la tullist ?</div>
+      <div class="ib-val">La <span class="tam">tullist</span> est le genre de la nouvelle en tamazight — texte court, fiction narrative, personnages, situation dramatique. Distincte du conte oral traditionnel (<span class="tam">tamacahuṭ</span>), la tullist est une forme écrite moderne qui connaît un essor depuis les années 1990 avec les maisons d'édition kabyles.</div>
+      <div class="ib-sub">Principales maisons d'édition : Achab · Imedyazen · Axxam n tmusni</div>
+    </div>
+    <div class="g3">
+      <div class="gc"><div class="gc-type" style="color:var(--po-light);">Tullist · Taqbaylit</div><div class="gc-titre">Tiɣri n tnaṭ</div><div class="gc-meta">Recueil collectif · Achab · 2018</div><div class="gc-desc">Anthologie de nouvelles kabyles d'auteurs contemporains. Témoignage de la vitalité du genre court en taqbaylit.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--po-light);">Tullist · Taqbaylit</div><div class="gc-titre">Tanmirant n Yidir</div><div class="gc-meta">Auteur kabyle · 2020</div><div class="gc-desc">Nouvelles sur la vie en Kabylie contemporaine — humour, nostalgie, critique sociale. Le quotidien kabyle saisi en instantané.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--po-light);">Tullist · Tachelhit</div><div class="gc-titre">Nouvelles du Souss</div><div class="gc-meta">Anthologie · Maroc</div><div class="gc-desc">Recueil de nouvelles en tachelhit (amazigh du Souss marocain). Vie rurale, exil, modernité et tradition au Maroc amazigh.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  INFOLETTRE
+═══════════════════════════════════ -->
+<div id="tpl-newsletter" class="tpl">
+  <div class="pb" style="padding-top:4rem;">
+    <div class="newsletter-hero">
+      <div class="nl-badge">Infolettre hebdomadaire</div>
+      <h1 class="nl-titre">Tangalt tous les <em>lundis</em></h1>
+      <p class="nl-desc">Chaque semaine, l'édition de Tangalt directement dans votre boîte — articles de création, actualités, nouvelles parutions, agenda culturel amazigh.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="votre.courriel@exemple.com"/>
+        <button class="nl-btn">S'abonner</button>
+      </div>
+      <div class="nl-prefs">
+        <span class="nl-pref active">Tous les articles</span>
+        <span class="nl-pref">Poésie & création</span>
+        <span class="nl-pref">Actualités culturelles</span>
+        <span class="nl-pref">Bibliothèque & livres</span>
+        <span class="nl-pref">Agenda</span>
+      </div>
+      <div class="nl-stats">
+        <div class="nl-stat"><div class="nl-stat-n">1 240</div><div class="nl-stat-l">Abonnés actifs</div></div>
+        <div class="nl-stat"><div class="nl-stat-n">142</div><div class="nl-stat-l">Éditions publiées</div></div>
+        <div class="nl-stat"><div class="nl-stat-n">Lundi</div><div class="nl-stat-l">Chaque semaine</div></div>
+        <div class="nl-stat"><div class="nl-stat-n">Gratuit</div><div class="nl-stat-l">Toujours</div></div>
+      </div>
+    </div>
+
+    <div class="sh"><div><h2>Dernières éditions <em>— Aperçu</em></h2></div></div>
+    <div class="g3">
+      <div class="gc"><div class="gc-type" style="color:var(--flame);">Édition nº 142 · 12 mai 2025</div><div class="gc-titre">Grand entretien Mariana Bendou + Poème Arezki Melloul</div><div class="gc-meta">6 articles · 14 min de lecture</div><div class="gc-desc">Cette semaine : entretien sur la traduction, poème bilingue, critique du roman de Boukherroub, brèves du colloque de Tizi Ouzou.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--flame);">Édition nº 141 · 5 mai 2025</div><div class="gc-titre">Tafunast igujilen — recension + Chronique Mouterfi</div><div class="gc-meta">5 articles · 12 min de lecture</div><div class="gc-desc">Présentation de la nouvelle traduction de Bendou, chronique sur l'exil et la langue, billet sur le silence en littérature.</div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--flame);">Édition nº 140 · 28 avr. 2025</div><div class="gc-titre">Reportage Béjaïa + Étude Kezzar/Nietzsche</div><div class="gc-meta">7 articles · 18 min de lecture</div><div class="gc-desc">Reportage au marché de Béjaïa sur la résistance du kabyle, étude sur les adaptations de Kezzar, agenda culturel.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  CONTRIBUER
+═══════════════════════════════════ -->
+<div id="tpl-contribuer" class="tpl">
+  <div class="pb" style="padding-top:4rem;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);margin-bottom:1rem;">Politique éditoriale</div>
+      <h1 style="font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;color:var(--cream);margin-bottom:.6rem;line-height:1.05;">Publier dans <em style="color:var(--flame);font-style:normal;">Tangalt</em></h1>
+      <p style="font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--ink-dim);max-width:580px;margin:0 auto;line-height:1.65;">Tangalt est ouvert à toute contribution liée à la littérature et la culture amazighes. Voici comment soumettre un texte.</p>
+    </div>
+
+    <div class="sh"><div><h2>Processus de publication <em>— 4 étapes</em></h2></div></div>
+    <div class="contrib-steps">
+      <div class="step"><div class="step-num">1</div><div class="step-titre">Soumission</div><div class="step-desc">Envoyez votre texte par formulaire ou par courriel à redaction@tangalt.com — avec une notice biographique courte et une note sur votre démarche.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-titre">Lecture</div><div class="step-desc">Le comité de lecture examine chaque soumission sous 3 semaines. Critères : qualité littéraire, pertinence pour la mission de Tangalt, originalité.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-titre">Échange</div><div class="step-desc">En cas d'intérêt, la rédaction entre en contact avec l'auteur pour discuter du texte, proposer des ajustements si nécessaire.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-titre">Publication</div><div class="step-desc">Le texte accepté est édité, mis en page selon le template correspondant à son genre, et publié un lundi dans l'édition hebdomadaire.</div></div>
+    </div>
+
+    <div class="sh"><div><h2>Genres acceptés <em>— Ce que nous publions</em></h2></div></div>
+    <div class="contrib-genres">
+      <div class="cg"><div class="cg-icon">✍</div><div class="cg-nom">Poème · Tamedyazt</div><div class="cg-desc">En tamazight (toute variante) ou en français. Bilingue encouragé. Longueur libre.</div><div class="cg-req">Langue tamazight fortement valorisée</div></div>
+      <div class="cg"><div class="cg-icon">📖</div><div class="cg-nom">Critique · Étude</div><div class="cg-desc">Analyse d'une œuvre, étude thématique, essai sur la littérature amazighe. Avec notes de bas de page.</div><div class="cg-req">1 500 – 5 000 mots</div></div>
+      <div class="cg"><div class="cg-icon">🗣</div><div class="cg-nom">Chronique · Billet</div><div class="cg-desc">Texte de réflexion, opinion argumentée sur un sujet culturel, littéraire ou linguistique.</div><div class="cg-req">500 – 1 500 mots</div></div>
+      <div class="cg"><div class="cg-icon">📚</div><div class="cg-nom">Présentation de livre</div><div class="cg-desc">Recension d'une parution en lien avec la culture amazighe. Avec fiche bibliographique complète.</div><div class="cg-req">800 – 2 000 mots</div></div>
+      <div class="cg"><div class="cg-icon">🌍</div><div class="cg-nom">Reportage</div><div class="cg-desc">Terrain, rencontre, lieu. Correspondants bienvenus en Kabylie, au Maroc, en Libye, au Sahel.</div><div class="cg-req">Avec photos si possible</div></div>
+      <div class="cg"><div class="cg-icon">📝</div><div class="cg-nom">Nouvelle · Tullist</div><div class="cg-desc">Fiction courte en tamazight ou en français. Le genre tullist est particulièrement bienvenu.</div><div class="cg-req">1 000 – 4 000 mots</div></div>
+      <div class="cg"><div class="cg-icon">🎭</div><div class="cg-nom">Extrait de pièce</div><div class="cg-desc">Scène ou monologue d'une pièce de théâtre en tamazight. Avec note de contexte.</div><div class="cg-req">Format dialogue</div></div>
+      <div class="cg"><div class="cg-icon">🔤</div><div class="cg-nom">Contribution Amawal</div><div class="cg-desc">Proposition de mot ou entrée pour le dictionnaire Awalen Tangalt. Via le formulaire dédié.</div><div class="cg-req">Avec sources</div></div>
+    </div>
+
+    <div class="sh"><div><h2>Formulaire de soumission</h2></div></div>
+    <div class="contrib-form-zone">
+      <div class="form-row">
+        <div><label class="form-label">Prénom et nom</label><input class="form-input" type="text" placeholder="Votre nom complet"/></div>
+        <div><label class="form-label">Courriel</label><input class="form-input" type="email" placeholder="votre@courriel.com"/></div>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">Genre du texte</label>
+          <select class="form-select">
+            <option>Poème / Tamedyazt</option>
+            <option>Critique littéraire / Étude</option>
+            <option>Chronique / Billet</option>
+            <option>Présentation de livre</option>
+            <option>Reportage</option>
+            <option>Nouvelle / Tullist</option>
+            <option>Extrait de pièce</option>
+            <option>Contribution Amawal</option>
+          </select>
+        </div>
+        <div><label class="form-label">Langue du texte</label>
+          <select class="form-select">
+            <option>Taqbaylit (kabyle)</option>
+            <option>Français</option>
+            <option>Bilingue taqbaylit / français</option>
+            <option>Tachelhit</option>
+            <option>Tarifit</option>
+            <option>Tamahaq / Tamashek</option>
+            <option>Autre variante tamazight</option>
+          </select>
+        </div>
+      </div>
+      <label class="form-label">Titre du texte</label>
+      <input class="form-input" type="text" placeholder="Titre de votre soumission"/>
+      <label class="form-label">Notice biographique (3–5 lignes)</label>
+      <textarea class="form-textarea" placeholder="Qui êtes-vous ? Votre lien avec la littérature et la culture amazighes…" style="min-height:80px;"></textarea>
+      <label class="form-label">Texte complet ou extrait</label>
+      <textarea class="form-textarea" placeholder="Collez votre texte ici ou envoyez un fichier à redaction@tangalt.com…"></textarea>
+      <label class="form-label">Note sur votre démarche (optionnel)</label>
+      <textarea class="form-textarea" placeholder="Contexte, intention, sources…" style="min-height:70px;"></textarea>
+      <button class="form-submit">Soumettre à la rédaction</button>
+      <p class="form-note">Délai de réponse : 3 semaines. Toute soumission reçoit un accusé de réception. La rédaction se réserve le droit de décliner sans justification détaillée.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  ARCHIVES
+═══════════════════════════════════ -->
+<div id="tpl-archives" class="tpl">
+  <div class="pb" style="padding-top:4rem;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <h1 style="font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--cream);margin-bottom:.5rem;">Archives de <span style="color:var(--flame);">Tangalt</span></h1>
+      <p style="font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:var(--ink-faint);">Toutes les éditions depuis octobre 2022 — Vol. 1, Nº 1</p>
+    </div>
+
+    <div class="search-big" style="margin-bottom:1.5rem;">
+      <input class="sb-input" placeholder="Rechercher dans les archives…"/>
+      <button class="sb-btn">Chercher</button>
+    </div>
+
+    <div class="archive-vol-header">Vol. 3 — 2025 (en cours)</div>
+    <div class="archive-grid">
+      <div class="archive-card"><div class="arc-vol">Vol. 3</div><div class="arc-num">142</div><div class="arc-date">12 mai 2025</div><div class="arc-nb">6 articles</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 3</div><div class="arc-num">141</div><div class="arc-date">5 mai 2025</div><div class="arc-nb">5 articles</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 3</div><div class="arc-num">140</div><div class="arc-date">28 avr. 2025</div><div class="arc-nb">7 articles</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 3</div><div class="arc-num">139</div><div class="arc-date">21 avr. 2025</div><div class="arc-nb">5 articles</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 3</div><div class="arc-num">138</div><div class="arc-date">14 avr. 2025</div><div class="arc-nb">6 articles</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 3</div><div class="arc-num">137</div><div class="arc-date">7 avr. 2025</div><div class="arc-nb">4 articles</div></div>
+    </div>
+
+    <div class="archive-vol-header">Vol. 2 — 2024</div>
+    <div class="archive-grid">
+      <div class="archive-card"><div class="arc-vol">Vol. 2</div><div class="arc-num">84</div><div class="arc-date">30 déc. 2024</div><div class="arc-nb">Spécial fin d'an</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 2</div><div class="arc-num">83</div><div class="arc-date">23 déc. 2024</div><div class="arc-nb">5 articles</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 2</div><div class="arc-num">52</div><div class="arc-date">1 jan. 2024</div><div class="arc-nb">Spécial nº 1</div></div>
+      <div class="archive-card" style="background:var(--surface);border-top:2px solid var(--tam-light);"><div class="arc-vol" style="color:var(--tam-light);">Vol. 2 complet</div><div class="arc-num" style="font-size:1rem;line-height:1.4;margin-top:.3rem;">52 éditions</div><div class="arc-date">Jan.→Déc. 2024</div></div>
+    </div>
+
+    <div class="archive-vol-header">Vol. 1 — 2022–2023</div>
+    <div class="archive-grid">
+      <div class="archive-card"><div class="arc-vol">Vol. 1</div><div class="arc-num">51</div><div class="arc-date">25 déc. 2023</div><div class="arc-nb">5 articles</div></div>
+      <div class="archive-card"><div class="arc-vol">Vol. 1</div><div class="arc-num">1</div><div class="arc-date">Oct. 2022</div><div class="arc-nb">Numéro fondateur</div></div>
+      <div class="archive-card" style="background:var(--surface);border-top:2px solid var(--flame);"><div class="arc-vol" style="color:var(--flame);">Nº 1 fondateur</div><div class="arc-num" style="font-size:1rem;line-height:1.4;margin-top:.3rem;">Oct. 2022</div><div class="arc-date">Première édition</div></div>
+      <div class="archive-card" style="background:var(--surface);border-top:2px solid var(--flame);"><div class="arc-vol" style="color:var(--flame);">Vol. 1 complet</div><div class="arc-num" style="font-size:1rem;line-height:1.4;margin-top:.3rem;">51 éditions</div><div class="arc-date">Oct. 2022 → Déc. 2023</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  AGENDA
+═══════════════════════════════════ -->
+<div id="tpl-agenda" class="tpl">
+  <div class="pb" style="padding-top:4rem;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2.5rem;">
+      <div>
+        <h1 style="font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--cream);line-height:1.05;">Agenda <span style="color:var(--flame);">culturel</span></h1>
+        <p style="font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:var(--ink-faint);margin-top:.3rem;">Événements, salons, colloques, concerts — la vie culturelle amazighe dans le monde</p>
+      </div>
+      <button style="font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1.1rem;border:1px solid var(--flame);color:var(--flame);background:none;cursor:pointer;">+ Proposer un événement</button>
+    </div>
+
+    <div class="agenda-mois">
+      <div class="mois-header">Mai 2025</div>
+      <div class="event-item">
+        <div class="ev-date"><div class="ev-day">15</div><div class="ev-month">Mai</div></div>
+        <div>
+          <div class="ev-type">Colloque international</div>
+          <div class="ev-titre">Écriture amazighe et médias numériques</div>
+          <div class="ev-lieu">📍 Université Mouloud Mammeri, Tizi Ouzou, Algérie</div>
+          <div class="ev-desc">Journée d'étude organisée par le département de langue et culture amazighes. Intervenants du Maghreb, d'Europe et de diaspora.</div>
+          <span class="ev-badge" style="color:var(--tam-light);border-color:rgba(200,160,82,.3);">Académique</span>
+          <span class="ev-badge" style="color:var(--flame);border-color:rgba(255,117,24,.2);">Entrée libre</span>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date"><div class="ev-day">24</div><div class="ev-month">Mai</div></div>
+        <div>
+          <div class="ev-type">Salon du livre</div>
+          <div class="ev-titre">Foire du livre de Béjaïa — stand littérature amazighe</div>
+          <div class="ev-lieu">📍 Maison de la Culture Taos Amrouche, Béjaïa, Algérie</div>
+          <div class="ev-desc">Présence des éditeurs kabyles — Achab, Imedyazen, Axxam n tmusni. Dédicaces et rencontres avec les auteurs.</div>
+          <span class="ev-badge" style="color:#4AAA8A;border-color:rgba(74,170,138,.3);">Livre amazigh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="agenda-mois">
+      <div class="mois-header">Juin 2025</div>
+      <div class="event-item">
+        <div class="ev-date"><div class="ev-day">7</div><div class="ev-month">Jun</div></div>
+        <div>
+          <div class="ev-type">Concert</div>
+          <div class="ev-titre">Aït Menguellet — Soirée de la diaspora kabyle</div>
+          <div class="ev-lieu">📍 Salle Pleyel, Paris, France</div>
+          <div class="ev-desc">Concert exceptionnel du poète-chanteur kabyle. Billetterie ouverte. Événement rare pour la communauté kabyle de France.</div>
+          <span class="ev-badge" style="color:var(--mu-gold, #D4A017);border-color:rgba(212,160,23,.3);">Concert</span>
+          <span class="ev-badge" style="color:var(--flame);border-color:rgba(255,117,24,.2);">Billetterie</span>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="ev-date"><div class="ev-day">25</div><div class="ev-month">Jun</div></div>
+        <div>
+          <div class="ev-type">Commémoration</div>
+          <div class="ev-titre">27<sup>e</sup> anniversaire de l'assassinat de Lounès Matoub</div>
+          <div class="ev-lieu">📍 Taourirt Moussa, Kabylie + événements en diaspora</div>
+          <div class="ev-desc">Chaque 25 juin, la Kabylie et sa diaspora commémorent la disparition de Matoub. Concerts, lectures et rassemblements dans plusieurs villes du monde.</div>
+          <span class="ev-badge" style="color:var(--ink-faint);border-color:var(--border);">Commémoration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="agenda-mois">
+      <div class="mois-header">Juillet 2025</div>
+      <div class="event-item">
+        <div class="ev-date"><div class="ev-day">12</div><div class="ev-month">Jul</div></div>
+        <div>
+          <div class="ev-type">Festival</div>
+          <div class="ev-titre">Timitar — Rencontres musicales amazighes d'Agadir</div>
+          <div class="ev-lieu">📍 Agadir, Maroc</div>
+          <div class="ev-desc">Grand festival de musique amazighe et du monde. Artistes kabyles, tachelhit, touareg et internationaux. Scènes en plein air.</div>
+          <span class="ev-badge" style="color:var(--mu-gold, #D4A017);border-color:rgba(212,160,23,.3);">Festival musique</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="agenda-mois">
+      <div class="mois-header">Novembre 2025</div>
+      <div class="event-item">
+        <div class="ev-date"><div class="ev-day">13</div><div class="ev-month">Nov</div></div>
+        <div>
+          <div class="ev-type">Salon du livre</div>
+          <div class="ev-titre">Salon du livre de Montréal — présences amazighes</div>
+          <div class="ev-lieu">📍 Palais des congrès, Montréal, Canada</div>
+          <div class="ev-desc">Tangalt sera présent au Salon du livre de Montréal. Rencontres avec les auteurs de la diaspora amazighe au Québec.</div>
+          <span class="ev-badge" style="color:var(--in-light);border-color:rgba(58,106,181,.3);">Montréal</span>
+          <span class="ev-badge" style="color:var(--flame);border-color:rgba(255,117,24,.2);">Tangalt présent</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  RECHERCHE AVANCÉE
+═══════════════════════════════════ -->
+<div id="tpl-recherche" class="tpl">
+  <div class="pb" style="padding-top:4rem;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <h1 style="font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--cream);margin-bottom:.5rem;">Recherche <span style="color:var(--flame);">avancée</span></h1>
+      <p style="font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:var(--ink-faint);">Filtrez parmi 420+ articles, 340+ auteurs, 600+ œuvres référencées</p>
+    </div>
+    <div class="search-advanced">
+      <div class="search-big">
+        <input class="sb-input" placeholder="Auteur, titre, mot-clé, variante tamazight…"/>
+        <button class="sb-btn">Rechercher</button>
+      </div>
+      <div class="search-filters">
+        <div class="sf-group"><span class="sf-label">Type de contenu</span><select class="sf-select"><option>Tous</option><option>Articles</option><option>Auteurs</option><option>Œuvres</option><option>Proverbes</option><option>Contes</option></select></div>
+        <div class="sf-group"><span class="sf-label">Genre éditorial</span><select class="sf-select"><option>Tous genres</option><option>Poésie</option><option>Roman / Prose</option><option>Critique / Étude</option><option>Chronique</option><option>Grand entretien</option><option>Reportage</option><option>Billet</option><option>Nouvelle · Tullist</option></select></div>
+        <div class="sf-group"><span class="sf-label">Langue</span><select class="sf-select"><option>Toutes langues</option><option>Taqbaylit (kabyle)</option><option>Tachelhit</option><option>Tarifit</option><option>Tamahaq</option><option>Français</option><option>Bilingue</option></select></div>
+        <div class="sf-group"><span class="sf-label">Pays / Région</span><select class="sf-select"><option>Tous pays</option><option>Algérie · Kabylie</option><option>Maroc</option><option>Tunisie</option><option>Mali · Touareg</option><option>Niger</option><option>Diaspora France</option><option>Diaspora Canada</option></select></div>
+        <div class="sf-group"><span class="sf-label">Période</span><select class="sf-select"><option>Toutes périodes</option><option>Oral classique</option><option>XIX<sup>e</sup> s.</option><option>1900–1960</option><option>1960–1990</option><option>Contemporain (1990+)</option></select></div>
+        <div class="sf-group"><span class="sf-label">Trier par</span><select class="sf-select"><option>Pertinence</option><option>Date (récent)</option><option>Date (ancien)</option><option>Auteur (A–Z)</option><option>Titre (A–Z)</option></select></div>
+      </div>
+    </div>
+    <div style="font-family:'Fira Sans',sans-serif;font-size:.65rem;color:var(--ink-faint);text-align:center;padding:2rem;border:1px dashed var(--border);">Les résultats de recherche s'afficheront ici · Base de données indexée par WordPress + WP Search Pro</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  À PROPOS
+═══════════════════════════════════ -->
+<div id="tpl-apropos" class="tpl">
+  <div class="hero-band about-hero">
+    <div class="hero-i">
+      <div class="h-badge" style="color:var(--in-light);border-color:rgba(58,106,181,.35);">Magazine enregistré au Québec</div>
+      <h1 class="htit">À propos de<em style="color:var(--in-light);">Tangalt</em></h1>
+      <p class="hdesc">Une revue hebdomadaire de littérature amazighe, fondée en 2022, publiée depuis Montréal, lue dans le monde entier.</p>
+      <div class="hstats">
+        <div class="hs"><span class="hs-n" style="color:var(--in-light);">2022</span><span class="hs-l">Année de fondation</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--in-light);">Lundi</span><span class="hs-l">Publication hebdomadaire</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--in-light);">420+</span><span class="hs-l">Articles publiés</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--in-light);">Gratuit</span><span class="hs-l">Accès libre & permanent</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb">
+    <div class="g2" style="margin-bottom:2.5rem;">
+      <div class="info-box" style="border-left-color:var(--in-light);">
+        <div class="ib-label" style="color:var(--in-light);">Mission</div>
+        <div class="ib-val">Tangalt est une revue hebdomadaire entièrement consacrée à la littérature et la culture d'expression amazighe. Elle se veut un espace de visibilité, de légitimation et de documentation de la production littéraire amazighe contemporaine — en Algérie, au Maroc, dans le Sahel et dans la diaspora mondiale.</div>
+      </div>
+      <div class="info-box" style="border-left-color:var(--flame);">
+        <div class="ib-label" style="color:var(--flame);">Informations légales & éditoriales</div>
+        <div class="ib-val">
+          <strong>ISSN :</strong> En cours d'attribution<br>
+          <strong>Enregistrement :</strong> Québec, Canada<br>
+          <strong>Langue(s) :</strong> Français · Tamazight (latin) · Anglais (à venir)<br>
+          <strong>Fréquence :</strong> Hebdomadaire (chaque lundi)<br>
+          <strong>Accès :</strong> Gratuit et libre · Pas de paywall
+        </div>
+        <div class="ib-sub">Dépôt légal Bibliothèque nationale du Québec · SODEC · CALQ</div>
+      </div>
+    </div>
+
+    <div class="sh"><div><h2>Histoire de la revue <em>— Chronologie fondatrice</em></h2></div></div>
+    <div class="timeline-about">
+      <div class="ta-item"><div class="ta-year">Oct. 2022</div><div class="ta-dot"></div><div class="ta-content"><div class="ta-titre">Fondation de Tangalt — premier numéro</div><div class="ta-desc">Tahar Ould Amar publie le premier numéro depuis Bouira (Algérie). La revue paraît en ligne, en accès libre. Son ambition : documenter chaque semaine la littérature amazighe vivante.</div></div></div>
+      <div class="ta-item"><div class="ta-year">2023</div><div class="ta-dot"></div><div class="ta-content"><div class="ta-titre">Expansion — 50 numéros, premiers contributeurs de diaspora</div><div class="ta-desc">La revue attire des contributeurs de France, du Canada et du Maroc. Nacer Mouterfi rejoint la revue depuis Montréal. Les sections se diversifient.</div></div></div>
+      <div class="ta-item"><div class="ta-year">2024</div><div class="ta-dot"></div><div class="ta-content"><div class="ta-titre">Refonte éditoriale — templates distincts par genre</div><div class="ta-desc">Développement du thème WordPress natif. Création des templates spécifiques par genre (grand entretien, poème, critique, etc.). Intégration d'Awalen Tangalt.</div></div></div>
+      <div class="ta-item"><div class="ta-year">2025</div><div class="ta-dot"></div><div class="ta-content"><div class="ta-titre">Enregistrement officiel au Québec + demandes de subvention</div><div class="ta-desc">Tangalt s'enregistre formellement comme magazine au Québec. Premières démarches auprès du CALQ et de la SODEC. Développement de la section littérature québécoise (10% de contenu local requis).</div></div></div>
+    </div>
+
+    <div class="sh"><div><h2>Équipe <em>— Rédaction & Comité de lecture</em></h2></div></div>
+    <div class="equipe-grid">
+      <div class="eq-card"><div class="eq-av"><span>TOA</span></div><div class="eq-nom">Tahar Ould Amar</div><div class="eq-role">Fondateur · Directeur de publication</div><div class="eq-desc">Journaliste et écrivain. Fondateur de Tangalt en 2022. Réside à Bouira, Algérie. Chroniqueur régulier de la revue.</div></div>
+      <div class="eq-card"><div class="eq-av"><span>NM</span></div><div class="eq-nom">Nacer Mouterfi</div><div class="eq-role">Éditeur · Montréal</div><div class="eq-desc">Fondateur de Scriptaweb, éditeur et développeur du site Tangalt. Dirige la section diaspora et le développement numérique. Montréal, Canada.</div></div>
+      <div class="eq-card"><div class="eq-av"><span>IA</span></div><div class="eq-nom">Idir Amer</div><div class="eq-role">Critique littéraire · Algérie</div><div class="eq-desc">Spécialiste du roman kabyle contemporain. Contributeur depuis 2023. Auteur de nombreuses critiques et études publiées dans Tangalt.</div></div>
+      <div class="eq-card"><div class="eq-av"><span>DL</span></div><div class="eq-nom">Djamel Laceb</div><div class="eq-role">Correspondant culturel · Algérie</div><div class="eq-desc">Journaliste et correspondant culturel. Couvre les événements culturels en Algérie pour Tangalt depuis 2022.</div></div>
+    </div>
+
+    <div class="sh"><div><h2>Pour les subventions <em>— Dossier institutionnel</em></h2></div></div>
+    <div class="g2">
+      <div class="info-box" style="border-left-color:var(--in-light);">
+        <div class="ib-label" style="color:var(--in-light);">CALQ — Conseil des arts et des lettres du Québec</div>
+        <div class="ib-val">Tangalt répond aux critères du programme Soutien aux périodiques culturels : publication régulière (hebdomadaire), contenu littéraire et culturel, accès public, enregistrement au Québec.</div>
+        <div class="ib-sub">Section littérature québécoise = 10%+ du contenu total ✓</div>
+      </div>
+      <div class="info-box" style="border-left-color:var(--in-light);">
+        <div class="ib-label" style="color:var(--in-light);">SODEC — Société de développement des entreprises culturelles</div>
+        <div class="ib-val">Programme d'aide aux magazines culturels. Tangalt constitue un périodique culturel unique en son genre au Québec — seule revue littéraire amazighe enregistrée en Amérique du Nord.</div>
+        <div class="ib-sub">Caractère unique = argument de subvention fort</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  PRIX TANGALT
+═══════════════════════════════════ -->
+<div id="tpl-prix" class="tpl">
+  <div class="hero-band prix-hero">
+    <div class="hero-i">
+      <div class="h-badge" style="color:var(--tam-light);border-color:rgba(200,160,82,.35);">Récompense éditoriale annuelle</div>
+      <h1 class="htit">Prix littéraire<em style="color:var(--tam-light);">Tangalt</em></h1>
+      <p class="hdesc">Le premier prix littéraire amazigh décerné par une revue de diaspora. Chaque année, Tangalt récompense une œuvre, une voix, un acte pour la littérature amazighe.</p>
+      <div class="hstats">
+        <div class="hs"><span class="hs-n" style="color:var(--tam-light);">2026</span><span class="hs-l">Première édition</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--tam-light);">5</span><span class="hs-l">Catégories</span></div>
+        <div class="hs"><span class="hs-n" style="color:var(--tam-light);">Annuel</span><span class="hs-l">Remise en janvier</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb">
+    <div class="sh"><div><h2>Édition 2026 <em>— Première remise</em></h2></div></div>
+    <div class="prix-annuel">
+      <div class="pa-annee">2026</div>
+      <div class="pa-titre">Prix littéraire Tangalt — Première édition</div>
+      <p class="pa-desc">Pour sa première édition, le Prix Tangalt récompense cinq catégories qui couvrent l'ensemble de la création amazighe — de l'expression directe en tamazight à la recherche scientifique qui fonde la langue. Le jury est composé de membres du comité de lecture de Tangalt et d'invités extérieurs reconnus.</p>
+      <div class="pa-categories">
+        <div class="pa-cat"><div class="pa-cat-nom">🌟 Grand Prix</div><div class="pa-cat-desc">Meilleure œuvre publiée en tamazight (toute variante) dans l'année</div></div>
+        <div class="pa-cat"><div class="pa-cat-nom">✍ Prix de la création</div><div class="pa-cat-desc">Meilleur texte publié dans Tangalt au cours de l'année</div></div>
+        <div class="pa-cat"><div class="pa-cat-nom">📖 Prix de la traduction</div><div class="pa-cat-desc">Meilleure traduction vers ou depuis tamazight</div></div>
+        <div class="pa-cat"><div class="pa-cat-nom">🔬 Prix de la recherche</div><div class="pa-cat-desc">Meilleure contribution scientifique à la linguistique ou littérature amazighes</div></div>
+        <div class="pa-cat"><div class="pa-cat-nom">🌱 Prix de la relève</div><div class="pa-cat-desc">Meilleure première œuvre d'un auteur amazigh de moins de 35 ans</div></div>
+      </div>
+      <a class="pa-cta">Proposer une candidature</a>
+    </div>
+
+    <div class="sh"><div><h2>Le jury <em>— Composition</em></h2></div></div>
+    <div class="equipe-grid">
+      <div class="eq-card"><div class="eq-av" style="background:linear-gradient(135deg,var(--tam),var(--tam-light));"><span>TOA</span></div><div class="eq-nom">Tahar Ould Amar</div><div class="eq-role">Président du jury</div><div class="eq-desc">Directeur de Tangalt. Journaliste et écrivain kabyle. Fondateur de la revue en 2022.</div></div>
+      <div class="eq-card"><div class="eq-av" style="background:linear-gradient(135deg,var(--tam),var(--tam-light));"><span>NM</span></div><div class="eq-nom">Nacer Mouterfi</div><div class="eq-role">Membre du jury</div><div class="eq-desc">Éditeur de Tangalt. Fondateur de Scriptaweb. Expertise en contenu éditorial et culture amazighe diasporique.</div></div>
+      <div class="eq-card"><div class="eq-av" style="background:linear-gradient(135deg,var(--tam),var(--tam-light));"><span>IA</span></div><div class="eq-nom">Idir Amer</div><div class="eq-role">Membre du jury</div><div class="eq-desc">Critique littéraire spécialiste du roman kabyle. Contributeur régulier à Tangalt.</div></div>
+      <div class="eq-card"><div class="eq-av" style="background:linear-gradient(135deg,var(--tam),var(--tam-light));"><span>?</span></div><div class="eq-nom">Invité(e) externe</div><div class="eq-role">Membre invité · À confirmer</div><div class="eq-desc">Un chercheur ou auteur reconnu de la communauté académique ou littéraire amazighe internationale.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+  BIBLIOTHÈQUE NUMÉRIQUE
+═══════════════════════════════════ -->
+<div id="tpl-bibliotheque" class="tpl">
+  <div class="pb" style="padding-top:4rem;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tam-light);margin-bottom:1rem;">Accès libre & gratuit</div>
+      <h1 style="font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;color:var(--cream);margin-bottom:.5rem;">Bibliothèque <span style="color:var(--tam-light);">numérique</span></h1>
+      <p style="font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--ink-faint);max-width:560px;margin:0 auto;line-height:1.65;">Textes libres de droits, poèmes classiques, proverbes, extraits fondateurs — la mémoire amazighe accessible à tous, gratuitement, pour toujours.</p>
+    </div>
+
+    <div class="sh"><div><h2>Textes libres de droits <em>— Fondateurs & Classiques</em></h2></div></div>
+    <div class="bib-grid">
+      <div class="bib-card">
+        <div class="bib-icon">📜</div>
+        <div class="bib-type">Poésie classique · Taqbaylit</div>
+        <div class="bib-titre">Les Isefra de Si Mohand Ou Mhand</div>
+        <div class="bib-auteur">Si Mohand Ou Mhand · édition Mammeri 1969 (extraits)</div>
+        <div class="bib-desc">Sélection des poèmes fondateurs du poète kabyle — texte taqbaylit et traduction française en regard.</div>
+        <a class="bib-acc"></a>
+      </div>
+      <div class="bib-card">
+        <div class="bib-icon">📜</div>
+        <div class="bib-type">Proverbes · Taqbaylit</div>
+        <div class="bib-titre">200 proverbes kabyles annotés</div>
+        <div class="bib-auteur">Collecte Tangalt · Domaine public</div>
+        <div class="bib-desc">Corpus de 200 proverbes taqbaylit avec traduction française et note thématique. Téléchargeable en PDF.</div>
+        <a class="bib-acc"></a>
+      </div>
+      <div class="bib-card">
+        <div class="bib-icon">📜</div>
+        <div class="bib-type">Conte · Taqbaylit</div>
+        <div class="bib-titre">Tafunast igujilen — extrait bilingue</div>
+        <div class="bib-auteur">Collecté par Boulifa · Traduit par M. Bendou</div>
+        <div class="bib-desc">Extrait du conte fondateur en taqbaylit avec traduction française. Avec permission des ayants droit.</div>
+        <a class="bib-acc"></a>
+      </div>
+      <div class="bib-card">
+        <div class="bib-icon">📖</div>
+        <div class="bib-type">Essai · Référence</div>
+        <div class="bib-titre">Essai sur la littérature des Berbères</div>
+        <div class="bib-auteur">Henri Basset · 1920 · Domaine public</div>
+        <div class="bib-desc">L'intégralité de l'essai fondateur de Henri Basset (1920) — domaine public, numérisé et mis en forme pour lecture web.</div>
+        <a class="bib-acc"></a>
+      </div>
+      <div class="bib-card">
+        <div class="bib-icon">🎵</div>
+        <div class="bib-type">Paroles · Chanson kabyle</div>
+        <div class="bib-titre">Textes choisis de Slimane Azem</div>
+        <div class="bib-auteur">Slimane Azem · Avec permission · Taqbaylit/Français</div>
+        <div class="bib-desc">Sélection de textes du fondateur de la chanson kabyle en diaspora — taqbaylit et traduction française.</div>
+        <a class="bib-acc"></a>
+      </div>
+      <div class="bib-card">
+        <div class="bib-icon">🎭</div>
+        <div class="bib-type">Théâtre · Taqbaylit</div>
+        <div class="bib-titre">Extrait de Lɛali Uqezzu — Mohia</div>
+        <div class="bib-auteur">Mohia · Adaptation de L'Avare de Molière · Avec permission</div>
+        <div class="bib-desc">Scène d'ouverture de l'adaptation kabyle de L'Avare par Mohia. Texte taqbaylit en écriture latine.</div>
+        <a class="bib-acc"></a>
+      </div>
+    </div>
+
+    <div class="sh"><div><h2>Outils linguistiques <em>— Pour lire et écrire en tamazight</em></h2></div></div>
+    <div class="g3">
+      <div class="gc"><div class="gc-type" style="color:var(--tam-light);">Outil · Alphabet</div><div class="gc-titre">Guide de l'écriture tamazight en latin</div><div class="gc-meta">Tangalt · Mise à jour 2024</div><div class="gc-desc">Comment transcrire le tamazight en alphabet latin selon les conventions académiques. Tableau des sons, exemples, règles d'accentuation.</div><div class="gc-tags"><span class="gtag" style="color:var(--tam-light);border-color:rgba(200,160,82,.2);">PDF libre</span></div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--tam-light);">Outil · Lexique</div><div class="gc-titre">Lexique taqbaylit / français — 500 mots</div><div class="gc-meta">Tangalt · Domaine commun</div><div class="gc-desc">500 mots kabyles de base avec traduction française. Pour les lecteurs qui veulent aborder la langue amazighe. Complément à Awalen Tangalt.</div><div class="gc-tags"><span class="gtag" style="color:var(--tam-light);border-color:rgba(200,160,82,.2);">PDF libre</span></div></div>
+      <div class="gc"><div class="gc-type" style="color:var(--tam-light);">Ressource · Liens</div><div class="gc-titre">Ressources académiques en ligne</div><div class="gc-meta">Sélection Tangalt</div><div class="gc-desc">Liens vers les ressources académiques libres : corpus INALCO, revue Asinag, bases de données de l'IRCAM, travaux de Salem Chaker accessibles en ligne.</div></div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--tam-light);padding:2rem;text-align:center;margin-top:2rem;">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--tam-light);margin-bottom:.8rem;">Engagement de Tangalt</div>
+      <p style="font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--ink-dim);max-width:560px;margin:0 auto;line-height:1.65;">Tous les textes de la bibliothèque numérique sont en accès libre et le resteront. La culture amazighe appartient à tous ceux qui la portent.</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  function go(id, btn) {
+    document.querySelectorAll('.tpl').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+    document.getElementById('tpl-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('prog').style.width = '0%';
+  }
+  const root = document.documentElement;
+  const btn = document.getElementById('modeBtn');
+  const saved = localStorage.getItem('tangalt-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  btn.textContent = (saved === 'dark') ? '☀︎' : '☾';
+  btn.addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    localStorage.setItem('tangalt-theme', t);
+    btn.textContent = t === 'dark' ? '☀︎' : '☾';
+  });
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    const st = document.documentElement.scrollTop;
+    const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    prog.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+  });
+  document.querySelectorAll('.nl-pref').forEach(p => {
+    p.addEventListener('click', () => p.classList.toggle('active'));
+  });
+</script>
+</body>
+</html>

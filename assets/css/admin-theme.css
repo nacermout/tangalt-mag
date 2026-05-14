@@ -1,0 +1,270 @@
+/**
+ * Tangalt Magazine — Admin Custom Styling
+ * ----------------------------------------------------
+ * Personnalisation de l'espace d'administration.
+ * Police Fira Sans, couleurs sobres et naturelles, sidebar plus large.
+ */
+
+/* Import Google Fonts Fira Sans & EB Garamond */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --tg-bg: #F7F3EF;
+  --tg-surface: #EFE7DC;
+  --tg-ink: #1A1410;
+  --tg-ink-dim: #6B5744;
+  --tg-flame: #FF7518;
+  --tg-border: #D5C9BC;
+  --tg-sidebar-width: 240px; /* Sidebar plus large */
+}
+
+body.wp-admin {
+  font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  background-color: #f0f0f1; /* Main background keeps light */
+}
+
+/* ─── ÉLARGISSEMENT SIDEBAR ─── */
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  width: var(--tg-sidebar-width);
+}
+
+/* Contenu principal s'adapte au décalage */
+#wpcontent,
+#wpfooter {
+  margin-left: var(--tg-sidebar-width);
+}
+
+/* Adaptation de la sidebar quand pliée (folded) */
+.folded #adminmenuback,
+.folded #adminmenuwrap,
+.folded #adminmenu,
+.folded #adminmenu .wp-submenu {
+  width: 36px; /* Standard WP mini width */
+}
+.folded #wpcontent,
+.folded #wpfooter {
+  margin-left: 36px;
+}
+
+/* Éléments du menu */
+#adminmenu li.menu-top {
+  min-height: 34px;
+}
+
+#adminmenu div.wp-menu-name {
+  padding: 8px 10px 8px 36px; /* Marge ajustée car icônes standard */
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Ajustements typographiques globaux */
+h1, h2, h3, h4, h5, h6,
+.wp-heading-inline,
+.postbox .postbox-header h2,
+#wpadminbar *,
+.widefat td, .widefat th,
+.wp-core-ui .button {
+  font-family: 'Fira Sans', sans-serif;
+}
+
+/* Descriptions en EB Garamond Italique élégant */
+.description,
+p.description,
+span.description,
+.acf-field .acf-description,
+.form-field p,
+.form-wrap p,
+.field-description,
+.inline-edit-row p.howto,
+.form-table td p,
+.wrap form > p:not(.submit),
+.wrap > p:not(.submit):not(.static) {
+  font-family: 'EB Garamond', Georgia, serif !important;
+  font-style: italic;
+  font-size: 15px !important;
+  color: var(--tg-ink-dim) !important;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+/* ─── COULEURS SOBRES & NATURELLES (Tangalt) ─── */
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  background-color: var(--tg-ink); /* Fond sombre élégant type header Tangalt */
+}
+
+#adminmenu a {
+  color: #D5C9BC; /* Contraste doux */
+}
+
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+  background-color: #2A211B;
+  color: #FFF;
+}
+
+/* Items actifs */
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.current a.menu-top,
+#adminmenu .wp-submenu .wp-submenu-head,
+#adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head {
+  background-color: var(--tg-flame);
+  color: #FFF;
+}
+
+/* Sous-menus */
+#adminmenu .wp-submenu {
+  background-color: #2A211B;
+}
+
+#adminmenu a:hover,
+#adminmenu li.menu-top > a:focus {
+  color: var(--tg-flame);
+}
+
+/* Hover sur icônes */
+#adminmenu li.menu-top:hover div.wp-menu-image:before,
+#adminmenu li.opensub div.wp-menu-image:before {
+  color: var(--tg-flame);
+}
+
+/* Barre d'admin supérieure */
+#wpadminbar {
+  background-color: var(--tg-ink);
+}
+
+/* Icône WP dashboard */
+#adminmenu .wp-menu-image:before {
+  color: #A8917E;
+}
+
+/* ─── NETTOYAGE INCITATIONS ACF PRO ─── */
+/* Masque les boutons Upgrade, les pubs PRO en pied de page et menus fantômes */
+.acf-admin-toolbar-upgrade-btn,
+.acf-nav-wpengine-logo,
+.acf-field-group-pro-features-wrapper,
+a[href*="acf_options_preview"],
+a[href*="acf-settings-updates"],
+.acf-admin-notice,
+.acf-notice,
+.acf-pro-notice,
+.acf-upsell,
+#acf-upgrade-notice {
+  display: none !important;
+}
+
+/* Boutons natifs style Tangalt */
+.wp-core-ui .button-primary {
+  background-color: var(--tg-flame);
+  border-color: var(--tg-flame);
+  color: #fff;
+}
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus {
+  background-color: #D4622A;
+  border-color: #D4622A;
+}
+
+/* ─── COMPACTAGE ET BRANDING DES MÉTA-BOXES TANGALT ─── */
+
+/* Entête Orange et Blanc type Tangalt */
+#acf-group_tangalt_critique .postbox-header,
+#acf-group_tangalt_article_meta .postbox-header {
+    background-color: var(--tg-flame) !important;
+    border-bottom: none;
+}
+
+/* RÉDUCTION BRUTALE DE L'IMAGE COMME UN TIMBRE */
+#acf-group_tangalt_critique .acf-input img,
+#acf-group_tangalt_critique .acf-image-uploader img,
+#acf-group_tangalt_critique .image-preview img {
+    width: 50px !important;
+    height: auto !important;
+    max-height: none !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+/* Réhabilitation des contrôles Modifier / Supprimer à côté de l'image */
+#acf-group_tangalt_critique .acf-image-uploader {
+    border: none !important;
+    background: none !important;
+    min-height: 0 !important;
+    width: 100% !important;
+}
+#acf-group_tangalt_critique .acf-image-uploader .image-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+}
+/* Forcer l'affichage des boutons d'action en permanence à droite du timbre */
+#acf-group_tangalt_critique .acf-image-uploader .acf-actions {
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+}
+#acf-group_tangalt_critique .acf-image-uploader .acf-icon {
+    background-color: #f0f0f1 !important;
+    border: 1px solid #ccd0d4 !important;
+    border-radius: 3px !important;
+    margin: 0 3px !important;
+}
+
+/* Nettoyage de l'état VIDE (sans image sélectionnée) */
+#acf-group_tangalt_critique .acf-image-uploader:not(.has-value) .acf-actions,
+#acf-group_tangalt_critique .acf-image-uploader:not(.has-value) .image-wrap,
+#acf-group_tangalt_critique .acf-image-uploader:not(.has-value) .view {
+    display: none !important;
+}
+#acf-group_tangalt_critique .acf-image-uploader:not(.has-value) p {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#acf-group_tangalt_critique .acf-image-uploader:not(.has-value) .button {
+    margin: 0 !important;
+}
+
+#acf-group_tangalt_critique .postbox-header h2,
+#acf-group_tangalt_article_meta .postbox-header h2 {
+    color: #FFF !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 13px;
+}
+
+/* Icônes et boutons d'en-tête en blanc pour lisibilité */
+#acf-group_tangalt_critique .handle-order-higher .toggle-indicator::before,
+#acf-group_tangalt_critique .handle-order-lower .toggle-indicator::before,
+#acf-group_tangalt_critique .handle-actions .toggle-indicator::before,
+#acf-group_tangalt_article_meta .handle-actions .toggle-indicator::before {
+    color: rgba(255,255,255,0.8) !important;
+}
+
+/* Layout 50% / 50% (Side-by-side) sur desktop */
+@media screen and (min-width: 851px) {
+    #acf-group_tangalt_critique,
+    #acf-group_tangalt_article_meta {
+        width: 49.2% !important;
+        float: left !important;
+        margin-right: 1.5% !important;
+        clear: none !important;
+        box-sizing: border-box;
+    }
+    /* Assurer que le deuxième n'a pas de marge à droite pour éviter le wrap */
+    #acf-group_tangalt_article_meta {
+        margin-right: 0 !important;
+    }
+}
+/* Force le clear des flottants après les metabox */
+#post-body-content::after {
+    content: "";
+    display: table;
+    clear: both;
+}

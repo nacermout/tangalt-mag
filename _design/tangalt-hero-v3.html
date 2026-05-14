@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Tangalt — Hero grilles v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#F7F3EF;--surface:#EFE7DC;--card:#E8DDD4;
+      --border:#D5C9BC;--border-light:#E8DDD4;
+      --ink:#1A1410;--ink-dim:#6B5744;--ink-faint:#A8917E;
+      --flame:#FF7518;--ember:#BF5700;
+      --tam:#8B6914;--tam-light:#C8A052;
+      --cream:#1A1410;
+      --ci-light:#7A50C8;--th-light:#3A8A56;--mu-gold:#D4A017;
+      --po-light:#3A9A5A;
+    }
+    [data-theme="dark"]{
+      --bg:#110C08;--surface:#1C1208;--card:#231608;
+      --border:#3A2510;--border-light:#2E1C0E;
+      --ink:#E2C9A8;--ink-dim:#8A6A4A;--ink-faint:#5A4030;
+      --flame:#f58027;--ember:#C4601A;
+      --tam-light:#C8A052;--cream:#F5ECD8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:'EB Garamond',serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s;}
+
+    /* ── Nav ── */
+    .bar{position:sticky;top:0;z-index:200;background:rgba(26,20,16,.97);border-bottom:1px solid rgba(255,255,255,.07);}
+    .bar-i{max-width:1280px;margin:0 auto;padding:0 2rem;height:50px;display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:.04em;}
+    .logo span{color:var(--flame);}
+    .mode-btn{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .65rem;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);background:none;cursor:pointer;}
+
+    /* Bandeau édition */
+    .edition-band{background:var(--ink);padding:.45rem 0;}
+    .eb-i{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+    .eb-vol{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+    .eb-vol strong{color:var(--flame);}
+    .eb-date{font-family:'Fira Sans',sans-serif;font-size:.56rem;color:rgba(255,255,255,.22);}
+
+    /* Démo controls */
+    .demo-wrap{max-width:1280px;margin:0 auto;padding:1.2rem 1.5rem 0;}
+    .dc{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.7rem .9rem;background:var(--surface);border:1px solid var(--border);margin-bottom:.8rem;}
+    .dc-label{font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-right:.2rem;}
+    .dc-btn{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.06em;padding:.25rem .65rem;border:1px solid var(--border);color:var(--ink-faint);background:transparent;cursor:pointer;transition:all .1s;}
+    .dc-btn:hover{border-color:var(--flame);color:var(--flame);}
+    .dc-btn.active{background:var(--flame);color:#fff;border-color:var(--flame);}
+    .dc-sep{width:1px;height:14px;background:var(--border);margin:0 .2rem;}
+
+    .grid-demo{display:none;}.grid-demo.active{display:block;}
+    .grid-label{font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:.5rem .2rem;font-style:italic;}
+
+    /* ══════════════════════
+       CARTE ARTICLE — base
+    ══════════════════════ */
+    .ac{
+      background:var(--surface);
+      display:flex;flex-direction:column;
+      cursor:pointer;transition:background .12s;
+      overflow:hidden;
+    }
+    .ac:hover{background:var(--card);}
+
+    /* Image */
+    .ac-img{
+      width:100%;position:relative;overflow:hidden;
+      flex-shrink:0;
+    }
+    /* Faux fond coloré pour simuler une photo */
+    .img-a{background:linear-gradient(135deg,#2A1A08,#3A2510);}
+    .img-b{background:linear-gradient(135deg,#0A1220,#1A2A40);}
+    .img-c{background:linear-gradient(135deg,#0A1E12,#1A3020);}
+    .img-d{background:linear-gradient(135deg,#1A0808,#2A1010);}
+    .img-e{background:linear-gradient(135deg,#1A1208,#2A2010);}
+    .img-f{background:linear-gradient(135deg,#160828,#241040);}
+    .img-g{background:linear-gradient(135deg,#0E1A20,#182A30);}
+    .img-h{background:linear-gradient(135deg,#1A1008,#2A1A00);}
+    .img-i{background:linear-gradient(135deg,#081810,#102810);}
+
+    /* Overlay dégradé bas */
+    .ac-img::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;
+      height:45%;
+      background:linear-gradient(transparent,rgba(26,20,16,.55));
+    }
+
+    /* Corps */
+    .ac-body{padding:.85rem 1rem .95rem;flex:1;display:flex;flex-direction:column;}
+    .ac-genre{
+      display:flex;align-items:center;gap:.4rem;
+      font-family:'Fira Sans',sans-serif;font-size:.5rem;
+      letter-spacing:.12em;text-transform:uppercase;
+      margin-bottom:.3rem;
+    }
+    .ac-titre{
+      font-family:'EB Garamond',serif;font-weight:700;
+      color:var(--cream);line-height:1.2;
+      flex:1;transition:color .12s;
+    }
+    .ac:hover .ac-titre{color:var(--flame);}
+    .ac-foot{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-top:.5rem;padding-top:.45rem;
+      border-top:1px solid var(--border-light);
+    }
+    .ac-author{font-family:'Fira Sans',sans-serif;font-size:.52rem;color:var(--ink-faint);display:flex;align-items:center;gap:.3rem;}
+    .ac-av{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .ac-av span{font-family:'EB Garamond',serif;font-size:.5rem;font-weight:700;color:#fff;}
+    .ac-read{font-family:'Fira Sans',sans-serif;font-size:.5rem;color:var(--flame);}
+
+    /* Tailles titre selon densité */
+    .titre-xl{font-size:2rem;}
+    .titre-lg{font-size:1.4rem;}
+    .titre-md{font-size:1.1rem;}
+    .titre-sm{font-size:.95rem;}
+    .titre-xs{font-size:.85rem;}
+
+    /* Tailles image selon densité */
+    .img-21-9{aspect-ratio:21/9;}
+    .img-16-9{aspect-ratio:16/9;}
+    .img-4-3{aspect-ratio:4/3;}
+    .img-3-2{aspect-ratio:3/2;}
+    .img-1-1{aspect-ratio:1/1;}
+
+    /* Grille wrapper commun */
+    .hero-outer{
+      max-width:1280px;margin:0 auto;padding:0 1.5rem 2rem;
+    }
+    .hero-grid{
+      border:1px solid var(--border);
+      background:var(--border);
+      gap:1px;display:grid;
+    }
+
+    /* ══ GRID 1 — 1 article pleine largeur ══ */
+    .hg-1{grid-template-columns:1fr;}
+    .hg-1 .ac-img{aspect-ratio:21/9;}
+    .hg-1 .ac-titre{font-size:2.2rem;}
+    .hg-1 .ac-body{max-width:680px;}
+    .hg-1 .ac-chapo{
+      font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;
+      color:var(--ink-dim);line-height:1.65;margin:.35rem 0 .5rem;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+
+    /* ══ GRID 2 — 2 colonnes égales ══ */
+    .hg-2{grid-template-columns:1fr 1fr;}
+    .hg-2 .ac-img{aspect-ratio:16/9;}
+    .hg-2 .ac-titre{font-size:1.35rem;}
+
+    /* ══ GRID 3 — 3 colonnes égales ══ */
+    .hg-3{grid-template-columns:1fr 1fr 1fr;}
+    .hg-3 .ac-img{aspect-ratio:4/3;}
+    .hg-3 .ac-titre{font-size:1.05rem;}
+
+    /* ══ GRID 4 — 1 ligne, 4 colonnes ══ */
+    .hg-4{grid-template-columns:repeat(4,1fr);}
+    .hg-4 .ac-img{aspect-ratio:3/2;}
+    .hg-4 .ac-titre{font-size:.95rem;}
+    .hg-4 .ac-body{padding:.7rem .85rem .8rem;}
+
+    /* ══ GRID 5 — 1 ligne, 5 colonnes ══ */
+    .hg-5{grid-template-columns:repeat(5,1fr);}
+    .hg-5 .ac-img{aspect-ratio:4/3;}
+    .hg-5 .ac-titre{font-size:.87rem;line-height:1.25;}
+    .hg-5 .ac-body{padding:.6rem .8rem .7rem;}
+    .hg-5 .ac-genre{font-size:.46rem;}
+
+    /* ══ GRID 6 — 3 + 3 ══ */
+    .hg-6{grid-template-columns:repeat(3,1fr);}
+    .hg-6 .ac-img{aspect-ratio:4/3;}
+    .hg-6 .ac-titre{font-size:1rem;}
+
+    /* ══ GRID 7 — 4+3 parfait via grille 12 colonnes ══ */
+    /* Rangée 1 : 4 × 3col = 12 · Rangée 2 : 3 × 4col = 12 */
+    .hg-7{grid-template-columns:repeat(12,1fr);}
+    .hg-7 .ac:nth-child(-n+4){grid-column:span 3;}
+    .hg-7 .ac:nth-child(n+5){grid-column:span 4;}
+    .hg-7 .ac-img{aspect-ratio:3/2;}
+    .hg-7 .ac-titre{font-size:.92rem;}
+
+    /* ══ GRID 8 — 4 + 4 ══ */
+    .hg-8{grid-template-columns:repeat(4,1fr);}
+    .hg-8 .ac-img{aspect-ratio:3/2;}
+    .hg-8 .ac-titre{font-size:.9rem;}
+
+    /* ══ GRID 9 — 3 + 3 + 3 ══ */
+    .hg-9{grid-template-columns:repeat(3,1fr);}
+    .hg-9 .ac-img{aspect-ratio:1/1;}
+    .hg-9 .ac-titre{font-size:.88rem;line-height:1.2;}
+    .hg-9 .ac-body{padding:.6rem .8rem .7rem;}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hg-3,.hg-4,.hg-5{grid-template-columns:1fr 1fr;}
+      .hg-6,.hg-7,.hg-8,.hg-9{grid-template-columns:1fr 1fr;}
+      .hg-7 .ac:last-child{grid-column:auto;}
+    }
+    @media(max-width:560px){
+      .hg-2,.hg-3,.hg-4,.hg-5,.hg-6,.hg-7,.hg-8,.hg-9{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-i">
+    <span class="logo">T<span>a</span>ngalt</span>
+    <button class="mode-btn" id="modeBtn">☾</button>
+  </div>
+</div>
+
+<div class="edition-band">
+  <div class="eb-i">
+    <span class="eb-vol">Tangalt · <strong>Vol. III · N° 142</strong></span>
+    <span class="eb-date">Lundi 12 mai 2026</span>
+  </div>
+</div>
+
+<div class="demo-wrap">
+  <div class="dc">
+    <span class="dc-label">Simuler :</span>
+    <button class="dc-btn active" onclick="show(1,this)">1</button>
+    <button class="dc-btn" onclick="show(2,this)">2</button>
+    <button class="dc-btn" onclick="show(3,this)">3</button>
+    <div class="dc-sep"></div>
+    <button class="dc-btn" onclick="show(4,this)">4</button>
+    <button class="dc-btn" onclick="show(5,this)">5</button>
+    <div class="dc-sep"></div>
+    <button class="dc-btn" onclick="show(6,this)">6</button>
+    <button class="dc-btn" onclick="show(7,this)">7</button>
+    <button class="dc-btn" onclick="show(8,this)">8</button>
+    <button class="dc-btn" onclick="show(9,this)">9</button>
+  </div>
+</div>
+
+<!-- Données articles — réutilisées dans toutes les grilles -->
+<script>
+const articles = [
+  {img:'img-a',genre:'grand-entretien',gcol:'#C8A052',gtxt:'Grand entretien',icon:'M22,4 L40,22 22,40 4,22',itype:'polygon',auteur:'M.A. Salhi',avcol:'#C8A052',avini:'MS',read:'12 min',titre:'Ameziane Kezzar : « De Dionysos à Anzar, j\'ai choisi Nietzsche »'},
+  {img:'img-b',genre:'poesie',gcol:'#C8A052',gtxt:'Poésie',icon:'22 22 18',itype:'circle',auteur:'A. Melloul',avcol:'#C8A052',avini:'AM',read:'4 min',titre:'Tislent n tmeddit — poème bilingue'},
+  {img:'img-c',genre:'critique',gcol:'#7A50C8',gtxt:'Critique',icon:'M22,4 L40,22 22,40 4,22',itype:'polygon',auteur:'Idir Amer',avcol:'#7A50C8',avini:'IA',read:'8 min',titre:'Tiziri yuker yiḍ de Rachid Oulebsir'},
+  {img:'img-d',genre:'chronique',gcol:'#FF7518',gtxt:'Chronique',icon:'9 9 26 26',itype:'rect',auteur:'N. Mouterfi',avcol:'#FF7518',avini:'NM',read:'5 min',titre:'Les Kabyles, le territoire, la mémoire'},
+  {img:'img-e',genre:'rencontre',gcol:'#3A9A5A',gtxt:'Rencontre',icon:'M6 22 A16 16 0 0 1 38 22 Z',itype:'path',auteur:'H. Ait Slimane',avcol:'#3A9A5A',avini:'HA',read:'6 min',titre:'Mariana Bendou : « Je suis tombée amoureuse de la Kabylie »'},
+  {img:'img-f',genre:'critique',gcol:'#7A50C8',gtxt:'Critique',icon:'M22,4 L40,22 22,40 4,22',itype:'polygon',auteur:'Idir Amer',avcol:'#7A50C8',avini:'IA',read:'9 min',titre:'Mohia et ses héritiers : le théâtre kabyle'},
+  {img:'img-g',genre:'poesie',gcol:'#C8A052',gtxt:'Poésie',icon:'22 22 18',itype:'circle',auteur:'A. Melloul',avcol:'#C8A052',avini:'AM',read:'3 min',titre:'Iḍ n tefsut — nuit de printemps'},
+  {img:'img-h',genre:'reportage',gcol:'#B05A35',gtxt:'Reportage',icon:'10,34 18,10 34,10 26,34',itype:'polygon',auteur:'D. Laceb',avcol:'#B05A35',avini:'DL',read:'11 min',titre:'Béjaïa, la langue dans la rue'},
+  {img:'img-i',genre:'livre',gcol:'#3A6AB5',gtxt:'Livre',icon:'22,4 38,13 38,31 22,40 6,31 6,13',itype:'polygon',auteur:'N. Mouterfi',avcol:'#3A6AB5',avini:'NM',read:'7 min',titre:'Dictionnaire des racines berbères — Salem Chaker'},
+];
+
+function iconSVG(a, size=12) {
+  if (a.itype==='circle') {
+    const [cx,cy,r] = a.icon.split(' ');
+    return `<svg width="${size}" height="${size}" viewBox="0 0 44 44"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${a.gcol}"/></svg>`;
+  } else if (a.itype==='rect') {
+    const [x,y,w,h] = a.icon.split(' ');
+    return `<svg width="${size}" height="${size}" viewBox="0 0 44 44"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${a.gcol}" stroke-width="3"/></svg>`;
+  } else if (a.itype==='path') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 44 44"><path d="${a.icon}" fill="${a.gcol}"/></svg>`;
+  } else {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 44 44"><polygon points="${a.icon}" fill="${a.gcol}"/></svg>`;
+  }
+}
+
+function card(a, extraClass='') {
+  return `<div class="ac ${extraClass}">
+    <div class="ac-img ${a.img}"></div>
+    <div class="ac-body">
+      <div class="ac-genre">${iconSVG(a,12)}<span style="color:${a.gcol}">${a.gtxt}</span></div>
+      <div class="ac-titre">${a.titre}</div>
+      <div class="ac-foot">
+        <div class="ac-author">
+          <div class="ac-av" style="background:${a.avcol}"><span>${a.avini}</span></div>
+          ${a.auteur}
+        </div>
+        <span class="ac-read">${a.read}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+const layouts = {
+  1: { cols:'hg-1', label:'1 article — Pleine largeur · image 21/9 · titre XXL', n:1 },
+  2: { cols:'hg-2', label:'2 articles — 2 colonnes égales · image 16/9', n:2 },
+  3: { cols:'hg-3', label:'3 articles — 3 colonnes parfaitement égales · image 4/3', n:3 },
+  4: { cols:'hg-4', label:'4 articles — 1 seule ligne · 4 colonnes égales · image 3/2 compacte', n:4 },
+  5: { cols:'hg-5', label:'5 articles — 1 seule ligne · 5 colonnes égales · image 4/3 miniature', n:5 },
+  6: { cols:'hg-6', label:'6 articles — 3 + 3 · deux rangées · image 4/3', n:6 },
+  7: { cols:'hg-7', label:'7 articles — Rangée 1 : 4 colonnes · Rangée 2 : 3 colonnes — même largeur totale via grille 12 colonnes', n:7 },
+  8: { cols:'hg-8', label:'8 articles — 4 + 4 · image 3/2', n:8 },
+  9: { cols:'hg-9', label:'9 articles — 3 + 3 + 3 · image carrée compacte', n:9 },
+};
+
+function show(n, btn) {
+  document.querySelectorAll('.grid-demo').forEach(g => g.classList.remove('active'));
+  document.querySelectorAll('.dc-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const demo = document.getElementById('g'+n);
+  const lay = layouts[n];
+  let html = `<div class="grid-label">${lay.label}</div>`;
+  html += `<div class="hero-grid ${lay.cols}">`;
+  for (let i=0; i<lay.n; i++) html += card(articles[i]);
+  html += `</div>`;
+  demo.innerHTML = html;
+  demo.classList.add('active');
+}
+</script>
+
+<!-- Zones de rendu -->
+<div class="hero-outer">
+  <div id="g1" class="grid-demo active"></div>
+  <div id="g2" class="grid-demo"></div>
+  <div id="g3" class="grid-demo"></div>
+  <div id="g4" class="grid-demo"></div>
+  <div id="g5" class="grid-demo"></div>
+  <div id="g6" class="grid-demo"></div>
+  <div id="g7" class="grid-demo"></div>
+  <div id="g8" class="grid-demo"></div>
+  <div id="g9" class="grid-demo"></div>
+</div>
+
+<script>
+  // Init
+  show(1, document.querySelector('.dc-btn.active'));
+
+  // Mode
+  const root = document.documentElement;
+  const btn = document.getElementById('modeBtn');
+  const saved = localStorage.getItem('tangalt-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  btn.textContent = saved === 'dark' ? '☀︎' : '☾';
+  btn.addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    localStorage.setItem('tangalt-theme', t);
+    btn.textContent = t === 'dark' ? '☀︎' : '☾';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* Quebec-Afrique Sections CSS */
+.qc-hero{background:linear-gradient(135deg,#1A2A3A 0%,#0D1B2A 60%,#1A1410 100%);position:relative;overflow:hidden}
+.qc-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(46,91,140,.06) 40px,rgba(46,91,140,.06) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(46,91,140,.06) 40px,rgba(46,91,140,.06) 41px)}
+.qc-hero::after{content:'❧';position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:14rem;color:rgba(46,91,140,.08);line-height:1;font-family:'EB Garamond',serif}
+.qc-hero-inner{max-width:1280px;margin:0 auto;padding:5rem 2rem 4rem;position:relative}
+.section-badge{display:inline-flex;align-items:center;gap:.6rem;font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;padding:.3rem 1rem;margin-bottom:1.8rem}
+.section-badge.qc{color:var(--qc-light);border:1px solid rgba(74,125,181,.4)}
+.section-badge.qc::before{content:'';width:16px;height:1px;background:var(--qc-light)}
+.section-badge.afn{color:var(--afn-light);border:1px solid rgba(176,90,53,.4)}
+.section-badge.afn::before{content:'';width:16px;height:1px;background:var(--afn-light)}
+.qc-titre,.afn-titre{font-family:'EB Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:800;line-height:.95;color:#fff;margin-bottom:.8rem;letter-spacing:-.02em}
+.qc-titre em{color:var(--qc-light);font-style:normal}
+.afn-titre em{color:var(--afn-light);font-style:normal}
+.qc-sous-titre,.afn-sous-titre{font-family:'EB Garamond',serif;font-size:1.2rem;font-style:italic;color:rgba(255,255,255,.5);max-width:620px;line-height:1.65;margin-bottom:2.5rem}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column}
+.hero-stat-num{font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--qc-light);line-height:1}
+.hero-stat-label{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.2rem}
+.subvention-band{background:rgba(46,91,140,.15);border:1px solid rgba(46,91,140,.25);border-left:3px solid var(--qc-light);padding:.8rem 1.4rem;display:flex;align-items:center;gap:1rem;margin-top:2.5rem;max-width:700px}
+.subvention-band p{font-family:'Fira Sans',sans-serif;font-size:.68rem;color:rgba(255,255,255,.5);line-height:1.5}
+.subvention-band strong{color:var(--qc-light)}
+.qc-subnav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:52px;z-index:50}
+.qc-subnav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;gap:0;overflow-x:auto}
+.qc-tab{font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);padding:.8rem 1.2rem;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none}
+.qc-tab:hover{color:var(--qc)}
+.qc-tab.active{color:var(--qc);border-bottom-color:var(--qc)}
+.qc-body,.afn-body{max-width:1280px;margin:0 auto;padding:3rem 2rem}
+.section-sep{display:flex;align-items:center;gap:1rem;margin:0 0 1.6rem}
+.section-sep h2{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);white-space:nowrap}
+.section-sep::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.6rem}
+.voir-tout-link{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);border-bottom:1px solid var(--ember);padding-bottom:.1rem;transition:color .15s;display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;text-decoration:none}
+.voir-tout-link:hover{color:var(--flame);border-color:var(--flame)}
+.voir-tout-link::after{content:'→'}
+.histoire-frise{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.frise-periode{background:var(--bg);padding:1.4rem 1.2rem;cursor:pointer;transition:background .15s;position:relative}
+.frise-periode:hover{background:var(--surface)}
+.frise-periode::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--qc);opacity:0;transition:opacity .15s}
+.frise-periode:hover::before{opacity:1}
+.frise-annees{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--qc);margin-bottom:.4rem}
+.frise-titre{font-family:'EB Garamond',serif;font-size:.98rem;font-weight:600;line-height:1.25;color:var(--ink);margin-bottom:.5rem}
+.frise-desc{font-family:'Fira Sans',sans-serif;font-size:.65rem;line-height:1.5;color:var(--ink-dim)}
+.frise-auteurs-cles{margin-top:.8rem;font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);border-top:1px solid var(--border);padding-top:.6rem}
+.frise-auteurs-cles span{color:var(--qc-light)}
+.auteurs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.auteur-card{background:var(--bg);padding:1.3rem;display:flex;flex-direction:column;transition:background .15s;cursor:pointer;text-decoration:none}
+.auteur-card:hover{background:var(--surface)}
+.auteur-card:hover .auteur-nom{color:var(--qc)}
+.auteur-avatar{width:52px;height:52px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:.8rem;flex-shrink:0}
+.auteur-initials{font-family:'EB Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--qc)}
+.auteur-nom{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--ink);transition:color .12s;margin-bottom:.2rem}
+.auteur-dates{font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);margin-bottom:.4rem}
+.auteur-genres{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.5rem}
+.genre-chip{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border:1px solid var(--border);color:var(--ink-faint)}
+.auteur-desc{font-family:'EB Garamond',serif;font-size:.88rem;font-style:italic;line-height:1.55;color:var(--ink-dim);flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.auteur-nb-livres{font-family:'Fira Sans',sans-serif;font-size:.55rem;color:var(--qc);margin-top:.5rem}
+.repertoire-filtres{display:flex;gap:.5rem;flex-wrap:wrap}
+.filtre-btn{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid var(--border);color:var(--ink-faint);background:transparent;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.filtre-btn:hover,.filtre-btn.active{border-color:var(--qc);color:var(--qc);background:var(--qc-pale)}
+.pont-section{background:linear-gradient(135deg,var(--qc-pale),var(--bg));border:1px solid rgba(46,91,140,.2);border-left:3px solid var(--qc);padding:2rem;margin-bottom:3rem}
+.pont-titre{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:.5rem}
+.pont-desc{font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:var(--ink-dim);max-width:700px;line-height:1.65;margin-bottom:1.5rem}
+.pont-articles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.pont-article{background:var(--bg);border:1px solid var(--border);padding:1.1rem;cursor:pointer;transition:border-color .15s;text-decoration:none;display:block}
+.pont-article:hover{border-color:var(--qc)}
+.pont-article-genre{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:var(--qc);margin-bottom:.4rem}
+.pont-article-titre{font-family:'EB Garamond',serif;font-size:.98rem;font-weight:600;line-height:1.25;color:var(--ink)}
+.pont-article:hover .pont-article-titre{color:var(--qc)}
+.pont-article-auteur{font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);margin-top:.4rem}
+.revues-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.revue-card{background:var(--bg);padding:1.4rem;display:flex;gap:1rem;align-items:start;transition:background .15s;cursor:pointer}
+.revue-card:hover{background:var(--surface)}
+.revue-spine{width:10px;flex-shrink:0;align-self:stretch;background:var(--qc);opacity:.4}
+.revue-nom{font-family:'EB Garamond',serif;font-size:1.08rem;font-weight:700;color:var(--ink);margin-bottom:.2rem}
+.revue-card:hover .revue-nom{color:var(--qc)}
+.revue-fondee{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--qc);margin-bottom:.4rem}
+.revue-desc{font-family:'EB Garamond',serif;font-size:.88rem;font-style:italic;line-height:1.55;color:var(--ink-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.revue-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}
+.rtag{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .45rem;background:var(--qc-pale);color:var(--qc);border:1px solid rgba(46,91,140,.2)}
+.prix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.prix-card{background:var(--bg);padding:1.3rem;transition:background .15s;cursor:pointer}
+.prix-card:hover{background:var(--surface)}
+.prix-annee{font-family:'EB Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--qc);opacity:.15;line-height:1;margin-bottom:-.4rem}
+.prix-nom{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.2rem}
+.prix-card:hover .prix-nom{color:var(--qc)}
+.prix-desc{font-family:'Fira Sans',sans-serif;font-size:.65rem;color:var(--ink-faint);line-height:1.45;margin-bottom:.5rem}
+.prix-laureat{font-family:'EB Garamond',serif;font-size:.9rem;font-style:italic;color:var(--ink-dim)}
+.prix-laureat strong{color:var(--ink)}
+/* AFN Hero */
+.afn-hero{background:linear-gradient(135deg,#2A0E06 0%,#1A0A04 60%,#110C08 100%);position:relative;overflow:hidden}
+.afn-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(30deg,transparent,transparent 30px,rgba(122,59,30,.06) 30px,rgba(122,59,30,.06) 31px),repeating-linear-gradient(150deg,transparent,transparent 30px,rgba(122,59,30,.04) 30px,rgba(122,59,30,.04) 31px)}
+.afn-hero::after{content:'◆';position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:18rem;color:rgba(176,90,53,.05);line-height:1}
+.afn-hero-inner{max-width:1280px;margin:0 auto;padding:5rem 2rem 4rem;position:relative}
+.afn-langues{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.langue-pill{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .9rem;border:1px solid rgba(176,90,53,.3);color:rgba(255,255,255,.4);transition:border-color .15s,color .15s;cursor:pointer}
+.langue-pill:hover,.langue-pill.active{border-color:var(--afn-light);color:rgba(255,255,255,.9)}
+.langue-pill.tam{border-color:rgba(200,160,82,.4);color:rgba(200,160,82,.7)}
+.pays-nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:52px;z-index:50}
+.pays-nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;gap:0;overflow-x:auto}
+.pays-tab{font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);padding:.8rem 1.2rem;border:none;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;cursor:pointer;display:flex;align-items:center;gap:.4rem;background:none}
+.pays-tab:hover{color:var(--afn)}
+.pays-tab.active{color:var(--afn);border-bottom-color:var(--afn)}
+.panorama-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.pays-card{background:var(--bg);padding:0;cursor:pointer;transition:background .15s;display:flex;flex-direction:column;overflow:hidden;text-decoration:none}
+.pays-card:hover{background:var(--surface)}
+.pays-card-header{padding:1.6rem 1.6rem 1.2rem;border-bottom:1px solid var(--border);position:relative}
+.pays-card-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--afn)}
+.pays-nom{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:.2rem}
+.pays-card:hover .pays-nom{color:var(--afn-light)}
+.pays-langues{display:flex;flex-wrap:wrap;gap:.3rem}
+.pl{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;color:var(--afn-light);background:rgba(122,59,30,.08);border:1px solid rgba(122,59,30,.2)}
+.pl.tam{color:var(--tam);background:rgba(139,105,20,.08);border-color:rgba(139,105,20,.2)}
+.pays-card-body{padding:1.2rem 1.6rem;flex:1}
+.pays-stats{display:flex;gap:1.5rem;margin-bottom:1rem}
+.pays-stat{display:flex;flex-direction:column}
+.pays-stat-num{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--afn-light);line-height:1}
+.pays-stat-label{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.1rem}
+.pays-auteurs-vedettes{font-family:'EB Garamond',serif;font-size:.9rem;font-style:italic;color:var(--ink-dim);line-height:1.55}
+.pays-auteurs-vedettes strong{color:var(--ink);font-style:normal}
+.pays-card-footer{padding:.8rem 1.6rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.voir-pays{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--afn-light);display:flex;align-items:center;gap:.3rem;transition:gap .12s;text-decoration:none}
+.voir-pays:hover{gap:.6rem}
+.voir-pays::after{content:'→'}
+.histoire-afn{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.afn-periode{background:var(--bg);padding:1.4rem;cursor:pointer;transition:background .15s;border-top:3px solid transparent}
+.afn-periode:hover{background:var(--surface);border-top-color:var(--afn)}
+.periode-epoch{font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--afn-light);margin-bottom:.4rem}
+.periode-titre{font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;line-height:1.2}
+.afn-periode:hover .periode-titre{color:var(--afn-light)}
+.periode-desc{font-family:'Fira Sans',sans-serif;font-size:.63rem;line-height:1.5;color:var(--ink-dim);margin-bottom:.6rem}
+.periode-noms{font-family:'EB Garamond',serif;font-size:.82rem;font-style:italic;color:var(--ink-faint);border-top:1px solid var(--border);padding-top:.5rem}
+.afn-auteurs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.afn-auteur-card{background:var(--bg);padding:1.2rem;transition:background .15s;cursor:pointer;text-decoration:none;display:block}
+.afn-auteur-card:hover{background:var(--surface)}
+.afn-auteur-card:hover .afn-auteur-nom{color:var(--afn-light)}
+.afn-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--afn),var(--afn-light));display:flex;align-items:center;justify-content:center;margin-bottom:.7rem}
+.afn-av span{font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:#fff}
+.afn-auteur-nom{font-family:'EB Garamond',serif;font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:.15rem;line-height:1.2;transition:color .12s}
+.afn-auteur-meta{font-family:'Fira Sans',sans-serif;font-size:.56rem;color:var(--ink-faint);margin-bottom:.4rem}
+.afn-auteur-langues{display:flex;flex-wrap:wrap;gap:.25rem;margin-bottom:.4rem}
+.al{font-family:'Fira Sans',sans-serif;font-size:.48rem;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .4rem;border:1px solid var(--border);color:var(--ink-faint)}
+.al.fr{color:var(--qc)}.al.ar{color:var(--afn-light)}.al.ber{color:var(--tam)}
+.afn-auteur-desc{font-family:'EB Garamond',serif;font-size:.85rem;font-style:italic;line-height:1.5;color:var(--ink-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.revues-afn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:3rem}
+.revue-afn-card{background:var(--bg);padding:1.3rem;transition:background .15s;cursor:pointer}
+.revue-afn-card:hover{background:var(--surface)}
+.revue-afn-pays{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--afn-light);margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+.revue-afn-nom{font-family:'EB Garamond',serif;font-size:1.08rem;font-weight:700;color:var(--ink);margin-bottom:.2rem;line-height:1.2}
+.revue-afn-card:hover .revue-afn-nom{color:var(--afn-light)}
+.revue-afn-langue{font-family:'Fira Sans',sans-serif;font-size:.54rem;color:var(--tam);margin-bottom:.4rem}
+.revue-afn-desc{font-family:'EB Garamond',serif;font-size:.88rem;font-style:italic;line-height:1.55;color:var(--ink-dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.diaspora-banner{background:linear-gradient(135deg,#0D1B2A,#2A0E06);border:1px solid rgba(255,255,255,.06);padding:3rem 2.5rem;margin-bottom:3rem;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.diaspora-banner::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,.015) 20px,rgba(255,255,255,.015) 21px)}
+.diaspora-content{position:relative}
+.diaspora-label{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);margin-bottom:.8rem}
+.diaspora-titre{font-family:'EB Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;line-height:1.1;margin-bottom:.6rem}
+.diaspora-desc{font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,.45);line-height:1.65}
+.diaspora-pays-list{display:flex;flex-direction:column;gap:.5rem;position:relative}
+.diaspora-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:.8rem 1.1rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:background .15s;text-decoration:none}
+.diaspora-item:hover{background:rgba(255,255,255,.08)}
+.di-pays{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);width:80px;flex-shrink:0}
+.di-titre{font-family:'EB Garamond',serif;font-size:.95rem;color:rgba(255,255,255,.65);flex:1}
+.diaspora-item:hover .di-titre{color:#fff}
+.di-auteur{font-family:'Fira Sans',sans-serif;font-size:.56rem;color:rgba(255,255,255,.25);flex-shrink:0}
+@media(max-width:1024px){.histoire-frise{grid-template-columns:repeat(3,1fr)}.panorama-grid{grid-template-columns:1fr 1fr}.histoire-afn{grid-template-columns:repeat(2,1fr)}.diaspora-banner{grid-template-columns:1fr}}
+@media(max-width:768px){.histoire-frise{grid-template-columns:1fr 1fr}.panorama-grid{grid-template-columns:1fr}.auteurs-grid{grid-template-columns:1fr 1fr}.afn-auteurs-grid{grid-template-columns:1fr 1fr}.histoire-afn{grid-template-columns:1fr 1fr}.qc-hero::after,.afn-hero::after{display:none}}
+@media(max-width:480px){.histoire-frise,.auteurs-grid,.afn-auteurs-grid,.histoire-afn{grid-template-columns:1fr}}

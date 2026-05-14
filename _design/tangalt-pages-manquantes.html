@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Tangalt — Pages manquantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#F7F3EF;--surface:#EFE7DC;--card:#E8DDD4;
+      --border:#D5C9BC;--border-light:#E8DDD4;
+      --ink:#1A1410;--ink-dim:#6B5744;--ink-faint:#A8917E;
+      --flame:#FF7518;--ember:#BF5700;
+      --tam:#8B6914;--tam-light:#C8A052;--tam-pale:#FBF5E6;
+      --cream:#1A1410;
+      --ci-light:#7A50C8;--th-light:#3A8A56;--mu-gold:#D4A017;
+      --qc-light:#4A7DB5;--po-light:#3A9A5A;--in-light:#3A6AB5;
+    }
+    [data-theme="dark"]{
+      --bg:#110C08;--surface:#1C1208;--card:#231608;
+      --border:#3A2510;--border-light:#2E1C0E;
+      --ink:#E2C9A8;--ink-dim:#8A6A4A;--ink-faint:#5A4030;
+      --flame:#f58027;--ember:#C4601A;
+      --tam-light:#C8A052;--tam-pale:rgba(139,105,20,.12);--cream:#F5ECD8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:'EB Garamond',serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s;}
+    a{color:inherit;text-decoration:none;}
+    .tam{color:var(--tam-light);font-style:italic;}
+
+    /* ── Navigation ── */
+    .bar{position:sticky;top:0;z-index:200;background:rgba(26,20,16,.97);border-bottom:1px solid rgba(255,255,255,.07);}
+    .bar-i{max-width:1280px;margin:0 auto;padding:0 2rem;height:50px;display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:.04em;}
+    .logo span{color:var(--flame);}
+    .tabs{border-top:1px solid rgba(255,255,255,.06);overflow-x:auto;}
+    .tabs-i{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;}
+    .tab{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);background:none;border:none;padding:.7rem 1.1rem;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap;}
+    .tab.active{color:#fff;border-bottom-color:var(--flame);}
+    .tpl{display:none;}.tpl.active{display:block;}
+    .mode-btn{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .65rem;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);background:none;cursor:pointer;}
+
+    /* ── Layout commun ── */
+    .pb{max-width:1280px;margin:0 auto;padding:3rem 2rem 5rem;}
+    .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+    .sh h2{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--cream);}
+    .sh em{font-style:italic;color:var(--ink-faint);font-size:.95rem;margin-left:.5rem;}
+    .sd{display:flex;align-items:center;gap:.7rem;margin:2rem 0 1.3rem;}
+    .sd h3{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap;}
+    .sd::after{content:'';flex:1;height:1px;background:var(--border);}
+    .info-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--flame);padding:1.2rem 1.4rem;margin-bottom:1.5rem;font-family:'EB Garamond',serif;font-size:.97rem;font-style:italic;line-height:1.65;color:var(--ink-dim);}
+    .info-box strong{color:var(--cream);font-style:normal;}
+
+    /* ════════════════════════════
+       1. PROFIL AUTEUR
+    ════════════════════════════ */
+    .profil-hero{
+      background:linear-gradient(135deg,#1A1208 0%,#2A1A08 70%,#110C08 100%);
+      padding:4rem 0 0;position:relative;overflow:hidden;
+    }
+    .profil-hero::before{
+      content:'';position:absolute;inset:0;
+      background:repeating-linear-gradient(45deg,transparent,transparent 24px,rgba(200,160,82,.03) 24px,rgba(200,160,82,.03) 25px);
+    }
+    .ph-inner{max-width:1280px;margin:0 auto;padding:0 2rem;position:relative;}
+    .ph-grid{display:grid;grid-template-columns:200px 1fr;gap:3rem;align-items:end;padding-bottom:3rem;}
+    .ph-portrait{
+      width:200px;height:260px;
+      background:linear-gradient(160deg,var(--card),var(--surface));
+      border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      position:relative;
+    }
+    .ph-portrait::after{content:'';position:absolute;bottom:0;right:0;width:50px;height:50px;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(200,160,82,.06) 4px,rgba(200,160,82,.06) 5px);}
+    .ph-badge{font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tam-light);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;}
+    .ph-badge::before{content:'';width:12px;height:1px;background:var(--tam-light);}
+    .ph-nom{font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;line-height:.95;color:#fff;margin-bottom:.3rem;}
+    .ph-role{font-family:'Fira Sans',sans-serif;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.2rem;}
+    .ph-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.4rem;}
+    .ph-tag{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .55rem;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.45);}
+    .ph-tag.tam{border-color:rgba(200,160,82,.35);color:var(--tam-light);}
+    .ph-stats{display:flex;gap:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);}
+    .ps{display:flex;flex-direction:column;}
+    .ps-n{font-family:'EB Garamond',serif;font-size:2rem;font-weight:700;color:var(--tam-light);line-height:1;}
+    .ps-l{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.15rem;}
+
+    /* Onglets profil */
+    .profil-tabs{background:var(--surface);border-bottom:2px solid var(--border);}
+    .profil-tabs-i{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;}
+    .ptab{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);background:none;border:none;padding:.8rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s;}
+    .ptab.active{color:var(--tam);border-bottom-color:var(--tam-light);}
+
+    /* Bio */
+    .bio-layout{display:grid;grid-template-columns:1fr 300px;gap:2.5rem;margin-top:2rem;}
+    .bio-text p{font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.78;color:var(--ink-dim);margin-bottom:1rem;}
+    .bio-text p + p{text-indent:1.5em;}
+    .bio-aside{}
+    .bio-fiche{background:var(--surface);border:1px solid var(--border);padding:1.3rem;margin-bottom:1rem;}
+    .bf-label{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.3rem;}
+    .bf-val{font-family:'EB Garamond',serif;font-size:.97rem;color:var(--cream);}
+    .bf-val.tam{color:var(--tam-light);font-style:italic;}
+
+    /* Articles de l'auteur */
+    .auteur-articles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);}
+    .aa{background:var(--bg);padding:1.2rem;cursor:pointer;transition:background .12s;display:flex;flex-direction:column;}
+    .aa:hover{background:var(--surface);}
+    .aa-genre{display:flex;align-items:center;gap:.4rem;font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.35rem;}
+    .aa-titre{font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:var(--cream);line-height:1.2;margin-bottom:.3rem;flex:1;transition:color .12s;}
+    .aa:hover .aa-titre{color:var(--tam-light);}
+    .aa-date{font-family:'Fira Sans',sans-serif;font-size:.54rem;color:var(--ink-faint);margin-top:auto;padding-top:.5rem;border-top:1px solid var(--border-light);}
+
+    /* ════════════════════════════
+       2. PAGE NUMÉRO
+    ════════════════════════════ */
+    .numero-hero{
+      background:linear-gradient(135deg,#1A1208,#2A1A08,#110C08);
+      position:relative;overflow:hidden;
+    }
+    .numero-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(30deg,transparent,transparent 20px,rgba(255,117,24,.03) 20px,rgba(255,117,24,.03) 21px);}
+    .nh-watermark{
+      position:absolute;right:3%;top:50%;transform:translateY(-50%);
+      font-family:'EB Garamond',serif;font-size:20rem;font-weight:800;
+      color:rgba(255,117,24,.04);line-height:1;pointer-events:none;
+      letter-spacing:-.05em;
+    }
+    .nh-inner{max-width:1280px;margin:0 auto;padding:5rem 2rem 4rem;position:relative;}
+    .nh-surtitre{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:var(--flame);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;}
+    .nh-surtitre::before{content:'';width:16px;height:1px;background:var(--flame);}
+    .nh-titre{font-family:'EB Garamond',serif;font-size:clamp(3rem,6vw,6rem);font-weight:800;color:#fff;line-height:.9;margin-bottom:.5rem;letter-spacing:-.02em;}
+    .nh-titre span{color:var(--flame);}
+    .nh-date{font-family:'Fira Sans',sans-serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:2.5rem;}
+    .nh-stats{display:flex;gap:3rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.08);}
+    .nhs{display:flex;flex-direction:column;}
+    .nhs-n{font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--flame);line-height:1;}
+    .nhs-l{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);}
+
+    /* Mot éditorial */
+    .mot-editorial{
+      background:var(--surface);border:1px solid var(--border);
+      border-left:3px solid var(--flame);
+      padding:2rem 2.5rem;margin-bottom:2.5rem;
+    }
+    .me-label{font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--flame);margin-bottom:.8rem;}
+    .me-text{font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;line-height:1.75;color:var(--ink-dim);}
+    .me-sig{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.8rem;display:flex;align-items:center;gap:.5rem;}
+    .me-sig::before{content:'—';}
+
+    /* Sommaire du numéro */
+    .sommaire-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;}
+    .so-card{background:var(--bg);padding:1.4rem;cursor:pointer;transition:background .12s;display:flex;gap:.9rem;align-items:start;}
+    .so-card:hover{background:var(--surface);}
+    .so-num{font-family:'EB Garamond',serif;font-size:2rem;font-weight:700;color:var(--flame);opacity:.18;line-height:1;flex-shrink:0;width:2rem;text-align:right;}
+    .so-body{}
+    .so-genre{display:flex;align-items:center;gap:.4rem;font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3rem;}
+    .so-titre{font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:var(--cream);line-height:1.2;margin-bottom:.2rem;transition:color .12s;}
+    .so-card:hover .so-titre{color:var(--flame);}
+    .so-auteur{font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);}
+
+    /* Navigation entre numéros */
+    .num-nav{
+      display:flex;align-items:center;justify-content:space-between;
+      background:var(--surface);border:1px solid var(--border);
+      padding:1rem 1.5rem;margin-top:2rem;
+    }
+    .nn-btn{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);display:flex;align-items:center;gap:.5rem;cursor:pointer;transition:color .12s;}
+    .nn-btn:hover{color:var(--flame);}
+    .nn-center{font-family:'EB Garamond',serif;font-size:.9rem;color:var(--ink-faint);}
+
+    /* ════════════════════════════
+       3. PAGE DOSSIER INDEX
+    ════════════════════════════ */
+    .dossier-hero{
+      background:linear-gradient(135deg,#1A1208,#2A1A08);
+      padding:4rem 0 3rem;position:relative;overflow:hidden;
+    }
+    .dossier-hero::after{content:'▽';position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:18rem;color:rgba(255,117,24,.04);pointer-events:none;}
+    .dh-inner{max-width:1280px;margin:0 auto;padding:0 2rem;position:relative;}
+
+    .dossiers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;}
+    .dos-card{background:var(--bg);cursor:pointer;transition:background .12s;overflow:hidden;}
+    .dos-card:hover{background:var(--surface);}
+    .dos-cover{
+      height:160px;position:relative;
+      background:linear-gradient(160deg,var(--card),var(--surface));
+      display:flex;align-items:center;justify-content:center;
+      border-bottom:1px solid var(--border);
+    }
+    .dos-cover-num{font-family:'EB Garamond',serif;font-size:4rem;font-weight:800;color:var(--flame);opacity:.12;}
+    .dos-cover-label{position:absolute;bottom:.8rem;left:1rem;font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--flame);}
+    .dos-body{padding:1.3rem;}
+    .dos-titre{font-family:'EB Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--cream);line-height:1.2;margin-bottom:.4rem;transition:color .12s;}
+    .dos-card:hover .dos-titre{color:var(--flame);}
+    .dos-desc{font-family:'EB Garamond',serif;font-size:.88rem;font-style:italic;line-height:1.55;color:var(--ink-dim);margin-bottom:.7rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .dos-foot{display:flex;align-items:center;justify-content:space-between;padding-top:.6rem;border-top:1px solid var(--border-light);}
+    .dos-meta{font-family:'Fira Sans',sans-serif;font-size:.55rem;color:var(--ink-faint);}
+    .dos-nb{font-family:'Fira Sans',sans-serif;font-size:.55rem;color:var(--flame);}
+
+    /* ════════════════════════════
+       4. PAGE 404
+    ════════════════════════════ */
+    .p404-wrap{
+      min-height:80vh;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      text-align:center;padding:4rem 2rem;
+      position:relative;overflow:hidden;
+    }
+    .p404-glyph{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      font-family:'EB Garamond',serif;font-size:28rem;font-weight:800;
+      color:var(--border);line-height:1;pointer-events:none;z-index:0;
+      letter-spacing:-.05em;
+    }
+    .p404-content{position:relative;z-index:1;max-width:640px;}
+    .p404-badge{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:.6rem;}
+    .p404-badge::before,.p404-badge::after{content:'';width:20px;height:1px;background:var(--flame);}
+    .p404-titre{font-family:'EB Garamond',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:var(--cream);line-height:1.1;margin-bottom:1.2rem;}
+    .p404-proverbe{
+      font-family:'EB Garamond',serif;font-size:1.2rem;font-style:italic;
+      color:var(--tam-light);line-height:1.65;
+      border-left:2px solid var(--tam-light);
+      padding-left:1.2rem;margin:1.5rem auto;text-align:left;
+    }
+    .p404-trad{font-family:'EB Garamond',serif;font-size:.92rem;font-style:italic;color:var(--ink-faint);padding-left:1.2rem;margin-bottom:1.5rem;text-align:left;}
+    .p404-desc{font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;line-height:1.65;color:var(--ink-dim);margin-bottom:2rem;}
+    .p404-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+    .p404-btn{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:.6rem 1.5rem;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:.4rem;}
+    .p404-btn.primary{background:var(--flame);color:#fff;border:1px solid var(--flame);}
+    .p404-btn.primary:hover{background:var(--ember);}
+    .p404-btn.secondary{background:transparent;border:1px solid var(--border);color:var(--ink-faint);}
+    .p404-btn.secondary:hover{border-color:var(--tam-light);color:var(--tam-light);}
+
+    /* Lexique en bas d'article */
+    .lexique-demo{
+      max-width:780px;margin:2rem auto;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-top:2px solid var(--tam-light);
+      padding:1.5rem 1.8rem;
+    }
+    .lex-titre{
+      font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--tam-light);margin-bottom:1.1rem;
+      display:flex;align-items:center;gap:.7rem;
+    }
+    .lex-titre::after{content:'';flex:1;height:1px;background:var(--border);}
+    .lex-item{
+      display:grid;grid-template-columns:180px 1fr;gap:1rem;
+      padding:.6rem 0;border-bottom:1px solid var(--border-light);
+      align-items:start;
+    }
+    .lex-item:last-child{border-bottom:none;}
+    .lex-mot{font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:var(--tam-light);font-weight:600;}
+    .lex-def{font-family:'EB Garamond',serif;font-size:.92rem;color:var(--ink-dim);line-height:1.6;}
+    .lex-lien{
+      display:inline-flex;align-items:center;gap:.3rem;
+      font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--flame);border-bottom:1px solid rgba(255,117,24,.3);
+      transition:border-color .12s;margin-left:.5rem;cursor:pointer;
+    }
+    .lex-lien:hover{border-color:var(--flame);}
+    .lex-lien::after{content:'→';}
+
+    /* ════════════════════════════
+       5. MENTIONS LÉGALES
+    ════════════════════════════ */
+    .legal-layout{display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:start;}
+    .legal-nav{position:sticky;top:80px;}
+    .legal-nav-item{
+      display:block;font-family:'Fira Sans',sans-serif;font-size:.62rem;
+      letter-spacing:.08em;color:var(--ink-faint);
+      padding:.5rem .8rem;border-left:2px solid var(--border);
+      cursor:pointer;transition:all .12s;margin-bottom:2px;
+    }
+    .legal-nav-item:hover{color:var(--ink);border-left-color:var(--ink-faint);}
+    .legal-nav-item.active{color:var(--flame);border-left-color:var(--flame);}
+    .legal-section{margin-bottom:2.5rem;scroll-margin-top:80px;}
+    .legal-h2{font-family:'EB Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--cream);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+    .legal-h3{font-family:'EB Garamond',serif;font-size:1rem;font-weight:600;color:var(--cream);margin:1rem 0 .4rem;}
+    .legal-p{font-family:'EB Garamond',serif;font-size:.97rem;line-height:1.78;color:var(--ink-dim);margin-bottom:.7rem;}
+    .legal-table{width:100%;border-collapse:collapse;margin-bottom:1rem;font-family:'Fira Sans',sans-serif;font-size:.68rem;}
+    .legal-table th{background:var(--surface);padding:.5rem .8rem;text-align:left;font-weight:600;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border);}
+    .legal-table td{padding:.5rem .8rem;border:1px solid var(--border);color:var(--ink-dim);}
+    .legal-table tr:nth-child(even) td{background:var(--surface);}
+
+    /* ════════════════════════════
+       6. PLAN DU SITE
+    ════════════════════════════ */
+    .sitemap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;}
+    .sm-section{background:var(--bg);padding:1.4rem;}
+    .sm-titre{
+      font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+      margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;
+    }
+    .sm-titre::before{content:'';width:12px;height:1px;}
+    .sm-list{list-style:none;}
+    .sm-item{padding:.3rem 0;border-bottom:1px solid var(--border-light);}
+    .sm-item:last-child{border-bottom:none;}
+    .sm-link{
+      font-family:'EB Garamond',serif;font-size:.97rem;color:var(--ink-dim);
+      display:flex;align-items:center;gap:.5rem;cursor:pointer;
+      transition:color .12s;
+    }
+    .sm-link:hover{color:var(--flame);}
+    .sm-link::before{content:'';width:4px;height:4px;background:var(--border);flex-shrink:0;}
+    .sm-link:hover::before{background:var(--flame);}
+    .sm-sub{margin-left:1.2rem;margin-top:.2rem;}
+    .sm-sub .sm-item{padding:.2rem 0;}
+    .sm-sub .sm-link{font-size:.88rem;color:var(--ink-faint);}
+    .sm-sub .sm-link::before{width:3px;height:3px;}
+    .sm-new{font-family:'Fira Sans',sans-serif;font-size:.46rem;letter-spacing:.1em;text-transform:uppercase;padding:.1rem .35rem;background:rgba(255,117,24,.12);color:var(--flame);border:1px solid rgba(255,117,24,.2);margin-left:.3rem;vertical-align:middle;}
+
+    @media(max-width:900px){
+      .ph-grid,.bio-layout,.legal-layout{grid-template-columns:1fr;}
+      .legal-nav{position:static;}
+      .lex-item{grid-template-columns:1fr;}
+    }
+    @media(max-width:600px){
+      .dossiers-grid,.auteur-articles,.sommaire-grid{grid-template-columns:1fr;}
+      .sitemap-grid{grid-template-columns:1fr 1fr;}
+      .nh-watermark{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-i">
+    <span class="logo">T<span>a</span>ngalt</span>
+    <button class="mode-btn" id="modeBtn">☾</button>
+  </div>
+  <div class="tabs">
+    <div class="tabs-i">
+      <button class="tab active" onclick="go('auteur',this)">◇ Profil auteur</button>
+      <button class="tab" onclick="go('numero',this)">◆ Page numéro</button>
+      <button class="tab" onclick="go('dossiers',this)">▽ Index dossiers</button>
+      <button class="tab" onclick="go('p404',this)">○ Page 404</button>
+      <button class="tab" onclick="go('legal',this)">⬡ Mentions légales</button>
+      <button class="tab" onclick="go('sitemap',this)">⊞ Plan du site</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     1. PROFIL AUTEUR
+════════════════════════════════ -->
+<div id="tpl-auteur" class="tpl active">
+
+  <div class="profil-hero">
+    <div class="ph-inner">
+      <div class="ph-grid">
+        <div class="ph-portrait">
+          <svg width="80" height="80" viewBox="0 0 52 52">
+            <polygon points="26,4 48,26 26,48 4,26" fill="var(--ci-light)"/>
+            <text x="26" y="31" text-anchor="middle" font-family="EB Garamond,serif" font-size="16" font-weight="700" fill="white">IA</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ph-badge">Plume de Tangalt</div>
+          <div class="ph-nom">Idir Amer</div>
+          <div class="ph-role">Critique littéraire · Chercheur · Université de Béjaïa</div>
+          <div class="ph-tags">
+            <span class="ph-tag tam">Taqbaylit</span>
+            <span class="ph-tag">🇩🇿 Kabylie, Algérie</span>
+            <span class="ph-tag">Critique</span>
+            <span class="ph-tag">Étude</span>
+            <span class="ph-tag">Chronique</span>
+          </div>
+          <div class="ph-stats">
+            <div class="ps"><span class="ps-n">186</span><span class="ps-l">Articles publiés</span></div>
+            <div class="ps"><span class="ps-n">2022</span><span class="ps-l">Membre depuis</span></div>
+            <div class="ps"><span class="ps-n">3</span><span class="ps-l">Dossiers réalisés</span></div>
+            <div class="ps"><span class="ps-n">12</span><span class="ps-l">Ouvrages analysés</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profil-tabs">
+    <div class="profil-tabs-i">
+      <button class="ptab active">Biographie</button>
+      <button class="ptab">Articles</button>
+      <button class="ptab">Dossiers</button>
+    </div>
+  </div>
+
+  <div class="pb">
+    <div class="bio-layout">
+      <div class="bio-text">
+        <p>Idir Amer est critique littéraire et chercheur spécialisé dans le roman kabyle contemporain. Né en Kabylie, il enseigne la littérature amazighe à l'Université de Béjaïa tout en collaborant régulièrement avec les principales revues culturelles algériennes et de la diaspora.</p>
+        <p>Sa contribution à Tangalt depuis la fondation de la revue en 2022 est l'une des plus régulières et des plus substantielles. Ses analyses combinent rigueur académique et accessibilité — une qualité rare qui fait de lui l'une des voix critiques les plus lues de la revue.</p>
+        <p>Son travail sur le roman de Rachid Oulebsir, sur la traduction de Nietzsche par Ameziane Kezzar, et sur la question de l'identité dans la littérature kabyle contemporaine constitue un corpus critique de référence pour quiconque s'intéresse à cette littérature.</p>
+      </div>
+      <div class="bio-aside">
+        <div class="bio-fiche">
+          <div class="bf-label">Langues</div>
+          <div class="bf-val tam">Taqbaylit</div>
+          <div class="bf-val" style="margin-top:.2rem;">Français · Arabe</div>
+        </div>
+        <div class="bio-fiche">
+          <div class="bf-label">Genres pratiqués</div>
+          <div class="bf-val">Critique littéraire<br>Étude académique<br>Chronique</div>
+        </div>
+        <div class="bio-fiche">
+          <div class="bf-label">Affiliation</div>
+          <div class="bf-val">Université de Béjaïa<br>Département de tamazight</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sd"><h3>Derniers articles publiés dans Tangalt</h3></div>
+    <div class="auteur-articles">
+      <div class="aa">
+        <div class="aa-genre"><svg width="12" height="12" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg><span style="color:var(--ci-light);">Critique</span></div>
+        <div class="aa-titre">A la recherche de l'identité perdue : Tiziri yuker yiḍ de Rachid Oulebsir (1/2)</div>
+        <div class="aa-date">12 mai 2026 · 8 min</div>
+      </div>
+      <div class="aa">
+        <div class="aa-genre"><svg width="12" height="12" viewBox="0 0 44 44"><rect x="9" y="9" width="26" height="26" fill="none" stroke="var(--flame)" stroke-width="3"/></svg><span style="color:var(--flame);">Chronique</span></div>
+        <div class="aa-titre">Comment je suis devenu critique littéraire</div>
+        <div class="aa-date">13 avril 2026 · 5 min</div>
+      </div>
+      <div class="aa">
+        <div class="aa-genre"><svg width="12" height="12" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg><span style="color:var(--ci-light);">Critique</span></div>
+        <div class="aa-titre">Ameziane Kezzar et Nietzsche : quand le tamazight traduit la philosophie</div>
+        <div class="aa-date">30 mars 2026 · 11 min</div>
+      </div>
+      <div class="aa">
+        <div class="aa-genre"><svg width="12" height="12" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg><span style="color:var(--ci-light);">Étude</span></div>
+        <div class="aa-titre">Le roman kabyle contemporain : état des lieux 2025</div>
+        <div class="aa-date">16 mars 2026 · 14 min</div>
+      </div>
+      <div class="aa">
+        <div class="aa-genre"><svg width="12" height="12" viewBox="0 0 44 44"><polygon points="22,5 39,37 5,37" fill="var(--th-light)"/></svg><span style="color:var(--th-light);">Dossier</span></div>
+        <div class="aa-titre">Mohia et ses héritiers : le théâtre kabyle après 2004</div>
+        <div class="aa-date">2 mars 2026 · 18 min</div>
+      </div>
+      <div class="aa">
+        <div class="aa-genre"><svg width="12" height="12" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg><span style="color:var(--ci-light);">Critique</span></div>
+        <div class="aa-titre">Tifexsa ou la critique des traditions : un roman à haut risque</div>
+        <div class="aa-date">16 févr. 2026 · 9 min</div>
+      </div>
+    </div>
+
+    <!-- Lexique en bas d'article -->
+    <div class="sd" style="margin-top:3rem;"><h3>Lexique <span class="tam">tamazight</span> — composant de bas d'article</h3></div>
+    <div class="info-box">Voici comment le lexique apparaît en bas de chaque article qui contient des mots en tamazight. Chaque terme est lié à <strong>Awalen Tangalt</strong> pour une recherche approfondie.</div>
+
+    <div class="lexique-demo">
+      <div class="lex-titre">Lexique de cet article</div>
+      <div class="lex-item">
+        <div class="lex-mot">isefra</div>
+        <div class="lex-def">Poèmes. Pluriel de <span class="tam">asefru</span> — chant lyrique kabyle de la tradition orale. Genre poétique fondateur de la littérature taqbaylit.<a class="lex-lien">Awalen Tangalt</a></div>
+      </div>
+      <div class="lex-item">
+        <div class="lex-mot">tullist</div>
+        <div class="lex-def">Nouvelle, récit court. Genre littéraire écrit distinct du conte oral (<span class="tam">tamacahuṭ</span>). En plein essor depuis les années 1990.<a class="lex-lien">Awalen Tangalt</a></div>
+      </div>
+      <div class="lex-item">
+        <div class="lex-mot">amawal</div>
+        <div class="lex-def">Dictionnaire, lexique. De <span class="tam">awal</span> (parole, mot). Désigne aussi le travail de néologie — la création de nouveaux mots en tamazight.<a class="lex-lien">Awalen Tangalt</a></div>
+      </div>
+      <div class="lex-item">
+        <div class="lex-mot">taqbaylit</div>
+        <div class="lex-def">La langue kabyle. Variante de tamazight parlée en Kabylie (Algérie). Environ 5 millions de locuteurs dans le monde.<a class="lex-lien">Awalen Tangalt</a></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     2. PAGE NUMÉRO
+════════════════════════════════ -->
+<div id="tpl-numero" class="tpl">
+
+  <div class="numero-hero">
+    <div class="nh-watermark">142</div>
+    <div class="nh-inner">
+      <div class="nh-surtitre">Vol. III · Édition hebdomadaire</div>
+      <div class="nh-titre">N°<span>142</span></div>
+      <div class="nh-date">Lundi 12 mai 2026</div>
+      <div class="nh-stats">
+        <div class="nhs"><span class="nhs-n">5</span><span class="nhs-l">Articles ce numéro</span></div>
+        <div class="nhs"><span class="nhs-n">4</span><span class="nhs-l">Auteurs</span></div>
+        <div class="nhs"><span class="nhs-n">42</span><span class="nhs-l">Min de lecture</span></div>
+        <div class="nhs"><span class="nhs-n">N°141</span><span class="nhs-l">Numéro précédent</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb">
+
+    <div class="mot-editorial">
+      <div class="me-label">Mot de la rédaction</div>
+      <div class="me-text">Cette semaine, Tangalt consacre une large place au grand entretien avec Ameziane Kezzar — une conversation au long cours sur Nietzsche, la langue kabyle et la philosophie. En regard, Idir Amer inaugure une lecture critique du roman de Rachid Oulebsir, et Hamid Ait Slimane nous ramène vers Mariana Bendou, dont la voix traverse les langues comme une rivière traverse les pierres.</div>
+      <div class="me-sig">Nacer Mouterfi, éditeur · Montréal</div>
+    </div>
+
+    <div class="sh"><div><h2>Sommaire <em>— N° 142 du 12 mai 2026</em></h2></div></div>
+    <div class="sommaire-grid">
+      <div class="so-card">
+        <div class="so-num">1</div>
+        <div class="so-body">
+          <div class="so-genre"><svg width="12" height="12" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--tam-light)"/></svg><span style="color:var(--tam-light);">Grand entretien</span></div>
+          <div class="so-titre">Ameziane Kezzar : « De Dionysos à Anzar, j'ai choisi Nietzsche parce que c'est un artiste » (2/2)</div>
+          <div class="so-auteur">Pr. Mohand Akli Salhi · 12 min</div>
+        </div>
+      </div>
+      <div class="so-card">
+        <div class="so-num">2</div>
+        <div class="so-body">
+          <div class="so-genre"><svg width="12" height="12" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg><span style="color:var(--ci-light);">Critique</span></div>
+          <div class="so-titre">A la recherche de l'identité perdue : Tiziri yuker yiḍ de Rachid Oulebsir (1/2)</div>
+          <div class="so-auteur">Idir Amer · 8 min</div>
+        </div>
+      </div>
+      <div class="so-card">
+        <div class="so-num">3</div>
+        <div class="so-body">
+          <div class="so-genre"><svg width="12" height="12" viewBox="0 0 44 44"><path d="M6 22 A16 16 0 0 1 38 22 Z" fill="var(--po-light)"/></svg><span style="color:var(--po-light);">Rencontre</span></div>
+          <div class="so-titre">Mariana Bendou : « Je suis tombée amoureuse de la Kabylie »</div>
+          <div class="so-auteur">Hamid Ait Slimane · 6 min</div>
+        </div>
+      </div>
+      <div class="so-card">
+        <div class="so-num">4</div>
+        <div class="so-body">
+          <div class="so-genre"><svg width="12" height="12" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg><span style="color:var(--tam-light);">Poésie</span></div>
+          <div class="so-titre">Tislent n tmeddit — poème bilingue</div>
+          <div class="so-auteur">Arezki Melloul · 4 min</div>
+        </div>
+      </div>
+      <div class="so-card">
+        <div class="so-num">5</div>
+        <div class="so-body">
+          <div class="so-genre"><svg width="12" height="12" viewBox="0 0 44 44"><rect x="9" y="9" width="26" height="26" fill="none" stroke="var(--flame)" stroke-width="3"/></svg><span style="color:var(--flame);">Chronique</span></div>
+          <div class="so-titre">Massen Allioui : les Kabyles, le territoire, la mémoire</div>
+          <div class="so-auteur">Nacer Mouterfi · 7 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="num-nav">
+      <div class="nn-btn">← N° 141 · 5 mai 2026</div>
+      <div class="nn-center">Vol. III · 142 numéros publiés</div>
+      <div class="nn-btn">N° 143 à venir →</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     3. INDEX DOSSIERS
+════════════════════════════════ -->
+<div id="tpl-dossiers" class="tpl">
+
+  <div class="dossier-hero">
+    <div class="dh-inner">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem;"><span style="width:14px;height:1px;background:var(--flame);display:block;"></span>Travaux de fond</div>
+      <div style="font-family:'EB Garamond',serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:800;color:#fff;line-height:.95;margin-bottom:.5rem;">Dossiers<br><span style="color:var(--flame);">thématiques</span></div>
+      <div style="font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.4);max-width:560px;line-height:1.65;margin-bottom:2.5rem;">Les grands travaux de Tangalt — enquêtes, séries critiques et dossiers documentés publiés depuis 2022.</div>
+      <div style="display:flex;gap:3rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.08);">
+        <div style="display:flex;flex-direction:column;"><span style="font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--flame);line-height:1;">42</span><span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);">Dossiers publiés</span></div>
+        <div style="display:flex;flex-direction:column;"><span style="font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--flame);line-height:1;">186</span><span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);">Articles de fond</span></div>
+        <div style="display:flex;flex-direction:column;"><span style="font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--flame);line-height:1;">2022</span><span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);">Premier dossier</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb">
+    <div class="sh"><div><h2>Tous les dossiers <em>— Chronologie inverse</em></h2></div></div>
+    <div class="dossiers-grid">
+
+      <div class="dos-card">
+        <div class="dos-cover" style="background:linear-gradient(135deg,#0A1E12,#1A3020);">
+          <div class="dos-cover-num">12</div>
+          <div class="dos-cover-label">Dossier nº 12 · 2026</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-titre">Mohia et ses héritiers : le théâtre kabyle après 2004</div>
+          <div class="dos-desc">Vingt ans après la disparition de Mohia, une nouvelle génération de dramaturges kabyles — en Algérie et en diaspora — s'approprie son héritage et invente de nouvelles formes.</div>
+          <div class="dos-foot">
+            <span class="dos-meta">Mars 2026 · Idir Amer (coord.) · 4 auteurs</span>
+            <span class="dos-nb">6 articles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-cover" style="background:linear-gradient(135deg,#1A0A04,#2A1208);">
+          <div class="dos-cover-num">11</div>
+          <div class="dos-cover-label">Dossier nº 11 · 2025</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-titre">La chanson kabyle en diaspora : de Slimane Azem à aujourd'hui</div>
+          <div class="dos-desc">Trois générations de chanteurs kabyles en France — des cafés parisiens des années 50 aux scènes numériques mondiales d'aujourd'hui. Continuités et ruptures.</div>
+          <div class="dos-foot">
+            <span class="dos-meta">Nov. 2025 · Hamid Ait Slimane (coord.)</span>
+            <span class="dos-nb">5 articles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-cover" style="background:linear-gradient(135deg,#0A0418,#160830);">
+          <div class="dos-cover-num">10</div>
+          <div class="dos-cover-label">Dossier nº 10 · 2025</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-titre">Écrire en tamazight à l'ère numérique</div>
+          <div class="dos-desc">Le numérique a-t-il accéléré ou fragmenté la production littéraire en tamazight ? Enquête sur les pratiques d'écriture, de publication et de lecture en ligne.</div>
+          <div class="dos-foot">
+            <span class="dos-meta">Sept. 2025 · Nacer Mouterfi (coord.) · 5 auteurs</span>
+            <span class="dos-nb">7 articles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-cover" style="background:linear-gradient(135deg,#1A1208,#2A2010);">
+          <div class="dos-cover-num">9</div>
+          <div class="dos-cover-label">Dossier nº 9 · 2025</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-titre">Le roman amazigh marocain : tachelhit et tarifit</div>
+          <div class="dos-desc">Panorama de la production romanesque en amazigh au Maroc depuis la reconnaissance constitutionnelle de 2011. Auteurs, éditeurs et lectorat.</div>
+          <div class="dos-foot">
+            <span class="dos-meta">Juin 2025 · 3 auteurs</span>
+            <span class="dos-nb">5 articles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-cover" style="background:linear-gradient(135deg,#1A0808,#2A1010);">
+          <div class="dos-cover-num">8</div>
+          <div class="dos-cover-label">Dossier nº 8 · 2024</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-titre">Lounès Matoub, 25 ans après : mémoire et actualité d'un martyr</div>
+          <div class="dos-desc">Pour le 25e anniversaire de l'assassinat de Matoub Lounès, Tangalt rassemble témoignages, analyses et textes inédits sur l'homme, l'artiste et le symbole.</div>
+          <div class="dos-foot">
+            <span class="dos-meta">Juin 2024 · 6 auteurs</span>
+            <span class="dos-nb">8 articles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dos-card">
+        <div class="dos-cover" style="background:linear-gradient(135deg,#0A1A20,#1A2A30);">
+          <div class="dos-cover-num">7</div>
+          <div class="dos-cover-label">Dossier nº 7 · 2024</div>
+        </div>
+        <div class="dos-body">
+          <div class="dos-titre">La poésie touarègue contemporaine</div>
+          <div class="dos-desc">Des camps de réfugiés aux scènes mondiales de Tinariwen — la poésie en tamashek comme résistance, mémoire et création. Voix du Sahel et de l'Azawad.</div>
+          <div class="dos-foot">
+            <span class="dos-meta">Mars 2024 · 4 auteurs</span>
+            <span class="dos-nb">5 articles</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     4. PAGE 404
+════════════════════════════════ -->
+<div id="tpl-p404" class="tpl">
+  <div class="p404-wrap">
+    <div class="p404-glyph">404</div>
+    <div class="p404-content">
+      <div class="p404-badge">Erreur 404</div>
+      <div class="p404-titre">Cette page n'existe pas.<br>Mais la littérature amazighe, elle, existe.</div>
+      <div class="p404-proverbe">« Tutlayt d igenni, ma teɣli ur tkerrez. »</div>
+      <div class="p404-trad">« La langue est comme le ciel — si elle tombe, elle ne laboure pas. »<br><span style="font-size:.78rem;color:var(--ink-faint);">Proverbe kabyle · <span class="tam">taqbaylit</span></span></div>
+      <div class="p404-desc">La page que vous cherchez a peut-être été déplacée, renommée ou n'a jamais existé. Revenez à l'accueil ou explorez les archives de la revue.</div>
+      <div class="p404-btns">
+        <button class="p404-btn primary">Retour à l'accueil</button>
+        <button class="p404-btn secondary">Explorer les archives</button>
+        <button class="p404-btn secondary">Chercher un article</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     5. MENTIONS LÉGALES
+════════════════════════════════ -->
+<div id="tpl-legal" class="tpl">
+  <div class="pb">
+    <div style="margin-bottom:2rem;">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--flame);margin-bottom:.5rem;">Document légal</div>
+      <h1 style="font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--cream);margin-bottom:.3rem;">Mentions légales &amp;<br>Politique de confidentialité</h1>
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.62rem;color:var(--ink-faint);">Dernière mise à jour : mai 2026</div>
+    </div>
+
+    <div class="legal-layout">
+
+      <!-- Nav légale -->
+      <nav class="legal-nav">
+        <div class="legal-nav-item active" onclick="scrollLegal('editeur',this)">Éditeur responsable</div>
+        <div class="legal-nav-item" onclick="scrollLegal('publication',this)">Informations de publication</div>
+        <div class="legal-nav-item" onclick="scrollLegal('hebergement',this)">Hébergement</div>
+        <div class="legal-nav-item" onclick="scrollLegal('propriete',this)">Propriété intellectuelle</div>
+        <div class="legal-nav-item" onclick="scrollLegal('confidentialite',this)">Politique de confidentialité</div>
+        <div class="legal-nav-item" onclick="scrollLegal('cookies',this)">Cookies</div>
+        <div class="legal-nav-item" onclick="scrollLegal('contact',this)">Contact</div>
+      </nav>
+
+      <!-- Contenu légal -->
+      <div>
+
+        <div class="legal-section" id="legal-editeur">
+          <div class="legal-h2">Éditeur responsable</div>
+          <div class="legal-p">Tangalt est une revue littéraire numérique publiée sous la responsabilité éditoriale de <strong>Nacer Mouterfi</strong>, fondateur de <strong>Scriptaweb</strong>, agence de contenu éditorial enregistrée au Québec, Canada.</div>
+          <table class="legal-table">
+            <tr><th>Champ</th><th>Information</th></tr>
+            <tr><td>Éditeur</td><td>Nacer Mouterfi</td></tr>
+            <tr><td>Agence</td><td>Scriptaweb</td></tr>
+            <tr><td>Province</td><td>Québec, Canada</td></tr>
+            <tr><td>Directeur de publication</td><td>Tahar Ould Amar</td></tr>
+            <tr><td>Courriel éditorial</td><td>redaction@tangalt.com</td></tr>
+          </table>
+        </div>
+
+        <div class="legal-section" id="legal-publication">
+          <div class="legal-h2">Informations de publication</div>
+          <div class="legal-h3">Identification de la revue</div>
+          <table class="legal-table">
+            <tr><th>Champ</th><th>Information</th></tr>
+            <tr><td>Titre</td><td>Tangalt — Magazine littéraire amazigh</td></tr>
+            <tr><td>ISSN</td><td>En cours d'attribution — Bibliothèque nationale du Québec</td></tr>
+            <tr><td>Fréquence</td><td>Hebdomadaire — chaque lundi</td></tr>
+            <tr><td>Langue principale</td><td>Français · Tamazight (alphabet latin)</td></tr>
+            <tr><td>Fondation</td><td>Octobre 2022</td></tr>
+            <tr><td>Accès</td><td>Gratuit et libre — aucun paywall</td></tr>
+          </table>
+          <div class="legal-h3">Subventions et soutiens institutionnels</div>
+          <div class="legal-p">Tangalt sollicite un soutien auprès du <strong>Conseil des arts et des lettres du Québec (CALQ)</strong> dans le cadre du programme de soutien aux périodiques culturels, et auprès de la <strong>Société de développement des entreprises culturelles (SODEC)</strong>. La revue répond aux critères de publication régulière, de contenu littéraire et de présence de contenus québécois (minimum 10 % du contenu total).</div>
+        </div>
+
+        <div class="legal-section" id="legal-hebergement">
+          <div class="legal-h2">Hébergement</div>
+          <table class="legal-table">
+            <tr><th>Champ</th><th>Information</th></tr>
+            <tr><td>Hébergeur</td><td>WHC — Web Hosting Canada</td></tr>
+            <tr><td>Adresse</td><td>Canada</td></tr>
+            <tr><td>Site</td><td>whc.ca</td></tr>
+            <tr><td>Serveurs</td><td>Localisés au Canada</td></tr>
+          </table>
+        </div>
+
+        <div class="legal-section" id="legal-propriete">
+          <div class="legal-h2">Propriété intellectuelle</div>
+          <div class="legal-p">L'ensemble des contenus publiés dans Tangalt — textes, traductions, analyses, images, icônes — sont la propriété de leurs auteurs respectifs. Toute reproduction, même partielle, est soumise à l'autorisation préalable de l'auteur concerné et de la rédaction de Tangalt.</div>
+          <div class="legal-p">Les textes publiés en tamazight sont protégés au même titre que les textes en français. Tangalt est particulièrement vigilant quant au respect des droits des auteurs écrivant en langue amazighe, souvent peu protégés par les circuits éditoriaux classiques.</div>
+          <div class="legal-p">Le nom <strong>Tangalt</strong>, le logotype et les éléments du design de la revue sont la propriété exclusive de Nacer Mouterfi / Scriptaweb.</div>
+        </div>
+
+        <div class="legal-section" id="legal-confidentialite">
+          <div class="legal-h2">Politique de confidentialité</div>
+          <div class="legal-h3">Données collectées</div>
+          <div class="legal-p">Tangalt collecte uniquement les données strictement nécessaires à son fonctionnement :</div>
+          <table class="legal-table">
+            <tr><th>Donnée</th><th>Finalité</th><th>Durée de conservation</th></tr>
+            <tr><td>Adresse courriel (infolettre)</td><td>Envoi de l'édition hebdomadaire</td><td>Jusqu'à désinscription</td></tr>
+            <tr><td>Nom et courriel (formulaire contribuer)</td><td>Traitement des soumissions éditoriales</td><td>2 ans</td></tr>
+            <tr><td>Données de navigation (analytics)</td><td>Statistiques de lectorat anonymisées</td><td>13 mois</td></tr>
+          </table>
+          <div class="legal-h3">Vos droits</div>
+          <div class="legal-p">Conformément à la <strong>Loi 25 du Québec</strong> (protection des renseignements personnels) et au RGPD européen, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour exercer ces droits : <strong>privacy@tangalt.com</strong>.</div>
+        </div>
+
+        <div class="legal-section" id="legal-cookies">
+          <div class="legal-h2">Cookies</div>
+          <div class="legal-p">Tangalt utilise un nombre minimal de cookies :</div>
+          <table class="legal-table">
+            <tr><th>Cookie</th><th>Finalité</th><th>Type</th></tr>
+            <tr><td>tangalt-theme</td><td>Mémoriser le mode clair/sombre</td><td>Fonctionnel</td></tr>
+            <tr><td>wordpress_logged_in</td><td>Session utilisateur connecté</td><td>Fonctionnel</td></tr>
+            <tr><td>_ga, _gid</td><td>Statistiques anonymisées (Google Analytics)</td><td>Analytique</td></tr>
+          </table>
+          <div class="legal-p">Aucun cookie publicitaire. Aucune donnée n'est vendue ou partagée avec des tiers à des fins commerciales.</div>
+        </div>
+
+        <div class="legal-section" id="legal-contact">
+          <div class="legal-h2">Contact</div>
+          <table class="legal-table">
+            <tr><th>Objet</th><th>Courriel</th></tr>
+            <tr><td>Rédaction et soumettre un texte</td><td>redaction@tangalt.com</td></tr>
+            <tr><td>Données personnelles</td><td>privacy@tangalt.com</td></tr>
+            <tr><td>Partenariats et institutionnel</td><td>direction@tangalt.com</td></tr>
+            <tr><td>Technique et erreurs</td><td>tech@tangalt.com</td></tr>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     6. PLAN DU SITE
+════════════════════════════════ -->
+<div id="tpl-sitemap" class="tpl">
+  <div class="pb">
+    <div style="margin-bottom:2rem;">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--flame);margin-bottom:.5rem;">Navigation</div>
+      <h1 style="font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--cream);margin-bottom:.3rem;">Plan du site</h1>
+      <div style="font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;color:var(--ink-faint);">Toutes les pages de Tangalt — portail de littérature amazighe</div>
+    </div>
+
+    <div class="sitemap-grid">
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--flame);"><span style="background:var(--flame);display:block;width:8px;height:8px;"></span>Revue — Publications</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">Page d'accueil</span></li>
+          <li class="sm-item"><span class="sm-link">Archives <span class="sm-new">V2</span></span>
+            <ul class="sm-sub">
+              <li class="sm-item"><span class="sm-link">Par année</span></li>
+              <li class="sm-item"><span class="sm-link">Par mois</span></li>
+              <li class="sm-item"><span class="sm-link">Par semaine / numéro</span></li>
+            </ul>
+          </li>
+          <li class="sm-item"><span class="sm-link">Éditions — Pages numéro <span class="sm-new">Nouveau</span></span></li>
+          <li class="sm-item"><span class="sm-link">Dossiers thématiques <span class="sm-new">Nouveau</span></span></li>
+          <li class="sm-item"><span class="sm-link">Recherche avancée</span></li>
+        </ul>
+      </div>
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--tam-light);"><svg width="8" height="8" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>Genres éditoriaux</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">Grand entretien</span></li>
+          <li class="sm-item"><span class="sm-link">Rencontre</span></li>
+          <li class="sm-item"><span class="sm-link">Poésie & Tamedyazt</span></li>
+          <li class="sm-item"><span class="sm-link">Critique & Étude</span></li>
+          <li class="sm-item"><span class="sm-link">Chronique</span></li>
+          <li class="sm-item"><span class="sm-link">Billet</span></li>
+          <li class="sm-item"><span class="sm-link">Dossier</span></li>
+          <li class="sm-item"><span class="sm-link">Reportage</span></li>
+          <li class="sm-item"><span class="sm-link">Brèves</span></li>
+          <li class="sm-item"><span class="sm-link">Présentation de livre</span></li>
+        </ul>
+      </div>
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--tam-light);"><svg width="8" height="8" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--tam-light)"/></svg>Culture amazighe</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">Répertoire Tamazight</span>
+            <ul class="sm-sub">
+              <li class="sm-item"><span class="sm-link">Auteurs d'expression</span></li>
+              <li class="sm-item"><span class="sm-link">Chercheurs & Linguistes</span></li>
+              <li class="sm-item"><span class="sm-link">Traducteurs</span></li>
+              <li class="sm-item"><span class="sm-link">Collecteurs de l'oral</span></li>
+            </ul>
+          </li>
+          <li class="sm-item"><span class="sm-link">Théâtre amazigh</span></li>
+          <li class="sm-item"><span class="sm-link">Chanson kabyle & amazighe</span></li>
+          <li class="sm-item"><span class="sm-link">Cinéma amazigh</span></li>
+          <li class="sm-item"><span class="sm-link">Arts visuels</span></li>
+          <li class="sm-item"><span class="sm-link">Patrimoine oral</span>
+            <ul class="sm-sub">
+              <li class="sm-item"><span class="sm-link">Proverbes Timuɣar</span></li>
+              <li class="sm-item"><span class="sm-link">Contes Tullas</span></li>
+              <li class="sm-item"><span class="sm-link">Nouvelles Tullist</span></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--qc-light);"><svg width="8" height="8" viewBox="0 0 44 44"><polygon points="15,4 29,4 40,15 40,29 29,40 15,40 4,29 4,15" fill="none" stroke="var(--qc-light)" stroke-width="4"/></svg>Géographie littéraire</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">Littérature québécoise</span></li>
+          <li class="sm-item"><span class="sm-link">Afrique du Nord</span>
+            <ul class="sm-sub">
+              <li class="sm-item"><span class="sm-link">Algérie</span></li>
+              <li class="sm-item"><span class="sm-link">Maroc</span></li>
+              <li class="sm-item"><span class="sm-link">Tunisie</span></li>
+              <li class="sm-item"><span class="sm-link">Libye</span></li>
+            </ul>
+          </li>
+          <li class="sm-item"><span class="sm-link">Sahel — Touareg</span></li>
+          <li class="sm-item"><span class="sm-link">Diaspora mondiale</span></li>
+        </ul>
+      </div>
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--in-light);"><svg width="8" height="8" viewBox="0 0 44 44"><polygon points="22,4 38,13 38,31 22,40 6,31 6,13" fill="var(--in-light)"/></svg>Bibliothèque</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">Bibliothèque numérique</span>
+            <ul class="sm-sub">
+              <li class="sm-item"><span class="sm-link">Textes libres de droits</span></li>
+              <li class="sm-item"><span class="sm-link">Outils linguistiques</span></li>
+            </ul>
+          </li>
+          <li class="sm-item"><span class="sm-link">Awalen Tangalt — Dictionnaire</span></li>
+          <li class="sm-item"><span class="sm-link">Profils auteurs <span class="sm-new">Nouveau</span></span></li>
+          <li class="sm-item"><span class="sm-link">Répertoire des œuvres</span></li>
+        </ul>
+      </div>
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--flame);"><svg width="8" height="8" viewBox="0 0 44 44"><path d="M22 4 L25 19 L40 22 L25 25 L22 40 L19 25 L4 22 L19 19 Z" fill="var(--flame)"/></svg>Prix & Événements</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">Prix littéraire Tangalt</span>
+            <ul class="sm-sub">
+              <li class="sm-item"><span class="sm-link">Édition 2026</span></li>
+              <li class="sm-item"><span class="sm-link">Soumettre une candidature</span></li>
+            </ul>
+          </li>
+          <li class="sm-item"><span class="sm-link">Agenda culturel</span></li>
+        </ul>
+      </div>
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--ink-faint);"><svg width="8" height="8" viewBox="0 0 44 44"><rect x="8" y="8" width="28" height="28" fill="none" stroke="var(--ink-faint)" stroke-width="4"/></svg>Participer</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">Contribuer — Soumettre un texte</span></li>
+          <li class="sm-item"><span class="sm-link">Infolettre hebdomadaire</span></li>
+          <li class="sm-item"><span class="sm-link">Contribution Awalen Tangalt</span></li>
+        </ul>
+      </div>
+
+      <div class="sm-section">
+        <div class="sm-titre" style="color:var(--ink-faint);"><svg width="8" height="8" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--ink-faint)" stroke-width="4"/></svg>À propos</div>
+        <ul class="sm-list">
+          <li class="sm-item"><span class="sm-link">À propos de Tangalt</span></li>
+          <li class="sm-item"><span class="sm-link">Équipe & Comité de lecture</span></li>
+          <li class="sm-item"><span class="sm-link">Mentions légales <span class="sm-new">Nouveau</span></span></li>
+          <li class="sm-item"><span class="sm-link">Politique de confidentialité</span></li>
+          <li class="sm-item"><span class="sm-link">Plan du site</span></li>
+          <li class="sm-item"><span class="sm-link">Contact</span></li>
+          <li class="sm-item"><span class="sm-link">404 — Page introuvable</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Statistiques -->
+    <div style="background:var(--surface);border:1px solid var(--border);padding:1.5rem 2rem;display:flex;gap:3rem;flex-wrap:wrap;margin-top:1rem;">
+      <div style="display:flex;flex-direction:column;"><span style="font-family:'EB Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--flame);line-height:1;">9</span><span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.15rem;">Templates singles</span></div>
+      <div style="display:flex;flex-direction:column;"><span style="font-family:'EB Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--flame);line-height:1;">22</span><span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.15rem;">Pages spéciales</span></div>
+      <div style="display:flex;flex-direction:column;"><span style="font-family:'EB Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--flame);line-height:1;">10</span><span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.15rem;">Genres éditoriaux</span></div>
+      <div style="display:flex;flex-direction:column;"><span style="font-family:'EB Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--flame);line-height:1;">900+</span><span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.15rem;">Articles à migrer</span></div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  function go(id, btn) {
+    document.querySelectorAll('.tpl').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tpl-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function scrollLegal(id, item) {
+    document.querySelectorAll('.legal-nav-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    const el = document.getElementById('legal-' + id);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  const root = document.documentElement;
+  const btn = document.getElementById('modeBtn');
+  const saved = localStorage.getItem('tangalt-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  btn.textContent = saved === 'dark' ? '☀︎' : '☾';
+  btn.addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    localStorage.setItem('tangalt-theme', t);
+    btn.textContent = t === 'dark' ? '☀︎' : '☾';
+  });
+</script>
+</body>
+</html>

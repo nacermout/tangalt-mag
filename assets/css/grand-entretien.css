@@ -1,0 +1,471 @@
+/**
+ * Tangalt Magazine — Styles Spécifiques Grand Entretien V2
+ * -------------------------------------------------------
+ * Ces styles ne s'appliquent qu'au template single-grand-entretien.php.
+ * Respecte scrupuleusement le layout validé dans le HTML V2 et le scoping tg-.
+ */
+
+/* Barre de progression fixe officielle (Section 4.1) */
+#tg-reading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--flame), var(--ember));
+  width: 0%;
+  z-index: 1000;
+  transition: width .08s linear;
+}
+
+/* --- Hero Section --- */
+.tg-entretien-v2 .tg-entretien-hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem 0;
+}
+
+.tg-entretien-v2 .tg-entretien-badge-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .63rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--flame);
+  border: 1px solid var(--ember);
+  padding: .28rem .9rem;
+  border-radius: 0; /* Strict zero-radius per spec */
+  margin-bottom: 1.8rem;
+}
+.tg-entretien-v2 .tg-entretien-badge-cat::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--flame);
+}
+
+.tg-entretien-v2 .tg-entretien-iname {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.0;
+  color: var(--ink);
+  letter-spacing: -.01em;
+  margin-bottom: .35rem;
+}
+
+.tg-entretien-v2 .tg-entretien-isub {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .78rem;
+  font-weight: 300;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 2.5rem;
+}
+
+/* --- Intro Grid --- */
+.tg-entretien-v2 .tg-entretien-igrid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3.5rem;
+  align-items: start;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-entretien-v2 .tg-entretien-pframe {
+  width: 260px;
+  aspect-ratio: 3/4;
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.tg-entretien-v2 .tg-entretien-pframe img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tg-entretien-v2 .tg-entretien-pph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .5rem;
+  background: linear-gradient(160deg, var(--card) 0%, var(--surface) 60%, var(--bg) 100%);
+}
+
+.tg-entretien-v2 .tg-entretien-pini {
+  font-family: 'EB Garamond', serif;
+  font-size: 4rem;
+  font-weight: 600;
+  color: var(--flame);
+  opacity: .3;
+  letter-spacing: .05em;
+}
+
+/* Motif géométrique en overlay */
+.tg-entretien-v2 .tg-entretien-pframe::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,117,24,.06) 4px, rgba(255,117,24,.06) 5px),
+              repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(255,117,24,.06) 4px, rgba(255,117,24,.06) 5px);
+}
+
+.tg-entretien-v2 .tg-entretien-pcap {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .63rem;
+  color: var(--ink-faint);
+  margin-top: .6rem;
+  line-height: 1.4;
+  border-left: 1px solid var(--border);
+  padding-left: .7rem;
+}
+
+.tg-entretien-v2 .tg-entretien-iright {
+  padding-top: .4rem;
+}
+
+.tg-entretien-v2 .tg-entretien-chapo {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.28rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 2rem;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-entretien-v2 .tg-entretien-bio-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--flame);
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.8rem;
+}
+
+.tg-entretien-v2 .tg-entretien-biolbl {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .56rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--flame);
+  margin-bottom: .6rem;
+  font-weight: 600;
+}
+
+.tg-entretien-v2 .tg-entretien-biotxt {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .82rem;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  font-weight: 400;
+}
+
+.tg-entretien-v2 .tg-entretien-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .7rem;
+  color: var(--ink-dim);
+}
+
+.tg-entretien-v2 .tg-entretien-meta-line .tg-entretien-by {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* --- Corps Entretien --- */
+.tg-entretien-v2 .tg-entretien-body-content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+.tg-entretien-v2 .tg-entretien-itiit {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .6rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--flame);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.8rem 0 1.4rem;
+  font-weight: 600;
+}
+
+.tg-entretien-v2 .tg-entretien-itiit::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Structures Questions/Réponses Flex */
+.tg-entretien-v2 .tg-entretien-qr-group {
+  margin-bottom: 1.4rem;
+}
+
+.tg-entretien-v2 .tg-entretien-q-row {
+  display: flex;
+  gap: .9rem;
+  margin-bottom: .45rem;
+  align-items: baseline;
+}
+
+.tg-entretien-v2 .tg-entretien-qm {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--flame);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 1.8rem;
+  text-align: right;
+}
+
+.tg-entretien-v2 .tg-entretien-qt {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.tg-entretien-v2 .tg-entretien-r-row {
+  display: flex;
+  gap: .9rem;
+  align-items: baseline;
+}
+
+.tg-entretien-v2 .tg-entretien-rm {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink-dim);
+  opacity: .45;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 1.8rem;
+  text-align: right;
+}
+
+.tg-entretien-v2 .tg-entretien-rt {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.tg-entretien-v2 .tg-entretien-rt p + p {
+  margin-top: .5rem;
+}
+
+/* Tamazight Inline Stylisée */
+.tg-entretien-v2 .tg-entretien-rt .tam, .tg-entretien-v2 .tam-word {
+  color: var(--tam-light);
+  font-style: italic;
+}
+
+/* --- Exergues V2 Pixel-Perfect --- */
+.tg-entretien-v2 .tg-entretien-exergue-card {
+  width: 210px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--flame);
+  padding: 1.1rem 1.1rem .9rem;
+  position: relative;
+}
+
+.tg-entretien-v2 .tg-entretien-exergue-card::before {
+  content: '\201C';
+  font-family: 'EB Garamond', serif;
+  font-size: 3rem;
+  line-height: .8;
+  color: var(--flame);
+  opacity: .18;
+  position: absolute;
+  top: .3rem;
+  left: .6rem;
+}
+
+.tg-entretien-v2 .tg-entretien-exergue-card p {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.0rem;
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.tg-entretien-v2 .tg-entretien-exergue-card cite {
+  display: block;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .56rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: .65rem;
+  font-style: normal;
+}
+
+.tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-left {
+  float: left;
+  margin: .2rem 1.6rem .8rem 0;
+}
+
+.tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-right {
+  float: right;
+  margin: .2rem 0 .8rem 1.6rem;
+}
+
+.tg-entretien-v2 .tg-clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* Séparateur de fin */
+.tg-entretien-v2 .tg-entretien-sep-end {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+
+.tg-entretien-v2 .tg-entretien-sep-end::before,
+.tg-entretien-v2 .tg-entretien-sep-end::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.tg-entretien-v2 .tg-entretien-sep-end span {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--flame);
+  opacity: .45;
+}
+
+/* --- Pied d'Article Signé --- */
+.tg-entretien-v2 .tg-entretien-ft-sign {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--ember);
+  padding: 1.6rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.tg-entretien-v2 .tg-entretien-fti-sign {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tg-entretien-v2 .tg-entretien-av-sign {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--flame), var(--ember));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-entretien-v2 .tg-entretien-av-sign span {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFF;
+}
+
+.tg-entretien-v2 .tg-entretien-ftn-sign {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+}
+
+.tg-entretien-v2 .tg-entretien-ftr-sign {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: .63rem;
+  color: var(--ink-dim);
+  margin-top: .1rem;
+  margin-bottom: 0;
+}
+
+/* --- Bouton Back to Top --- */
+#tg-entretien-top-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 38px;
+  height: 38px;
+  background: var(--flame);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all .2s;
+  z-index: 900;
+}
+
+#tg-entretien-top-btn.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Media Queries Responsive --- */
+@media (max-width: 768px) {
+  .tg-entretien-v2 .tg-entretien-igrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .tg-entretien-v2 .tg-entretien-pframe {
+    width: 100%;
+    aspect-ratio: 4/3;
+  }
+
+  .tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-left,
+  .tg-entretien-v2 .tg-entretien-exergue-card.tg-pos-right {
+    float: none;
+    width: 100%;
+    margin: 1.5rem 0;
+  }
+  
+  .tg-entretien-v2 .tg-entretien-ft-sign {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}

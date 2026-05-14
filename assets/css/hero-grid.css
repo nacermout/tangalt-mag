@@ -1,0 +1,309 @@
+/**
+ * Tangalt Magazine — Styles Hero Adaptatif V3
+ * ----------------------------------------------------
+ * Contrôle l'affichage dynamique de la grille d'accueil (1 à 9 articles).
+ */
+
+/* Grille wrapper commun */
+.hero-outer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+}
+
+.hero-grid {
+  border: 1px solid var(--border);
+  background: var(--border);
+  gap: 1px;
+  display: grid;
+}
+
+/* ══════════════════════
+   CARTE ARTICLE — Base
+   ══════════════════════ */
+.ac {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background 0.12s;
+  overflow: hidden;
+  text-decoration: none; /* Pour les liens wrappers */
+}
+.ac:hover {
+  background: var(--card);
+}
+
+/* Image */
+.ac-img {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--card);
+}
+
+.ac-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s cubic-bezier(0.2,0.8,0.2,1);
+}
+.ac:hover .ac-img img {
+  transform: scale(1.04);
+}
+
+/* Overlay dégradé bas */
+.ac-img::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(transparent, rgba(26, 20, 16, 0.55));
+  pointer-events: none;
+}
+
+/* Corps */
+.ac-body {
+  padding: 0.85rem 1rem 0.95rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-genre {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.ac-titre {
+  font-family: 'EB Garamond', serif;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  flex: 1;
+  transition: color 0.12s;
+}
+.ac:hover .ac-titre {
+  color: var(--flame);
+}
+
+.ac-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.ac-author {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  color: var(--ink-dim);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ac-av {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ac-av span {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: #FFF;
+}
+
+.ac-read {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.5rem;
+  color: var(--flame);
+}
+
+/* ══════════════════════════════════
+   SPÉCIFICITÉS DES GRILLES 1 À 9
+   ══════════════════════════════════ */
+
+/* ══ GRID 1 — 1 article pleine largeur ══ */
+.hg-1 {
+  grid-template-columns: 1fr;
+}
+.hg-1 .ac-img {
+  aspect-ratio: 21/9;
+}
+.hg-1 .ac-titre {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+.hg-1 .ac-body {
+  max-width: 780px;
+}
+.hg-1 .ac-chapo {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ink-dim);
+  line-height: 1.65;
+  margin: 0.35rem 0 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ══ GRID 2 — 2 colonnes égales ══ */
+.hg-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.hg-2 .ac-img {
+  aspect-ratio: 16/9;
+}
+.hg-2 .ac-titre {
+  font-size: 1.35rem;
+}
+
+/* ══ GRID 3 — 3 colonnes égales ══ */
+.hg-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.hg-3 .ac-img {
+  aspect-ratio: 4/3;
+}
+.hg-3 .ac-titre {
+  font-size: 1.05rem;
+}
+
+/* ══ GRID 4 — 1 ligne, 4 colonnes ══ */
+.hg-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.hg-4 .ac-img {
+  aspect-ratio: 3/2;
+}
+.hg-4 .ac-titre {
+  font-size: 0.95rem;
+}
+.hg-4 .ac-body {
+  padding: 0.7rem 0.85rem 0.8rem;
+}
+
+/* ══ GRID 5 — 1 ligne, 5 colonnes ══ */
+.hg-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.hg-5 .ac-img {
+  aspect-ratio: 4/3;
+}
+.hg-5 .ac-titre {
+  font-size: 0.87rem;
+  line-height: 1.25;
+}
+.hg-5 .ac-body {
+  padding: 0.6rem 0.8rem 0.7rem;
+}
+.hg-5 .ac-genre {
+  font-size: 0.46rem;
+}
+
+/* ══ GRID 6 — 3 + 3 ══ */
+.hg-6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.hg-6 .ac-img {
+  aspect-ratio: 4/3;
+}
+.hg-6 .ac-titre {
+  font-size: 1rem;
+}
+
+/* ══ GRID 7 — 4+3 parfait via grille 12 colonnes ══ */
+/* Rangée 1 : 4 × 3col = 12 · Rangée 2 : 3 × 4col = 12 */
+.hg-7 {
+  grid-template-columns: repeat(12, 1fr);
+}
+.hg-7 .ac:nth-child(-n+4) {
+  grid-column: span 3;
+}
+.hg-7 .ac:nth-child(n+5) {
+  grid-column: span 4;
+}
+.hg-7 .ac-img {
+  aspect-ratio: 3/2;
+}
+.hg-7 .ac-titre {
+  font-size: 0.92rem;
+}
+
+/* ══ GRID 8 — 4 + 4 ══ */
+.hg-8 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.hg-8 .ac-img {
+  aspect-ratio: 3/2;
+}
+.hg-8 .ac-titre {
+  font-size: 0.9rem;
+}
+
+/* ══ GRID 9 — 3 + 3 + 3 ══ */
+.hg-9 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.hg-9 .ac-img {
+  aspect-ratio: 1/1;
+}
+.hg-9 .ac-titre {
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+.hg-9 .ac-body {
+  padding: 0.6rem 0.8rem 0.7rem;
+}
+
+/* ══════════════════════
+   RESPONSIVE
+   ══════════════════════ */
+@media (max-width: 900px) {
+  .hg-3, .hg-4, .hg-5 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hg-6, .hg-7, .hg-8, .hg-9 {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* Réinitialise les spans sur mobile */
+  .hg-7 .ac {
+    grid-column: auto !important;
+  }
+  
+  .hg-1 .ac-img {
+    aspect-ratio: 16/9;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hg-7 .ac {
+    grid-column: auto !important;
+  }
+  .ac-img {
+    aspect-ratio: 16/9 !important;
+  }
+}

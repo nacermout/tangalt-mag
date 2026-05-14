@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Tangalt — Icônes géométriques & Téléchargements PDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#F7F3EF; --surface:#EFE7DC; --card:#E8DDD4;
+      --border:#D5C9BC; --border-light:#E8DDD4;
+      --ink:#1A1410; --ink-dim:#6B5744; --ink-faint:#A8917E;
+      --flame:#FF7518; --ember:#BF5700;
+      --tam:#8B6914; --tam-light:#C8A052; --tam-pale:#FBF5E6;
+      --cream:#1A1410;
+      /* Palettes section */
+      --ci:#2A1060; --ci-light:#7A50C8; --ci-pale:#F2EEFF;
+      --ar:#6A2A1A; --ar-light:#C4623A; --ar-pale:#FBF0EA;
+      --po:#1A4A2A; --po-light:#3A9A5A; --po-pale:#EEF8F2;
+      --in:#1A2A4A; --in-light:#3A6AB5; --in-pale:#EEF3FB;
+      --th:#1E4A2E; --th-light:#3A8A56; --th-pale:#EEF6F1;
+      --mu-gold:#D4A017; --mu:#7A2E1A; --mu-light:#D4622A;
+      --qc:#2E5B8C; --qc-light:#4A7DB5; --qc-pale:#EEF3F9;
+      --afn:#7A3B1E; --afn-light:#B05A35; --afn-pale:#FBF0EA;
+    }
+    [data-theme="dark"] {
+      --bg:#110C08; --surface:#1C1208; --card:#231608;
+      --border:#3A2510; --border-light:#2E1C0E;
+      --ink:#E2C9A8; --ink-dim:#8A6A4A; --ink-faint:#5A4030;
+      --flame:#f58027; --ember:#C4601A;
+      --tam:#8B6914; --tam-light:#C8A052; --tam-pale:rgba(139,105,20,.12);
+      --cream:#F5ECD8;
+      --ci-pale:rgba(42,16,96,.15); --ar-pale:rgba(106,42,26,.12);
+      --po-pale:rgba(26,74,42,.12); --in-pale:rgba(26,42,74,.12);
+      --qc-pale:rgba(46,91,140,.12); --afn-pale:rgba(122,59,30,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s;}
+    a{color:inherit;text-decoration:none;}
+    .tam{color:var(--tam-light);font-style:italic;}
+
+    /* ── Kit nav ── */
+    .kit-bar{position:sticky;top:0;z-index:200;background:rgba(26,20,16,.97);border-bottom:1px solid rgba(255,255,255,.07);}
+    .kit-top{max-width:1280px;margin:0 auto;padding:0 2rem;height:50px;display:flex;align-items:center;justify-content:space-between;}
+    .klogo{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:.04em;}
+    .klogo span{color:var(--flame);}
+    .kb-r{display:flex;align-items:center;gap:.7rem;}
+    .kb-m{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .65rem;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);background:none;cursor:pointer;}
+    .kit-tabs{border-top:1px solid rgba(255,255,255,.06);overflow-x:auto;}
+    .tabs-i{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;}
+    .tb{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);background:none;border:none;padding:.7rem 1.1rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;}
+    .tb:hover{color:rgba(255,255,255,.75);}
+    .tb.active{color:#fff;border-bottom-color:var(--flame);}
+    .tpl{display:none;}.tpl.active{display:block;}
+
+    /* ── Layout ── */
+    .pb{max-width:1280px;margin:0 auto;padding:3rem 2rem 5rem;}
+    .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+    .sh h2{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--cream);}
+    .sh em{font-style:italic;color:var(--ink-faint);font-size:.95rem;margin-left:.4rem;}
+    .sd{display:flex;align-items:center;gap:.7rem;margin:2.2rem 0 1.3rem;}
+    .sd h3{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);white-space:nowrap;}
+    .sd::after{content:'';flex:1;height:1px;background:var(--border);}
+    .note{font-family:'Fira Sans',sans-serif;font-size:.68rem;line-height:1.55;color:var(--ink-faint);font-style:italic;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--flame);padding:.8rem 1.1rem;margin-bottom:1.8rem;}
+
+    /* ════════════════════════════════════════
+       SYSTÈME D'ICÔNES GÉOMÉTRIQUES
+    ════════════════════════════════════════ */
+
+    /* Conteneur d'icône — taille configurable via font-size parent */
+    .tgi {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tgi svg { display: block; }
+
+    /* Galerie de démonstration */
+    .icon-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .icon-cell {
+      background: var(--bg);
+      padding: 1.4rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .7rem;
+    }
+    .icon-name {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .55rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+    .icon-usage {
+      font-family: 'EB Garamond', serif;
+      font-size: .78rem;
+      font-style: italic;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+
+    /* ── Formes de base ── */
+    /* Utilisées via <svg class="tgi-*"> ou via composant .tgi */
+
+    /* Palette de formes par genre */
+    .icon-grid-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .ig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .ig-header {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .ig-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .ig-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: .88rem;
+      font-style: italic;
+      color: var(--ink-dim);
+    }
+
+    /* ════════════════════════════════════════
+       CARTES AVEC ICÔNES GÉOMÉTRIQUES
+       (versions updated des cartes existantes)
+    ════════════════════════════════════════ */
+
+    .cards-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .card-geo {
+      background: var(--bg);
+      padding: 1.4rem;
+      cursor: pointer;
+      transition: background .15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-geo:hover { background: var(--surface); }
+
+    /* Header de carte avec icône géométrique */
+    .cg-head {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: .8rem;
+    }
+    .cg-icon-wrap {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cg-info {}
+    .cg-type {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .5rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: .18rem;
+    }
+    .cg-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.2;
+      transition: color .12s;
+    }
+    .card-geo:hover .cg-titre { color: inherit; }
+    .cg-meta {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem;
+      color: var(--ink-faint);
+      margin-bottom: .5rem;
+    }
+    .cg-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: .87rem;
+      font-style: italic;
+      line-height: 1.52;
+      color: var(--ink-dim);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cg-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: .7rem;
+      padding-top: .6rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* ════════════════════════════════════════
+       COMPOSANTS TÉLÉCHARGEMENT PDF
+    ════════════════════════════════════════ */
+
+    /* ── 1. Bouton simple ── */
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .4rem .9rem;
+      border: 1px solid var(--border);
+      color: var(--ink-faint);
+      background: transparent;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .pdf-btn:hover {
+      border-color: var(--flame);
+      color: var(--flame);
+      background: var(--tam-pale);
+    }
+    .pdf-btn svg { flex-shrink: 0; }
+
+    /* ── 2. Bouton principal (filled) ── */
+    .pdf-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .55rem 1.2rem;
+      background: var(--flame);
+      color: #fff;
+      border: 1px solid var(--flame);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .pdf-btn-primary:hover { background: var(--ember); border-color: var(--ember); }
+    .pdf-btn-primary svg { flex-shrink: 0; }
+
+    /* ── 3. Bouton coloré par section ── */
+    .pdf-btn-section {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .4rem .9rem;
+      cursor: pointer;
+      transition: all .15s;
+      border: 1px solid;
+    }
+
+    /* ── 4. Bloc de téléchargement complet ── */
+    .pdf-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: .8rem;
+    }
+    .pdf-block-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .pdf-block-info { flex: 1; }
+    .pdf-block-type {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .5rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--flame);
+      margin-bottom: .2rem;
+    }
+    .pdf-block-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: .15rem;
+      line-height: 1.2;
+    }
+    .pdf-block-meta {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem;
+      color: var(--ink-faint);
+    }
+    .pdf-block-actions { display: flex; gap: .5rem; flex-shrink: 0; flex-wrap: wrap; }
+
+    /* ── 5. Bloc article avec PDF (single page footer) ── */
+    .article-pdf-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--border);
+      padding: 1.4rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .apf-left {}
+    .apf-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .54rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: .3rem;
+    }
+    .apf-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: .2rem;
+    }
+    .apf-meta {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem;
+      color: var(--ink-faint);
+    }
+    .apf-actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+
+    /* ── 6. Badge PDF inline ── */
+    .pdf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .5rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .15rem .5rem;
+      background: rgba(255,117,24,.1);
+      border: 1px solid rgba(255,117,24,.25);
+      color: var(--flame);
+      cursor: pointer;
+      transition: all .12s;
+    }
+    .pdf-badge:hover { background: rgba(255,117,24,.2); }
+
+    /* ── 7. Barre de téléchargements (bibliothèque) ── */
+    .download-bar {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .db-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .54rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-right: .3rem;
+    }
+    .db-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .56rem;
+      letter-spacing: .08em;
+      padding: .28rem .7rem;
+      border: 1px solid var(--border);
+      color: var(--ink-faint);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all .12s;
+    }
+    .db-btn:hover { border-color: var(--flame); color: var(--flame); }
+    .db-btn.primary { background: var(--flame); color: #fff; border-color: var(--flame); }
+    .db-btn.primary:hover { background: var(--ember); }
+
+    /* ════════════════════════════════════════
+       DÉMOS EN CONTEXTE
+    ════════════════════════════════════════ */
+
+    /* Livre card avec icône géo + PDF */
+    .livre-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 2rem; }
+    .lc { background: var(--bg); display: flex; gap: 0; cursor: pointer; transition: background .15s; }
+    .lc:hover { background: var(--surface); }
+    .lc-spine { width: 6px; flex-shrink: 0; }
+    .lc-body { padding: 1.3rem; flex: 1; }
+    .lc-head { display: flex; align-items: flex-start; gap: .8rem; margin-bottom: .6rem; }
+    .lc-icon { flex-shrink: 0; }
+    .lc-info {}
+    .lc-type { font-family: 'Fira Sans', sans-serif; font-size: .5rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .2rem; }
+    .lc-titre { font-family: 'EB Garamond', serif; font-size: 1.02rem; font-weight: 700; font-style: italic; color: var(--cream); line-height: 1.2; }
+    .lc:hover .lc-titre { color: var(--flame); }
+    .lc-auteur { font-family: 'Fira Sans', sans-serif; font-size: .58rem; color: var(--ink-faint); margin-bottom: .5rem; }
+    .lc-desc { font-family: 'EB Garamond', serif; font-size: .85rem; font-style: italic; line-height: 1.5; color: var(--ink-dim); margin-bottom: .7rem; }
+    .lc-foot { display: flex; align-items: center; justify-content: space-between; padding-top: .6rem; border-top: 1px solid var(--border-light); }
+    .lc-tags { display: flex; gap: .25rem; flex-wrap: wrap; }
+    .ltag { font-family: 'Fira Sans', sans-serif; font-size: .48rem; letter-spacing: .06em; text-transform: uppercase; padding: .1rem .38rem; border: 1px solid var(--border); color: var(--ink-faint); }
+
+    /* Article avec PDF */
+    .article-demo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .ad-genre-bar {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: .8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .ad-genre { font-family: 'Fira Sans', sans-serif; font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; }
+    .ad-titre { font-family: 'EB Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--cream); margin-bottom: .3rem; }
+    .ad-auteur { font-family: 'Fira Sans', sans-serif; font-size: .65rem; color: var(--ink-faint); margin-bottom: .8rem; }
+    .ad-body { font-family: 'EB Garamond', serif; font-size: .98rem; line-height: 1.75; color: var(--ink-dim); }
+    .ad-body p + p { margin-top: .7rem; }
+
+    /* Auteur card avec PDF */
+    .auteur-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 2rem; }
+    .ac { background: var(--bg); padding: 1.3rem; cursor: pointer; transition: background .15s; }
+    .ac:hover { background: var(--surface); }
+    .ac-head { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+    .ac-av-geo { width: 52px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .ac-nom { font-family: 'EB Garamond', serif; font-size: 1.05rem; font-weight: 700; color: var(--cream); margin-bottom: .15rem; transition: color .12s; }
+    .ac:hover .ac-nom { color: var(--tam-light); }
+    .ac-role { font-family: 'Fira Sans', sans-serif; font-size: .56rem; color: var(--ink-faint); }
+    .ac-desc { font-family: 'EB Garamond', serif; font-size: .87rem; font-style: italic; line-height: 1.5; color: var(--ink-dim); margin-bottom: .7rem; }
+    .ac-foot { display: flex; align-items: center; justify-content: space-between; padding-top: .6rem; border-top: 1px solid var(--border-light); }
+    .ac-nb { font-family: 'Fira Sans', sans-serif; font-size: .54rem; color: var(--ink-faint); }
+
+    /* Bibliothèque numérique card mise à jour */
+    .bib-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 2rem; }
+    .bib-c { background: var(--bg); padding: 1.4rem; cursor: pointer; transition: background .15s; display: flex; flex-direction: column; }
+    .bib-c:hover { background: var(--surface); }
+    .bib-c-head { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+    .bib-c-icon { flex-shrink: 0; }
+    .bib-c-info {}
+    .bib-c-type { font-family: 'Fira Sans', sans-serif; font-size: .5rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .18rem; }
+    .bib-c-titre { font-family: 'EB Garamond', serif; font-size: 1.02rem; font-weight: 700; font-style: italic; color: var(--cream); line-height: 1.2; }
+    .bib-c:hover .bib-c-titre { color: var(--tam-light); }
+    .bib-c-auteur { font-family: 'Fira Sans', sans-serif; font-size: .58rem; color: var(--ink-faint); margin-bottom: .4rem; }
+    .bib-c-desc { font-family: 'EB Garamond', serif; font-size: .87rem; font-style: italic; line-height: 1.5; color: var(--ink-dim); flex: 1; }
+    .bib-c-foot { margin-top: .8rem; padding-top: .6rem; border-top: 1px solid var(--border-light); }
+
+    @media(max-width:768px){
+      .icon-gallery{grid-template-columns:repeat(4,1fr);}
+      .cards-demo,.livre-cards,.auteur-cards,.bib-cards{grid-template-columns:1fr;}
+      .article-pdf-footer{flex-direction:column;align-items:flex-start;}
+      .pdf-block{flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="kit-bar">
+  <div class="kit-top">
+    <span class="klogo">T<span>a</span>ngalt</span>
+    <div class="kb-r">
+      <span style="font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.22);">Design system — Icônes & PDF</span>
+      <button class="kb-m" id="modeBtn">☾</button>
+    </div>
+  </div>
+  <div class="kit-tabs">
+    <div class="tabs-i">
+      <button class="tb active" onclick="go('icons',this)">◆ Icônes géométriques</button>
+      <button class="tb" onclick="go('pdf',this)">↓ Composants PDF</button>
+      <button class="tb" onclick="go('cartes',this)">⊞ Cartes mises à jour</button>
+      <button class="tb" onclick="go('articles',this)">✦ Articles + PDF</button>
+      <button class="tb" onclick="go('biblio',this)">○ Bibliothèque numérique</button>
+      <button class="tb" onclick="go('auteurs',this)">◇ Profils auteurs</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+  ICÔNES GÉOMÉTRIQUES — SYSTÈME COMPLET
+═══════════════════════════════════════ -->
+<div id="tpl-icons" class="tpl active">
+  <div class="pb">
+
+    <div class="sh"><div><h2>Système d'icônes géométriques <em>— Toutes les formes</em></h2></div></div>
+    <div class="note">Ces formes SVG remplacent tous les emojis du site. Chaque forme a une signification éditoriale. Les couleurs suivent la palette de chaque section. Tailles disponibles : 20px (inline), 32px (carte), 44px (vedette), 56px (hero).</div>
+
+    <!-- Galerie des formes -->
+    <div class="icon-gallery">
+
+      <!-- Cercle plein -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+        <span class="icon-name">Cercle plein</span>
+        <span class="icon-usage">Poésie · Chant</span>
+      </div>
+
+      <!-- Cercle contour -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="var(--tam-light)" stroke-width="2.5"/></svg>
+        <span class="icon-name">Cercle contour</span>
+        <span class="icon-usage">Billet · Brève</span>
+      </div>
+
+      <!-- Carré plein -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><rect x="8" y="8" width="28" height="28" fill="var(--flame)"/></svg>
+        <span class="icon-name">Carré plein</span>
+        <span class="icon-usage">Roman · Prose</span>
+      </div>
+
+      <!-- Carré contour -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><rect x="9" y="9" width="26" height="26" fill="none" stroke="var(--flame)" stroke-width="2.5"/></svg>
+        <span class="icon-name">Carré contour</span>
+        <span class="icon-usage">Nouvelle · Tullist</span>
+      </div>
+
+      <!-- Losange plein -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg>
+        <span class="icon-name">Losange plein</span>
+        <span class="icon-usage">Critique · Étude</span>
+      </div>
+
+      <!-- Losange contour -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,5 39,22 22,39 5,22" fill="none" stroke="var(--ci-light)" stroke-width="2.5"/></svg>
+        <span class="icon-name">Losange contour</span>
+        <span class="icon-usage">Recherche · Analyse</span>
+      </div>
+
+      <!-- Étoile 4 branches -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <path d="M22 4 L25 19 L40 22 L25 25 L22 40 L19 25 L4 22 L19 19 Z" fill="var(--mu-gold)"/>
+        </svg>
+        <span class="icon-name">Étoile 4 pts</span>
+        <span class="icon-usage">Vedette · Prix</span>
+      </div>
+
+      <!-- Étoile 6 branches -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <path d="M22 5 L25.5 16.5 L37 13 L29.5 22 L37 31 L25.5 27.5 L22 39 L18.5 27.5 L7 31 L14.5 22 L7 13 L18.5 16.5 Z" fill="none" stroke="var(--mu-gold)" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="icon-name">Étoile 6 pts</span>
+        <span class="icon-usage">Référence · Fondateur</span>
+      </div>
+
+      <!-- Triangle -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,6 40,38 4,38" fill="var(--th-light)"/></svg>
+        <span class="icon-name">Triangle</span>
+        <span class="icon-usage">Théâtre · Performance</span>
+      </div>
+
+      <!-- Triangle contour -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,7 39,37 5,37" fill="none" stroke="var(--th-light)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <span class="icon-name">Triangle contour</span>
+        <span class="icon-usage">Dossier · Thème</span>
+      </div>
+
+      <!-- Hexagone -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,4 38,13 38,31 22,40 6,31 6,13" fill="var(--in-light)"/></svg>
+        <span class="icon-name">Hexagone</span>
+        <span class="icon-usage">Dictionnaire · Réf.</span>
+      </div>
+
+      <!-- Hexagone contour -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,5 37,13.5 37,30.5 22,39 7,30.5 7,13.5" fill="none" stroke="var(--in-light)" stroke-width="2.5"/></svg>
+        <span class="icon-name">Hexagone contour</span>
+        <span class="icon-usage">Linguistique</span>
+      </div>
+
+      <!-- Croix / Plus -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <rect x="18" y="4" width="8" height="36" fill="var(--ar-light)" rx="1"/>
+          <rect x="4" y="18" width="36" height="8" fill="var(--ar-light)" rx="1"/>
+        </svg>
+        <span class="icon-name">Croix</span>
+        <span class="icon-usage">Arts · Création</span>
+      </div>
+
+      <!-- Demi-cercle -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><path d="M6 22 A16 16 0 0 1 38 22 Z" fill="var(--po-light)"/></svg>
+        <span class="icon-name">Demi-cercle</span>
+        <span class="icon-usage">Tradition orale</span>
+      </div>
+
+      <!-- Octogone -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="15,4 29,4 40,15 40,29 29,40 15,40 4,29 4,15" fill="none" stroke="var(--qc-light)" stroke-width="2.5"/></svg>
+        <span class="icon-name">Octogone</span>
+        <span class="icon-usage">Québec · Canada</span>
+      </div>
+
+      <!-- Parallélogramme -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="10,34 18,10 34,10 26,34" fill="var(--afn-light)"/></svg>
+        <span class="icon-name">Parallélogramme</span>
+        <span class="icon-usage">Afrique du Nord</span>
+      </div>
+
+      <!-- Cercle avec point central -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="16" fill="none" stroke="var(--tam-light)" stroke-width="2"/>
+          <circle cx="22" cy="22" r="4" fill="var(--tam-light)"/>
+        </svg>
+        <span class="icon-name">Cercle + centre</span>
+        <span class="icon-usage">Chanson · Musique</span>
+      </div>
+
+      <!-- Carré tourné 45° (losange carré) -->
+      <div class="icon-cell">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <rect x="12" y="12" width="20" height="20" fill="none" stroke="var(--flame)" stroke-width="2.5" transform="rotate(45 22 22)"/>
+        </svg>
+        <span class="icon-name">Carré 45°</span>
+        <span class="icon-usage">Chronique · Opinion</span>
+      </div>
+
+    </div>
+
+    <!-- Tailles disponibles -->
+    <div class="sh"><div><h2>Tailles <em>— 4 formats standards</em></h2></div></div>
+    <div style="background:var(--surface);border:1px solid var(--border);padding:2rem;display:flex;align-items:flex-end;gap:2.5rem;flex-wrap:wrap;margin-bottom:2rem;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="20" height="20" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;color:var(--ink-faint);letter-spacing:.08em;">20px · inline</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="32" height="32" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;color:var(--ink-faint);letter-spacing:.08em;">32px · carte</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;color:var(--ink-faint);letter-spacing:.08em;">44px · vedette</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="64" height="64" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;color:var(--ink-faint);letter-spacing:.08em;">64px · hero</span>
+      </div>
+    </div>
+
+    <!-- Correspondances genres / formes -->
+    <div class="sh"><div><h2>Correspondances <em>— Forme par genre éditorial</em></h2></div></div>
+    <div class="icon-grid-demo">
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+          <span class="ig-label">Poésie · Tamedyazt</span>
+        </div>
+        <span class="ig-desc">Cercle plein — la voix, le souffle, le cycle. La forme la plus naturelle pour le poème.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><rect x="8" y="8" width="28" height="28" fill="var(--flame)"/></svg>
+          <span class="ig-label">Roman · Prose longue</span>
+        </div>
+        <span class="ig-desc">Carré plein — la structure, l'édifice, la construction narrative.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg>
+          <span class="ig-label">Critique · Étude académique</span>
+        </div>
+        <span class="ig-desc">Losange — la précision, l'angle d'analyse, la mise en tension des idées.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><path d="M22 4 L25 19 L40 22 L25 25 L22 40 L19 25 L4 22 L19 19 Z" fill="var(--mu-gold)"/></svg>
+          <span class="ig-label">Vedette · Prix · Référence</span>
+        </div>
+        <span class="ig-desc">Étoile 4 branches — le rayonnement, l'importance, la distinction.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><polygon points="22,6 40,38 4,38" fill="var(--th-light)"/></svg>
+          <span class="ig-label">Théâtre · Performance</span>
+        </div>
+        <span class="ig-desc">Triangle — le plateau, la scène en perspective, la montée dramatique.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="15" fill="none" stroke="var(--tam-light)" stroke-width="2"/>
+            <circle cx="22" cy="22" r="4" fill="var(--tam-light)"/>
+          </svg>
+          <span class="ig-label">Chanson · Musique</span>
+        </div>
+        <span class="ig-desc">Cercle + centre — le vinyle, l'onde sonore, la vibration.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><polygon points="22,4 38,13 38,31 22,40 6,31 6,13" fill="var(--in-light)"/></svg>
+          <span class="ig-label">Dictionnaire · Référence</span>
+        </div>
+        <span class="ig-desc">Hexagone — la cellule, la structure d'alvéoles, la connaissance organisée.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><path d="M6 22 A16 16 0 0 1 38 22 Z" fill="var(--po-light)"/></svg>
+          <span class="ig-label">Tradition orale · Conte</span>
+        </div>
+        <span class="ig-desc">Demi-cercle — le soleil qui se lève, le début du récit, la bouche qui s'ouvre.</span>
+      </div>
+
+      <div class="ig-card">
+        <div class="ig-header">
+          <svg width="32" height="32" viewBox="0 0 44 44"><polygon points="15,4 29,4 40,15 40,29 29,40 15,40 4,29 4,15" fill="none" stroke="var(--qc-light)" stroke-width="2.5"/></svg>
+          <span class="ig-label">Littérature québécoise</span>
+        </div>
+        <span class="ig-desc">Octogone — signe routier, code québécois, arrêt / écoute / dialogue.</span>
+      </div>
+
+    </div>
+
+    <!-- Dégradés et variantes de couleur -->
+    <div class="sh"><div><h2>Variantes de couleur <em>— Par section Tangalt</em></h2></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem;">
+
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--tam-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tam-light);">Tamazight</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--flame)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--flame);">Tangalt général</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ci-light);">Cinéma</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--th-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--th-light);">Théâtre</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--mu-gold)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu-gold);">Chanson</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--qc-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--qc-light);">Québec</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--afn-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--afn-light);">Afrique du Nord</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--po-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--po-light);">Patrimoine oral</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--in-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--in-light);">Institutionnel</span>
+      </div>
+      <div style="background:var(--bg);padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ar-light)"/></svg>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ar-light);">Arts visuels</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+  COMPOSANTS PDF
+═══════════════════════════════════════ -->
+<div id="tpl-pdf" class="tpl">
+  <div class="pb">
+
+    <div class="sh"><div><h2>Composants téléchargement PDF <em>— 7 variantes</em></h2></div></div>
+    <div class="note">Tous ces composants s'intègrent dans les templates WordPress via un shortcode [tangalt_pdf] ou un champ ACF. Le fichier PDF est attaché à l'article dans la médiathèque WordPress.</div>
+
+    <div class="sd"><h3>1. Bouton simple (outline)</h3></div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:2rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);">
+      <button class="pdf-btn">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger PDF
+      </button>
+      <button class="pdf-btn">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF article
+      </button>
+      <button class="pdf-btn">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Fiche bibliographique
+      </button>
+      <span style="font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);">→ Usage : partout, discret, inline</span>
+    </div>
+
+    <div class="sd"><h3>2. Bouton principal (filled)</h3></div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:2rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);">
+      <button class="pdf-btn-primary">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger l'article en PDF
+      </button>
+      <span style="font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);">→ Usage : CTA principal en bas d'article</span>
+    </div>
+
+    <div class="sd"><h3>3. Bouton coloré par section</h3></div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:2rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);">
+      <button class="pdf-btn-section" style="color:var(--tam-light);border-color:rgba(200,160,82,.35);background:var(--tam-pale);">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF Tamazight
+      </button>
+      <button class="pdf-btn-section" style="color:var(--th-light);border-color:rgba(58,138,86,.35);background:var(--th-pale);">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF Théâtre
+      </button>
+      <button class="pdf-btn-section" style="color:var(--mu-gold);border-color:rgba(212,160,23,.35);background:rgba(212,160,23,.08);">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF Chanson
+      </button>
+      <button class="pdf-btn-section" style="color:var(--qc-light);border-color:rgba(74,125,181,.35);background:var(--qc-pale);">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        PDF Québec
+      </button>
+      <span style="font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);">→ Usage : dans les sections colorées</span>
+    </div>
+
+    <div class="sd"><h3>4. Bloc de téléchargement complet</h3></div>
+    <div style="margin-bottom:2rem;">
+      <div class="pdf-block">
+        <div class="pdf-block-icon">
+          <svg width="28" height="28" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--tam-light)"/></svg>
+        </div>
+        <div class="pdf-block-info">
+          <div class="pdf-block-type">Article · Grand entretien</div>
+          <div class="pdf-block-titre">Mariana Bendou — « La langue n'est pas un outil »</div>
+          <div class="pdf-block-meta">Tangalt nº 142 · 12 mai 2025 · 8 pages · 340 Ko</div>
+        </div>
+        <div class="pdf-block-actions">
+          <button class="pdf-btn">Aperçu</button>
+          <button class="pdf-btn-primary">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger
+          </button>
+        </div>
+      </div>
+
+      <div class="pdf-block">
+        <div class="pdf-block-icon">
+          <svg width="28" height="28" viewBox="0 0 44 44"><polygon points="22,4 38,13 38,31 22,40 6,31 6,13" fill="var(--in-light)"/></svg>
+        </div>
+        <div class="pdf-block-info">
+          <div class="pdf-block-type">Référence · Grammaire</div>
+          <div class="pdf-block-titre">Grammaire du kabyle — Salem Chaker (extraits)</div>
+          <div class="pdf-block-meta">Domaine public · 24 pages · 580 Ko</div>
+        </div>
+        <div class="pdf-block-actions">
+          <button class="pdf-btn">Lire en ligne</button>
+          <button class="pdf-btn-primary">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sd"><h3>5. Footer article avec PDF</h3></div>
+    <div class="article-pdf-footer" style="border-top-color:var(--tam-light);">
+      <div class="apf-left">
+        <div class="apf-label">Version imprimable de cet article</div>
+        <div class="apf-titre">Tislent n tmeddit — Poème de Arezki Melloul</div>
+        <div class="apf-meta">Tangalt nº 142 · Poésie · Taqbaylit/Français · 2 pages · 95 Ko</div>
+      </div>
+      <div class="apf-actions">
+        <button class="pdf-btn">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+          Lire en ligne
+        </button>
+        <button class="pdf-btn-primary">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger PDF
+        </button>
+        <button class="pdf-btn" style="border-color:rgba(200,160,82,.3);color:var(--tam-light);">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Partager
+        </button>
+      </div>
+    </div>
+
+    <div class="sd"><h3>6. Badge PDF inline</h3></div>
+    <div style="padding:1.5rem;background:var(--surface);border:1px solid var(--border);margin-bottom:2rem;">
+      <p style="font-family:'EB Garamond',serif;font-size:1rem;color:var(--ink-dim);line-height:1.75;">
+        L'anthologie <em>Poèmes kabyles anciens</em> de Mouloud Mammeri
+        <span class="pdf-badge">
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          PDF
+        </span>
+        reste la référence incontournable pour la poésie kabyle classique.
+      </p>
+    </div>
+
+    <div class="sd"><h3>7. Barre de téléchargements multiples</h3></div>
+    <div class="download-bar" style="margin-bottom:2rem;">
+      <span class="db-label">Télécharger :</span>
+      <button class="db-btn primary">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Article complet (PDF)
+      </button>
+      <button class="db-btn">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Fiche auteur
+      </button>
+      <button class="db-btn">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Fiche bibliographique
+      </button>
+      <button class="db-btn">
+        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Édition nº 142 complète
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+  CARTES MISES À JOUR — ICÔNES GÉO
+═══════════════════════════════════════ -->
+<div id="tpl-cartes" class="tpl">
+  <div class="pb">
+    <div class="sh"><div><h2>Cartes avec icônes géométriques <em>— Tous les genres</em></h2></div></div>
+    <div class="note">Ces cartes remplacent celles du kit existant. L'icône géométrique prend la place de l'emoji en haut à gauche, colorée selon la section.</div>
+
+    <div class="sd"><h3 style="color:var(--tam-light);">Bibliothèque — icônes Tamazight</h3></div>
+    <div class="cards-demo">
+
+      <div class="card-geo">
+        <div class="cg-head">
+          <div class="cg-icon-wrap">
+            <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+          </div>
+          <div class="cg-info">
+            <div class="cg-type" style="color:var(--tam-light);">Poésie classique · Taqbaylit</div>
+            <div class="cg-titre" style="--hover-color:var(--tam-light);">Les Isefra de Si Mohand</div>
+          </div>
+        </div>
+        <div class="cg-meta">Si Mohand Ou Mhand · éd. Mammeri · 1969</div>
+        <div class="cg-desc">Poèmes fondateurs du poète kabyle — bilingue taqbaylit/français. Édition critique incontournable.</div>
+        <div class="cg-foot">
+          <span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;color:var(--tam-light);">Référence fondatrice</span>
+          <button class="pdf-btn" style="padding:.28rem .65rem;font-size:.52rem;">PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="card-geo">
+        <div class="cg-head">
+          <div class="cg-icon-wrap">
+            <svg width="44" height="44" viewBox="0 0 44 44"><rect x="8" y="8" width="28" height="28" fill="var(--flame)"/></svg>
+          </div>
+          <div class="cg-info">
+            <div class="cg-type" style="color:var(--flame);">Roman · Taqbaylit</div>
+            <div class="cg-titre">Tiɣilt n umadaɣ</div>
+          </div>
+        </div>
+        <div class="cg-meta">Mouloud Zedek · Algérie/Canada · 2023</div>
+        <div class="cg-desc">Roman kabyle sur trois générations. Présenté à Montréal en 2023, première dans la diaspora nord-américaine.</div>
+        <div class="cg-foot">
+          <span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;color:var(--ink-faint);">2 recensions Tangalt</span>
+          <button class="pdf-btn" style="padding:.28rem .65rem;font-size:.52rem;">Fiche ↓</button>
+        </div>
+      </div>
+
+      <div class="card-geo">
+        <div class="cg-head">
+          <div class="cg-icon-wrap">
+            <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light)"/></svg>
+          </div>
+          <div class="cg-info">
+            <div class="cg-type" style="color:var(--ci-light);">Grammaire · Référence</div>
+            <div class="cg-titre">Grammaire du kabyle</div>
+          </div>
+        </div>
+        <div class="cg-meta">Salem Chaker · Imedyazen · 2005</div>
+        <div class="cg-desc">La grammaire de référence du kabyle moderne. Accessible et scientifiquement rigoureuse.</div>
+        <div class="cg-foot">
+          <span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;color:var(--ci-light);">Outil linguistique</span>
+          <button class="pdf-btn" style="padding:.28rem .65rem;font-size:.52rem;">PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="card-geo">
+        <div class="cg-head">
+          <div class="cg-icon-wrap">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="15" fill="none" stroke="var(--mu-gold)" stroke-width="2.5"/>
+              <circle cx="22" cy="22" r="5" fill="var(--mu-gold)"/>
+            </svg>
+          </div>
+          <div class="cg-info">
+            <div class="cg-type" style="color:var(--mu-gold);">Chanson · Album fondateur</div>
+            <div class="cg-titre">Chants berbères de Kabylie</div>
+          </div>
+        </div>
+        <div class="cg-meta">Taos Amrouche · 1966 · Taqbaylit</div>
+        <div class="cg-desc">Premier album de chants kabyles enregistrés par une femme. Document sonore fondateur.</div>
+        <div class="cg-foot">
+          <span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;color:var(--mu-gold);">Écouter + Paroles PDF</span>
+          <button class="pdf-btn" style="padding:.28rem .65rem;font-size:.52rem;">Paroles ↓</button>
+        </div>
+      </div>
+
+      <div class="card-geo">
+        <div class="cg-head">
+          <div class="cg-icon-wrap">
+            <svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,6 40,38 4,38" fill="var(--th-light)"/></svg>
+          </div>
+          <div class="cg-info">
+            <div class="cg-type" style="color:var(--th-light);">Théâtre · Adaptation Molière</div>
+            <div class="cg-titre">Lɛali Uqezzu — Mohia</div>
+          </div>
+        </div>
+        <div class="cg-meta">Mohia · Adaptation de L'Avare · ~1975</div>
+        <div class="cg-desc">L'Avare de Molière recréé en kabyle — comédie fondatrice du théâtre taqbaylit moderne.</div>
+        <div class="cg-foot">
+          <span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;color:var(--th-light);">Texte + Enregistrement</span>
+          <button class="pdf-btn" style="padding:.28rem .65rem;font-size:.52rem;">Texte ↓</button>
+        </div>
+      </div>
+
+      <div class="card-geo">
+        <div class="cg-head">
+          <div class="cg-icon-wrap">
+            <svg width="44" height="44" viewBox="0 0 44 44"><path d="M6 22 A16 16 0 0 1 38 22 Z" fill="var(--po-light)"/></svg>
+          </div>
+          <div class="cg-info">
+            <div class="cg-type" style="color:var(--po-light);">Conte · Tradition orale</div>
+            <div class="cg-titre">Tafunast igujilen</div>
+          </div>
+        </div>
+        <div class="cg-meta">Boulifa · trad. Bendou · INALCO · 2024</div>
+        <div class="cg-desc">Le conte kabyle fondateur. Édition bilingue taqbaylit/français. Extrait disponible en PDF.</div>
+        <div class="cg-foot">
+          <span style="font-family:'Fira Sans',sans-serif;font-size:.52rem;color:var(--po-light);">Extrait libre</span>
+          <button class="pdf-btn" style="padding:.28rem .65rem;font-size:.52rem;">Extrait ↓</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+  ARTICLE + PDF EN CONTEXTE
+═══════════════════════════════════════ -->
+<div id="tpl-articles" class="tpl">
+  <div class="pb">
+    <div class="sh"><div><h2>Single page article <em>— PDF intégré en contexte</em></h2></div></div>
+
+    <!-- Article complet simulé -->
+    <div class="article-demo">
+      <div class="ad-genre-bar">
+        <svg width="24" height="24" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+        <span class="ad-genre" style="color:var(--tam-light);">Poésie · Taqbaylit</span>
+        <span style="font-family:'Fira Sans',sans-serif;font-size:.55rem;color:var(--ink-faint);margin-left:auto;">Tangalt nº 142 · 12 mai 2025</span>
+      </div>
+
+      <div class="ad-titre">Tislent n tmeddit</div>
+      <div class="ad-auteur">Arezki Melloul · Tizi Ouzou — Montréal</div>
+
+      <div class="ad-body">
+        <p><em style="color:var(--tam-light);">Tmeddit teǧǧa-d aqerru-s ɣef yidurar,<br>d aberkan i d-yekker ɣef wansaf…</em></p>
+        <p>Le soir pose sa tête sur les montagnes, un noir venu d'au-delà du miel sauvage…</p>
+      </div>
+
+      <!-- PDF footer intégré -->
+      <div class="article-pdf-footer" style="border-top-color:var(--tam-light);">
+        <div class="apf-left">
+          <div class="apf-label">Version imprimable</div>
+          <div class="apf-titre">Tislent n tmeddit — Arezki Melloul</div>
+          <div class="apf-meta">Tangalt nº 142 · Poésie · Taqbaylit/Fr · 2 p. · 95 Ko</div>
+        </div>
+        <div class="apf-actions">
+          <button class="pdf-btn">Aperçu</button>
+          <button class="pdf-btn-primary">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger PDF
+          </button>
+          <button class="pdf-btn">Partager</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grand entretien avec PDF -->
+    <div class="article-demo" style="border-top:2px solid var(--tam-light);">
+      <div class="ad-genre-bar">
+        <svg width="24" height="24" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--flame)"/></svg>
+        <span class="ad-genre" style="color:var(--flame);">Grand entretien</span>
+      </div>
+      <div class="ad-titre">« La langue n'est pas un outil que l'on range »</div>
+      <div class="ad-auteur">Mariana Bendou — entretien : Nacer Mouterfi</div>
+      <div class="ad-body"><p>Née en Roumanie d'un père kabyle, Mariana Bendou parle de traduction, de mots orphelins et de <span class="tam">tafat</span>…</p></div>
+
+      <div class="download-bar" style="margin-top:1.5rem;">
+        <span class="db-label">Télécharger :</span>
+        <button class="db-btn primary">Article complet (PDF · 8p.)</button>
+        <button class="db-btn">Fiche Mariana Bendou</button>
+        <button class="db-btn">Édition nº 142 entière</button>
+        <button class="db-btn">Biographie (PDF)</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+  BIBLIOTHÈQUE NUMÉRIQUE — MISE À JOUR
+═══════════════════════════════════════ -->
+<div id="tpl-biblio" class="tpl">
+  <div class="pb">
+    <div class="sh"><div><h2>Bibliothèque numérique <em>— Version icônes géo + PDF</em></h2></div></div>
+
+    <div class="bib-cards">
+
+      <div class="bib-c">
+        <div class="bib-c-head">
+          <div class="bib-c-icon">
+            <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+          </div>
+          <div class="bib-c-info">
+            <div class="bib-c-type" style="color:var(--tam-light);">Poésie classique · Taqbaylit</div>
+            <div class="bib-c-titre">Les Isefra de Si Mohand Ou Mhand</div>
+          </div>
+        </div>
+        <div class="bib-c-auteur">Si Mohand Ou Mhand · éd. Mammeri · Extraits annotés</div>
+        <div class="bib-c-desc">Sélection des poèmes fondateurs avec traduction française en regard et notes linguistiques.</div>
+        <div class="bib-c-foot">
+          <div class="download-bar" style="padding:.5rem .7rem;border:none;background:transparent;">
+            <button class="db-btn primary" style="font-size:.5rem;padding:.22rem .55rem;">PDF complet ↓</button>
+            <button class="db-btn" style="font-size:.5rem;padding:.22rem .55rem;">Lire en ligne</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bib-c">
+        <div class="bib-c-head">
+          <div class="bib-c-icon">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <rect x="8" y="8" width="28" height="28" fill="none" stroke="var(--po-light)" stroke-width="3"/>
+              <rect x="14" y="14" width="16" height="16" fill="var(--po-light)" opacity=".3"/>
+            </svg>
+          </div>
+          <div class="bib-c-info">
+            <div class="bib-c-type" style="color:var(--po-light);">Proverbes · Domaine public</div>
+            <div class="bib-c-titre">200 proverbes kabyles annotés</div>
+          </div>
+        </div>
+        <div class="bib-c-auteur">Collecte Tangalt · Taqbaylit + traduction française</div>
+        <div class="bib-c-desc">Corpus de 200 proverbes avec note thématique et index. Téléchargeable en PDF structuré.</div>
+        <div class="bib-c-foot">
+          <div class="download-bar" style="padding:.5rem .7rem;border:none;background:transparent;">
+            <button class="db-btn primary" style="font-size:.5rem;padding:.22rem .55rem;">PDF (200 proverbes) ↓</button>
+            <button class="db-btn" style="font-size:.5rem;padding:.22rem .55rem;">Consulter</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bib-c">
+        <div class="bib-c-head">
+          <div class="bib-c-icon">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <path d="M6 22 A16 16 0 0 1 38 22 Z" fill="var(--po-light)"/>
+              <path d="M6 22 A16 16 0 0 0 38 22 Z" fill="none" stroke="var(--po-light)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="bib-c-info">
+            <div class="bib-c-type" style="color:var(--po-light);">Conte · Bilingue</div>
+            <div class="bib-c-titre">Tafunast igujilen — extrait bilingue</div>
+          </div>
+        </div>
+        <div class="bib-c-auteur">Boulifa · trad. Bendou · Avec permission INALCO</div>
+        <div class="bib-c-desc">Extrait des deux premiers contes en taqbaylit et français. Introduction de Mariana Bendou.</div>
+        <div class="bib-c-foot">
+          <div class="download-bar" style="padding:.5rem .7rem;border:none;background:transparent;">
+            <button class="db-btn primary" style="font-size:.5rem;padding:.22rem .55rem;">Extrait PDF ↓</button>
+            <button class="db-btn" style="font-size:.5rem;padding:.22rem .55rem;">Acheter l'ouvrage →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bib-c">
+        <div class="bib-c-head">
+          <div class="bib-c-icon">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <polygon points="22,4 38,13 38,31 22,40 6,31 6,13" fill="none" stroke="var(--in-light)" stroke-width="2.5"/>
+              <circle cx="22" cy="22" r="5" fill="var(--in-light)"/>
+            </svg>
+          </div>
+          <div class="bib-c-info">
+            <div class="bib-c-type" style="color:var(--in-light);">Essai · Référence mondiale</div>
+            <div class="bib-c-titre">Essai sur la littérature des Berbères</div>
+          </div>
+        </div>
+        <div class="bib-c-auteur">Henri Basset · 1920 · Domaine public complet</div>
+        <div class="bib-c-desc">Texte intégral numérisé. Premier panorama de la littérature amazighe. Index et notes ajoutés par Tangalt.</div>
+        <div class="bib-c-foot">
+          <div class="download-bar" style="padding:.5rem .7rem;border:none;background:transparent;">
+            <button class="db-btn primary" style="font-size:.5rem;padding:.22rem .55rem;">PDF intégral ↓</button>
+            <button class="db-btn" style="font-size:.5rem;padding:.22rem .55rem;">Lire en ligne</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bib-c">
+        <div class="bib-c-head">
+          <div class="bib-c-icon">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <polygon points="22,6 40,38 4,38" fill="var(--th-light)"/>
+            </svg>
+          </div>
+          <div class="bib-c-info">
+            <div class="bib-c-type" style="color:var(--th-light);">Théâtre · Taqbaylit</div>
+            <div class="bib-c-titre">Lɛali Uqezzu — Mohia</div>
+          </div>
+        </div>
+        <div class="bib-c-auteur">Mohia · Texte transcrit en graphie latine</div>
+        <div class="bib-c-desc">Scène d'ouverture de la comédie kabyle de Mohia d'après Molière. Avec notes de mise en scène.</div>
+        <div class="bib-c-foot">
+          <div class="download-bar" style="padding:.5rem .7rem;border:none;background:transparent;">
+            <button class="db-btn primary" style="font-size:.5rem;padding:.22rem .55rem;">Extrait PDF ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bib-c">
+        <div class="bib-c-head">
+          <div class="bib-c-icon">
+            <svg width="44" height="44" viewBox="0 0 44 44">
+              <rect x="8" y="8" width="28" height="28" fill="none" stroke="var(--tam-light)" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="bib-c-info">
+            <div class="bib-c-type" style="color:var(--tam-light);">Outil · Alphabet latin</div>
+            <div class="bib-c-titre">Guide de l'écriture tamazight en latin</div>
+          </div>
+        </div>
+        <div class="bib-c-auteur">Tangalt · Mis à jour 2024 · 8 pages</div>
+        <div class="bib-c-desc">Tableau des sons, règles d'accentuation, exemples. Pour lire et écrire le tamazight en alphabet latin.</div>
+        <div class="bib-c-foot">
+          <div class="download-bar" style="padding:.5rem .7rem;border:none;background:transparent;">
+            <button class="db-btn primary" style="font-size:.5rem;padding:.22rem .55rem;">PDF libre ↓</button>
+            <button class="db-btn" style="font-size:.5rem;padding:.22rem .55rem;">Format A4 imprimable</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+  PROFILS AUTEURS — ICÔNES GÉO
+═══════════════════════════════════════ -->
+<div id="tpl-auteurs" class="tpl">
+  <div class="pb">
+    <div class="sh"><div><h2>Profils auteurs <em>— Avatar géométrique + PDF biographie</em></h2></div></div>
+    <div class="note">Chaque auteur a un avatar géométrique dont la forme correspond à son genre principal et la couleur à son territoire. Les initiales s'inscrivent dans la forme. Téléchargeable en fiche PDF.</div>
+
+    <div class="auteur-cards">
+
+      <div class="ac">
+        <div class="ac-head">
+          <div class="ac-av-geo">
+            <!-- Avatar géo : cercle pour poète -->
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <circle cx="26" cy="26" r="22" fill="var(--tam-light)"/>
+              <text x="26" y="32" text-anchor="middle" font-family="EB Garamond, serif" font-size="16" font-weight="700" fill="white">AM</text>
+            </svg>
+          </div>
+          <div>
+            <div class="ac-nom">Arezki Melloul</div>
+            <div class="ac-role">Poète · Taqbaylit · Tizi Ouzou — Montréal</div>
+          </div>
+        </div>
+        <div class="ac-desc">Poète kabyle. Ses <span class="tam">izlan</span> bilingues explorent le seuil entre deux langues, deux soirs, deux montagnes. Contributeur Tangalt depuis 2023.</div>
+        <div class="ac-foot">
+          <span class="ac-nb">3 poèmes publiés</span>
+          <button class="pdf-btn" style="padding:.25rem .6rem;font-size:.5rem;">Fiche PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="ac">
+        <div class="ac-head">
+          <div class="ac-av-geo">
+            <!-- Avatar géo : losange pour critique -->
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <polygon points="26,4 48,26 26,48 4,26" fill="var(--ci-light)"/>
+              <text x="26" y="31" text-anchor="middle" font-family="EB Garamond, serif" font-size="14" font-weight="700" fill="white">LO</text>
+            </svg>
+          </div>
+          <div>
+            <div class="ac-nom">Lynda Oualiken</div>
+            <div class="ac-role">Critique littéraire · Université de Montréal</div>
+          </div>
+        </div>
+        <div class="ac-desc">Critique littéraire spécialiste du roman kabyle. Ses analyses dans Tangalt sont des références pour la diaspora amazighe au Québec.</div>
+        <div class="ac-foot">
+          <span class="ac-nb">6 critiques publiées</span>
+          <button class="pdf-btn" style="padding:.25rem .6rem;font-size:.5rem;">Fiche PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="ac">
+        <div class="ac-head">
+          <div class="ac-av-geo">
+            <!-- Avatar géo : carré pour romancier -->
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <rect x="5" y="5" width="42" height="42" fill="var(--flame)"/>
+              <text x="26" y="32" text-anchor="middle" font-family="EB Garamond, serif" font-size="16" font-weight="700" fill="white">NM</text>
+            </svg>
+          </div>
+          <div>
+            <div class="ac-nom">Nacer Mouterfi</div>
+            <div class="ac-role">Éditeur · Chroniqueur · Montréal</div>
+          </div>
+        </div>
+        <div class="ac-desc">Directeur éditorial de Tangalt au Québec. Fondateur de Scriptaweb. Chroniqueur, éditeur et développeur du site. Auteur de trois romans en cours.</div>
+        <div class="ac-foot">
+          <span class="ac-nb">15 articles · Éditeur</span>
+          <button class="pdf-btn" style="padding:.25rem .6rem;font-size:.5rem;">Fiche PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="ac">
+        <div class="ac-head">
+          <div class="ac-av-geo">
+            <!-- Avatar géo : triangle pour dramaturge -->
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <polygon points="26,5 49,47 3,47" fill="var(--th-light)"/>
+              <text x="26" y="39" text-anchor="middle" font-family="EB Garamond, serif" font-size="14" font-weight="700" fill="white">KD</text>
+            </svg>
+          </div>
+          <div>
+            <div class="ac-nom">Karim Djebbour</div>
+            <div class="ac-role">Correspondant · Béjaïa, Algérie</div>
+          </div>
+        </div>
+        <div class="ac-desc">Journaliste et correspondant de terrain. Couvre la vie culturelle amazighe en Kabylie pour Tangalt depuis 2023. Reportages et brèves.</div>
+        <div class="ac-foot">
+          <span class="ac-nb">8 reportages publiés</span>
+          <button class="pdf-btn" style="padding:.25rem .6rem;font-size:.5rem;">Fiche PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="ac">
+        <div class="ac-head">
+          <div class="ac-av-geo">
+            <!-- Avatar géo : étoile pour chercheur -->
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <path d="M26 4 L30 20 L47 26 L30 32 L26 48 L22 32 L5 26 L22 20 Z" fill="var(--mu-gold)"/>
+              <text x="26" y="31" text-anchor="middle" font-family="EB Garamond, serif" font-size="14" font-weight="700" fill="white">IA</text>
+            </svg>
+          </div>
+          <div>
+            <div class="ac-nom">Idir Amer</div>
+            <div class="ac-role">Critique · Chercheur · Algérie</div>
+          </div>
+        </div>
+        <div class="ac-desc">Spécialiste du roman kabyle contemporain et de la philosophie en tamazight. Auteur de l'étude sur Kezzar/Nietzsche publiée dans Tangalt.</div>
+        <div class="ac-foot">
+          <span class="ac-nb">12 études publiées</span>
+          <button class="pdf-btn" style="padding:.25rem .6rem;font-size:.5rem;">Fiche PDF ↓</button>
+        </div>
+      </div>
+
+      <div class="ac">
+        <div class="ac-head">
+          <div class="ac-av-geo">
+            <!-- Avatar géo : hexagone pour lexicographe -->
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <polygon points="26,4 46,15 46,37 26,48 6,37 6,15" fill="var(--in-light)"/>
+              <text x="26" y="31" text-anchor="middle" font-family="EB Garamond, serif" font-size="13" font-weight="700" fill="white">MB</text>
+            </svg>
+          </div>
+          <div>
+            <div class="ac-nom">Mariana Bendou</div>
+            <div class="ac-role">Traductrice · Militante · Montréal</div>
+          </div>
+        </div>
+        <div class="ac-desc">Traductrice et docteure en littératures comparées. Sa traduction de <span class="tam">Tafunast igujilen</span> (INALCO, 2024) est un acte philologique majeur.</div>
+        <div class="ac-foot">
+          <span class="ac-nb">Grand entretien + 3 traductions</span>
+          <button class="pdf-btn" style="padding:.25rem .6rem;font-size:.5rem;">Fiche PDF ↓</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bloc PDF biographie complet -->
+    <div class="sh" style="margin-top:2rem;"><div><h2>Fiche auteur complète <em>— Structure du PDF</em></h2></div></div>
+    <div class="pdf-block" style="border-left:3px solid var(--tam-light);">
+      <div class="pdf-block-icon">
+        <svg width="32" height="32" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="22" fill="var(--tam-light)"/>
+          <text x="26" y="32" text-anchor="middle" font-family="EB Garamond,serif" font-size="14" font-weight="700" fill="white">AM</text>
+        </svg>
+      </div>
+      <div class="pdf-block-info">
+        <div class="pdf-block-type">Fiche auteur complète</div>
+        <div class="pdf-block-titre">Arezki Melloul — Poète · Taqbaylit</div>
+        <div class="pdf-block-meta">Biographie · Bibliographie · Articles publiés dans Tangalt · Extraits d'œuvres · 4 pages · 180 Ko</div>
+      </div>
+      <div class="pdf-block-actions">
+        <button class="pdf-btn">Aperçu</button>
+        <button class="pdf-btn-primary">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Fiche PDF
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  function go(id, btn) {
+    document.querySelectorAll('.tpl').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+    document.getElementById('tpl-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  const root = document.documentElement;
+  const btn = document.getElementById('modeBtn');
+  const saved = localStorage.getItem('tangalt-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  btn.textContent = saved === 'dark' ? '☀︎' : '☾';
+  btn.addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    localStorage.setItem('tangalt-theme', t);
+    btn.textContent = t === 'dark' ? '☀︎' : '☾';
+  });
+</script>
+</body>
+</html>

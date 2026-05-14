@@ -1,0 +1,107 @@
+/**
+ * Tangalt Magazine — Design System CSS Variables
+ * ----------------------------------------------------
+ * Définit l'ensemble des jetons de design (couleurs, polices, espacements).
+ * Support natif du mode sombre automatique et manuel via [data-theme="dark"].
+ */
+
+:root {
+  /* Fonds — Spec Mai 2026 */
+  --surface:      #faf8f5;   /* fond global */
+  --bg:           #faf8f5;   /* alias fallback */
+  --card:         #f4efe7;   /* fond encadrés */
+  --header-bg:    #1A1410;   /* Fond sombre constant pour le header */
+
+  /* Bordures */
+  --border:       #ddd0be;   /* bordures standard */
+  --border-light: #ede4d6;   /* bordures légères */
+
+  /* Texte */
+  --cream:        #f0ebe3;   /* titres clairs (mode sombre) */
+  --ink:          #2a1f14;   /* corps de texte */
+  --ink-dim:      #6b5a47;   /* texte secondaire */
+  --ink-faint:    #968574;   /* Métadonnées */
+
+  /* Couleurs principales */
+  --flame:        #FF7518;   /* Orange flamme — accents primaires */
+  --ember:        #BF5700;   /* Ocre braise — survol, secondaire */
+
+  /* Filets (Section 2.3) */
+  --rule-primary: linear-gradient(to right, #FF7518, #BF5700 60%, transparent);
+  --rule-thin:    linear-gradient(to right, #BF5700 40%, transparent);
+  --rule-neutral: linear-gradient(to right, #ddd0be 60%, transparent);
+
+  /* Tamazight */
+  --tam:          #8B6914;   /* Ocre tamazight (mode clair) */
+  --tam-light:    #C8A052;   /* Ocre tamazight lumineux */
+  --tam-pale:     #FBF5E6;   /* Fond pâle tamazight */
+
+  /* Sections spéciales */
+  --ci:           #2A1060;   --ci-light: #7A50C8;   --ci-pale: #F2EEFF;   /* Cinéma */
+  --ar:           #6A2A1A;   --ar-light: #C4623A;   --ar-pale: #FBF0EA;   /* Arts */
+  --po:           #1A4A2A;   --po-light: #3A9A5A;   --po-pale: #EEF8F2;   /* Patrimoine oral */
+  --in:           #1A2A4A;   --in-light: #3A6AB5;   --in-pale: #EEF3FB;   /* Institutionnel */
+  --th:           #1E4A2E;   --th-light: #3A8A56;   --th-pale: #EEF6F1;   /* Théâtre */
+  --mu:           #7A2E1A;   --mu-light: #D4622A;   --mu-gold:  #D4A017;  /* Musique/Chanson */
+  --qc:           #2E5B8C;   --qc-light: #4A7DB5;   --qc-pale: #EEF3F9;   /* Québec */
+  --afn:          #7A3B1E;   --afn-light:#B05A35;   --afn-pale: #FBF0EA;  /* Afrique du Nord */
+
+  /* Ombres */
+  --shadow:       rgba(26,20,16,.08);
+  --shadow-md:    rgba(26,20,16,.14);
+}
+
+/* Mode sombre explicite */
+[data-theme="dark"] {
+  --bg:           #110C08;
+  --surface:      #1C1208;
+  --card:         #231608;
+  --header-bg:    #110C08;   /* Fond sombre pour le header en mode sombre */
+  --border:       #3A2510;
+  --border-light: #2E1C0E;
+  --ink:          #E2C9A8;   /* Sable très clair — excellent contraste */
+  --ink-dim:      #A8917E;   /* Sable moyen — lisibilité optimale */
+  --ink-faint:    #8A6A4A;   /* Ocre tamazight — contraste parfait pour métadonnées */
+  --flame:        #f58027;
+  --ember:        #C4601A;
+  --tam:          #8B6914;
+  --tam-light:    #C8A052;
+  --tam-pale:     rgba(139,105,20,.12);
+  
+  /* Sections : opacités adaptées */
+  --ci-pale:      rgba(42,16,96,.15);
+  --ar-pale:      rgba(106,42,26,.12);
+  --po-pale:      rgba(26,74,42,.12);
+  --in-pale:      rgba(26,42,74,.12);
+  --th-pale:      rgba(30,74,46,.12);
+  --qc-pale:      rgba(46,91,140,.12);
+  --afn-pale:     rgba(122,59,30,.12);
+}
+
+/* Détection automatique préférences système */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:           #110C08;
+    --surface:      #1C1208;
+    --card:         #231608;
+    --header-bg:    #110C08;
+    --border:       #3A2510;
+    --border-light: #2E1C0E;
+    --ink:          #E2C9A8;   /* Sable très clair — excellent contraste */
+    --ink-dim:      #A8917E;   /* Sable moyen — lisibilité optimale */
+    --ink-faint:    #8A6A4A;   /* Ocre tamazight — contraste parfait pour métadonnées */
+    --flame:        #f58027;
+    --ember:        #C4601A;
+    --tam:          #8B6914;
+    --tam-light:    #C8A052;
+    --tam-pale:     rgba(139,105,20,.12);
+    
+    --ci-pale:      rgba(42,16,96,.15);
+    --ar-pale:      rgba(106,42,26,.12);
+    --po-pale:      rgba(26,74,42,.12);
+    --in-pale:      rgba(26,42,74,.12);
+    --th-pale:      rgba(30,74,46,.12);
+    --qc-pale:      rgba(46,91,140,.12);
+    --afn-pale:     rgba(122,59,30,.12);
+  }
+}

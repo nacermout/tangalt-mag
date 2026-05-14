@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Tangalt — Détails éditoriaux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#F7F3EF;--surface:#EFE7DC;--card:#E8DDD4;
+      --border:#D5C9BC;--border-light:#E8DDD4;
+      --ink:#1A1410;--ink-dim:#6B5744;--ink-faint:#A8917E;
+      --flame:#FF7518;--ember:#BF5700;
+      --tam:#8B6914;--tam-light:#C8A052;--tam-pale:#FBF5E6;
+      --cream:#1A1410;
+    }
+    [data-theme="dark"]{
+      --bg:#110C08;--surface:#1C1208;--card:#231608;
+      --border:#3A2510;--border-light:#2E1C0E;
+      --ink:#E2C9A8;--ink-dim:#8A6A4A;--ink-faint:#5A4030;
+      --flame:#f58027;--ember:#C4601A;
+      --tam-light:#C8A052;--tam-pale:rgba(139,105,20,.12);--cream:#F5ECD8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:'EB Garamond',serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s;}
+
+    /* ── Nav ── */
+    .bar{position:sticky;top:0;z-index:200;background:rgba(26,20,16,.97);border-bottom:1px solid rgba(255,255,255,.07);}
+    .bar-i{max-width:1280px;margin:0 auto;padding:0 2rem;height:50px;display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:.04em;}
+    .logo span{color:var(--flame);}
+    .tabs{border-top:1px solid rgba(255,255,255,.06);overflow-x:auto;}
+    .tabs-i{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;}
+    .tab{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);background:none;border:none;padding:.7rem 1.2rem;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap;}
+    .tab.active{color:#fff;border-bottom-color:var(--flame);}
+    .tpl{display:none;}.tpl.active{display:block;}
+    .mode-btn{font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .65rem;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);background:none;cursor:pointer;}
+
+    /* ── Article simulé ── */
+    .article-wrap{max-width:780px;margin:0 auto;padding:3rem 2rem 5rem;}
+    .art-genre{display:flex;align-items:center;gap:.6rem;font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tam-light);margin-bottom:1rem;}
+    .art-titre{font-family:'EB Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:var(--cream);line-height:1.05;margin-bottom:.5rem;}
+    .art-chapo{font-family:'EB Garamond',serif;font-size:1.15rem;font-style:italic;line-height:1.68;color:var(--ink-dim);border-left:2px solid var(--tam-light);padding-left:1.2rem;margin-bottom:1.5rem;}
+    .art-meta{font-family:'Fira Sans',sans-serif;font-size:.6rem;color:var(--ink-faint);margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+    .art-body p{font-family:'EB Garamond',serif;font-size:1.05rem;line-height:1.78;color:var(--ink-dim);margin-bottom:1.1rem;}
+    .art-body p+p{text-indent:1.5em;}
+    .art-body p:first-of-type::first-letter{font-size:3.8rem;font-weight:700;color:var(--flame);float:left;line-height:.85;margin-right:.08em;margin-top:.1em;}
+
+    /* Mot tamazight inline — cliquable */
+    .tam-word{
+      color:var(--tam-light);font-style:italic;cursor:pointer;
+      border-bottom:1px dotted var(--tam-light);
+      transition:border-color .12s;
+    }
+    .tam-word:hover{border-color:var(--flame);color:var(--flame);}
+
+    /* ══════════════════════════════════
+       1. LEXIQUE INLINE
+    ══════════════════════════════════ */
+
+    /* Séparateur entre entrées : ▪ */
+    .lexique-inline{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.72rem;
+      line-height:1.9;
+      color:var(--ink-faint);
+      border-top:1px solid var(--border-light);
+      padding-top:.9rem;
+      margin-top:1.5rem;
+    }
+    /* Label "Lexique" */
+    .lex-head{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--tam-light);
+      display:inline-flex;align-items:center;gap:.5rem;
+      margin-right:.8rem;
+    }
+    /* Séparateur carré entre chaque entrée */
+    .lex-sep{
+      display:inline-block;
+      width:4px;height:4px;
+      background:var(--border);
+      vertical-align:middle;
+      margin:0 .7rem;
+      flex-shrink:0;
+    }
+    /* Chaque entrée */
+    .lex-entry{
+      display:inline;
+    }
+    /* Le mot */
+    .lex-mot{
+      font-family:'EB Garamond',serif;
+      font-style:italic;
+      font-size:.82rem;
+      color:var(--tam-light);
+      font-weight:600;
+    }
+    /* Les deux barres verticales droites */
+    .lex-bar{
+      display:inline-block;
+      color:var(--border);
+      font-size:.7rem;
+      margin:0 .35rem;
+      font-style:normal;
+      letter-spacing:.05em;
+    }
+    /* La définition */
+    .lex-def{
+      font-family:'EB Garamond',serif;
+      font-size:.82rem;
+      color:var(--ink-faint);
+      font-style:italic;
+    }
+    /* Lien Awalen */
+    .lex-link{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--flame);
+      border-bottom:1px solid rgba(255,117,24,.25);
+      margin-left:.35rem;cursor:pointer;
+      vertical-align:middle;
+      white-space:nowrap;transition:border-color .12s;
+    }
+    .lex-link:hover{border-color:var(--flame);}
+
+    /* ══════════════════════════════════
+       2. ENCART LIVRE (fin d'article)
+    ══════════════════════════════════ */
+
+    .encart-livre{
+      display:grid;
+      grid-template-columns:100px 1fr;
+      gap:1.5rem;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-left:3px solid var(--tam-light);
+      padding:1.4rem 1.6rem;
+      margin-top:2.5rem;
+      align-items:start;
+    }
+    /* Couverture simulée */
+    .el-cover{
+      width:100px;
+      aspect-ratio:2/3;
+      background:linear-gradient(160deg,#2A1A08,#1A1208);
+      border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;flex-shrink:0;
+      box-shadow:3px 3px 0 var(--border);
+    }
+    /* Dos du livre */
+    .el-cover::before{
+      content:'';position:absolute;left:0;top:0;bottom:0;width:8px;
+      background:rgba(200,160,82,.25);
+    }
+    .el-cover-title{
+      font-family:'EB Garamond',serif;font-size:.58rem;font-weight:700;
+      color:rgba(200,160,82,.6);text-align:center;padding:.5rem;
+      line-height:1.3;font-style:italic;
+    }
+    .el-body{}
+    .el-label{
+      font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--tam-light);margin-bottom:.5rem;
+      display:flex;align-items:center;gap:.5rem;
+    }
+    .el-label::before{content:'';width:10px;height:1px;background:var(--tam-light);}
+    .el-titre{
+      font-family:'EB Garamond',serif;font-size:1.15rem;font-weight:700;font-style:italic;
+      color:var(--cream);line-height:1.2;margin-bottom:.2rem;
+    }
+    .el-auteur{
+      font-family:'EB Garamond',serif;font-size:.95rem;
+      color:var(--ink-dim);margin-bottom:.7rem;
+    }
+    /* Grille infos bibliographiques */
+    .el-bib{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:0;border-top:1px solid var(--border-light);
+      padding-top:.7rem;
+    }
+    .el-bib-item{
+      display:flex;flex-direction:column;
+      padding:.35rem .6rem;
+      border-right:1px solid var(--border-light);
+    }
+    .el-bib-item:last-child{border-right:none;}
+    .el-bib-label{
+      font-family:'Fira Sans',sans-serif;font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--ink-faint);margin-bottom:.15rem;
+    }
+    .el-bib-val{
+      font-family:'EB Garamond',serif;font-size:.85rem;color:var(--cream);
+    }
+    .el-bib-val.lang{color:var(--tam-light);font-style:italic;}
+
+    /* ══════════════════════════════════
+       3. FIN D'ARTICLE — MARQUE FINALE
+    ══════════════════════════════════ */
+
+    /* Le losange orange */
+    .art-fin-losange{
+      display:inline-block;
+      width:8px;height:8px;
+      background:var(--flame);
+      transform:rotate(45deg);
+      margin-left:.5em;
+      vertical-align:middle;
+      flex-shrink:0;
+    }
+    /* Variante carré */
+    .art-fin-carre{
+      display:inline-block;
+      width:7px;height:7px;
+      background:var(--flame);
+      margin-left:.5em;
+      vertical-align:middle;
+    }
+    /* Variante rond */
+    .art-fin-rond{
+      display:inline-block;
+      width:7px;height:7px;
+      background:var(--flame);
+      border-radius:50%;
+      margin-left:.5em;
+      vertical-align:middle;
+    }
+
+    /* Sélecteur de forme pour la démo */
+    .forme-controls{
+      display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+      margin:1.5rem 0;padding:.75rem 1rem;
+      background:var(--surface);border:1px solid var(--border);
+    }
+    .fc-label{font-family:'Fira Sans',sans-serif;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-right:.3rem;}
+    .fc-btn{font-family:'Fira Sans',sans-serif;font-size:.6rem;letter-spacing:.08em;padding:.28rem .7rem;border:1px solid var(--border);color:var(--ink-faint);background:transparent;cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:.5rem;}
+    .fc-btn:hover{border-color:var(--flame);color:var(--flame);}
+    .fc-btn.active{background:var(--flame);color:#fff;border-color:var(--flame);}
+
+    /* ══════════════════════════════════
+       DEMO COMPLÈTE — les 3 ensemble
+    ══════════════════════════════════ */
+    .demo-note{
+      font-family:'Fira Sans',sans-serif;font-size:.65rem;line-height:1.55;
+      color:var(--ink-faint);font-style:italic;
+      border-left:3px solid var(--flame);
+      padding:.7rem 1rem;margin-bottom:1.5rem;
+    }
+    .demo-note strong{color:var(--cream);font-style:normal;}
+
+    @media(max-width:600px){
+      .el-bib{grid-template-columns:1fr 1fr;}
+      .encart-livre{grid-template-columns:80px 1fr;gap:1rem;}
+      .el-cover{width:80px;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-i">
+    <span class="logo">T<span>a</span>ngalt</span>
+    <button class="mode-btn" id="modeBtn">☾</button>
+  </div>
+  <div class="tabs">
+    <div class="tabs-i">
+      <button class="tab active" onclick="go('lexique',this)">▪ Lexique inline</button>
+      <button class="tab" onclick="go('livre',this)">◇ Encart livre</button>
+      <button class="tab" onclick="go('fin',this)">◆ Marque finale</button>
+      <button class="tab" onclick="go('complet',this)">✦ Les 3 ensemble</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     1. LEXIQUE INLINE
+══════════════════════════════════ -->
+<div id="tpl-lexique" class="tpl active">
+  <div class="article-wrap">
+
+    <div class="demo-note">Le lexique s'affiche <strong>sous le corps de l'article</strong>, en une seule ligne continue. Les entrées se suivent séparées par un <strong>petit carré</strong> ou deux <strong>barres verticales droites</strong> ‖ — exactement comme un dictionnaire compact.</div>
+
+    <div class="art-genre">
+      <svg width="14" height="14" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--tam-light)"/></svg>
+      Grand entretien
+    </div>
+    <h1 class="art-titre">Ameziane Kezzar : « J'ai choisi Nietzsche parce que c'est un artiste »</h1>
+    <p class="art-chapo">Le romancier et traducteur kabyle revient sur la transposition de Nietzsche en tamazight — et sur ce que la langue amazighe apporte à la philosophie que les langues européennes ne peuvent pas dire.</p>
+    <div class="art-meta">
+      <svg width="16" height="16" viewBox="0 0 52 52"><path d="M26 4 L30 20 L47 26 L30 32 L26 48 L22 32 L5 26 L22 20 Z" fill="var(--mu-gold, #D4A017)"/><text x="26" y="31" text-anchor="middle" font-family="EB Garamond,serif" font-size="13" font-weight="700" fill="white">MS</text></svg>
+      Pr. Mohand Akli Salhi
+      <span>·</span>
+      12 mai 2026
+      <span>·</span>
+      12 min de lecture
+    </div>
+
+    <div class="art-body">
+      <p>Dans son dernier recueil, <span class="tam-word" title="Chants de vie">Ccna n tudert</span>, Ameziane Kezzar ne traduit pas Nietzsche — il le recréé en <span class="tam-word" title="Langue kabyle, variante de tamazight">taqbaylit</span>. Chaque aphorisme passe par le tamis de la sensibilité amazighe, retrouve ses racines dans les <span class="tam-word" title="Proverbes kabyles">timuɣar</span>, et ressort transformé, neuf, comme si la philosophie avait toujours attendu cette langue pour se dire.</p>
+      <p>La question que pose Kezzar est au fond simple : peut-on penser en kabyle ? Peut-on faire de la philosophie dans une langue que l'institution universitaire a longtemps tenue à l'écart des savoirs formels ? Sa réponse est dans ses livres, dans ses <span class="tam-word" title="Poèmes lyriques kabyles">isefra</span> philosophiques, dans les courts textes qu'il appelle lui-même des <span class="tam-word" title="Genre de la nouvelle courte en tamazight">tullas n tmusni</span> — nouvelles de la connaissance.</p>
+    </div>
+
+    <!-- ── LEXIQUE INLINE v1 — séparateur carré ▪ ── -->
+    <div style="margin-top:3rem;">
+      <div class="demo-note"><strong>Version A</strong> — séparateur petit carré <strong>▪</strong></div>
+      <div class="lexique-inline">
+        <span class="lex-head">Lexique</span>
+        <span class="lex-entry">
+          <span class="lex-mot">Ccna n tudert</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Chants de vie. Titre du recueil d'Ameziane Kezzar.</span>
+          <a class="lex-link">Awalen ↗</a>
+        </span>
+        <span class="lex-sep"></span>
+        <span class="lex-entry">
+          <span class="lex-mot">taqbaylit</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Langue kabyle. Variante de tamazight parlée en Kabylie.</span>
+          <a class="lex-link">Awalen ↗</a>
+        </span>
+        <span class="lex-sep"></span>
+        <span class="lex-entry">
+          <span class="lex-mot">timuɣar</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Proverbes kabyles. Pluriel de <em style="color:var(--tam-light);">amuɣar</em>.</span>
+          <a class="lex-link">Awalen ↗</a>
+        </span>
+        <span class="lex-sep"></span>
+        <span class="lex-entry">
+          <span class="lex-mot">isefra</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Poèmes lyriques. Pluriel de <em style="color:var(--tam-light);">asefru</em>.</span>
+          <a class="lex-link">Awalen ↗</a>
+        </span>
+        <span class="lex-sep"></span>
+        <span class="lex-entry">
+          <span class="lex-mot">tullas n tmusni</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Nouvelles de la connaissance. Genre inventé par Kezzar.</span>
+          <a class="lex-link">Awalen ↗</a>
+        </span>
+      </div>
+    </div>
+
+    <!-- ── LEXIQUE INLINE v2 — séparateur double barre ‖ ── -->
+    <div style="margin-top:2.5rem;">
+      <div class="demo-note"><strong>Version B</strong> — séparateur double barre verticale <strong>‖</strong> plus visible</div>
+      <div class="lexique-inline" style="line-height:2;">
+        <span class="lex-head">Lexique</span>
+        <span class="lex-entry">
+          <span class="lex-mot">Ccna n tudert</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Chants de vie</span>
+          <a class="lex-link">↗</a>
+        </span>
+        <span style="display:inline-block;color:var(--border);margin:0 .6rem;font-size:.9rem;">‖</span>
+        <span class="lex-entry">
+          <span class="lex-mot">taqbaylit</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Langue kabyle</span>
+          <a class="lex-link">↗</a>
+        </span>
+        <span style="display:inline-block;color:var(--border);margin:0 .6rem;font-size:.9rem;">‖</span>
+        <span class="lex-entry">
+          <span class="lex-mot">timuɣar</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Proverbes kabyles</span>
+          <a class="lex-link">↗</a>
+        </span>
+        <span style="display:inline-block;color:var(--border);margin:0 .6rem;font-size:.9rem;">‖</span>
+        <span class="lex-entry">
+          <span class="lex-mot">isefra</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Poèmes lyriques</span>
+          <a class="lex-link">↗</a>
+        </span>
+        <span style="display:inline-block;color:var(--border);margin:0 .6rem;font-size:.9rem;">‖</span>
+        <span class="lex-entry">
+          <span class="lex-mot">tullas n tmusni</span>
+          <span class="lex-bar">‖</span>
+          <span class="lex-def">Nouvelles de la connaissance</span>
+          <a class="lex-link">↗</a>
+        </span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     2. ENCART LIVRE
+══════════════════════════════════ -->
+<div id="tpl-livre" class="tpl">
+  <div class="article-wrap">
+
+    <div class="demo-note"><strong>Encart livre</strong> — apparaît uniquement sur les articles de genre <em>critique</em> ou <em>présentation de livre</em>. Données issues des champs ACF <code>tangalt_livre</code>. Style inspiré des encadrés bibliographiques de <em>Lire</em> et du <em>Magazine Littéraire</em>.</div>
+
+    <div class="art-genre">
+      <svg width="14" height="14" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light, #7A50C8)"/></svg>
+      <span style="color:var(--ci-light, #7A50C8);">Critique</span>
+    </div>
+    <h1 class="art-titre">A la recherche de l'identité perdue : Tiziri yuker yiḍ de Rachid Oulebsir</h1>
+    <p class="art-chapo">Un roman kabyle sur l'exil intérieur. Idir Amer analyse une œuvre qui interroge ce que signifie être kabyle au XXI<sup>e</sup> siècle — quand la langue maternelle est devenue une langue étrangère dans sa propre maison.</p>
+    <div class="art-meta">
+      <svg width="16" height="16" viewBox="0 0 52 52"><polygon points="26,4 48,26 26,48 4,26" fill="var(--ci-light, #7A50C8)"/><text x="26" y="31" text-anchor="middle" font-family="EB Garamond,serif" font-size="14" font-weight="700" fill="white">IA</text></svg>
+      Idir Amer · 12 mai 2026 · 8 min
+    </div>
+
+    <div class="art-body">
+      <p>Rachid Oulebsir appartient à cette génération de romanciers kabyles qui ont grandi entre deux langues sans être pleinement à l'aise dans aucune — et qui ont choisi de faire de cette inconfort la matière même de leur écriture. <span class="tam-word">Tiziri yuker yiḍ</span> — la lune a volé la nuit — est le titre de son quatrième roman, le premier à être publié simultanément en taqbaylit et en traduction française.</p>
+      <p>Ce qu'Oulebsir réussit, là où beaucoup échouent, c'est à ne pas faire de l'identité kabyle une question. Il en fait une évidence — une évidence douloureuse, contradictoire, vivante. Ses personnages ne cherchent pas leur identité. Ils la portent, parfois sans le savoir, comme on porte une blessure qui ne fait plus mal mais qui change la façon de marcher.</p>
+    </div>
+
+    <!-- ── ENCART LIVRE v1 — horizontal sobre ── -->
+    <div style="margin-top:2rem;">
+      <div class="demo-note"><strong>Version A</strong> — couverture à gauche, infos bibliographiques à droite en grille. Style revue littéraire.</div>
+      <div class="encart-livre">
+        <div class="el-cover">
+          <div class="el-cover-title">Tiziri yuker yiḍ</div>
+        </div>
+        <div class="el-body">
+          <div class="el-label">L'ouvrage analysé</div>
+          <div class="el-titre">Tiziri yuker yiḍ</div>
+          <div class="el-auteur">Rachid Oulebsir</div>
+          <div class="el-bib">
+            <div class="el-bib-item">
+              <span class="el-bib-label">Éditeur</span>
+              <span class="el-bib-val">Achab Éditions</span>
+            </div>
+            <div class="el-bib-item">
+              <span class="el-bib-label">Année</span>
+              <span class="el-bib-val">2025</span>
+            </div>
+            <div class="el-bib-item">
+              <span class="el-bib-label">Pages</span>
+              <span class="el-bib-val">218 p.</span>
+            </div>
+            <div class="el-bib-item">
+              <span class="el-bib-label">Langue</span>
+              <span class="el-bib-val lang">Taqbaylit</span>
+            </div>
+            <div class="el-bib-item">
+              <span class="el-bib-label">Traduction</span>
+              <span class="el-bib-val">Français</span>
+            </div>
+            <div class="el-bib-item">
+              <span class="el-bib-label">ISBN</span>
+              <span class="el-bib-val" style="font-size:.75rem;">978-9947-xx-xx-x</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ENCART LIVRE v2 — plus compact, une ligne ── -->
+    <div style="margin-top:2rem;">
+      <div class="demo-note"><strong>Version B</strong> — plus compact, tout sur deux lignes. Pour les articles courts.</div>
+      <div style="
+        display:flex;align-items:center;gap:1.2rem;
+        background:var(--surface);border:1px solid var(--border);
+        border-top:2px solid var(--tam-light);
+        padding:1rem 1.3rem;
+      ">
+        <!-- Micro couverture -->
+        <div style="width:52px;flex-shrink:0;aspect-ratio:2/3;background:linear-gradient(160deg,#2A1A08,#1A1208);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--border);">
+          <span style="font-family:'EB Garamond',serif;font-size:.45rem;color:rgba(200,160,82,.5);text-align:center;padding:.2rem;font-style:italic;">Tiziri yuker yiḍ</span>
+        </div>
+        <div style="flex:1;">
+          <div style="font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tam-light);margin-bottom:.25rem;">Ouvrage analysé</div>
+          <div style="font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;font-style:italic;color:var(--cream);">Tiziri yuker yiḍ</div>
+          <div style="font-family:'Fira Sans',sans-serif;font-size:.62rem;color:var(--ink-faint);">
+            Rachid Oulebsir
+            <span style="color:var(--border);margin:0 .4rem;">·</span>
+            <span style="color:var(--tam-light);font-style:italic;">Taqbaylit</span>
+            <span style="color:var(--border);margin:0 .4rem;">·</span>
+            Achab Éditions, 2025
+            <span style="color:var(--border);margin:0 .4rem;">·</span>
+            218 p.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     3. MARQUE FINALE
+══════════════════════════════════ -->
+<div id="tpl-fin" class="tpl">
+  <div class="article-wrap">
+
+    <div class="demo-note">La <strong>marque finale</strong> s'insère directement après le dernier mot du dernier paragraphe — sans espace de ligne, inline. Trois formes disponibles. Choisissez celle que vous préférez.</div>
+
+    <!-- Sélecteur -->
+    <div class="forme-controls">
+      <span class="fc-label">Forme :</span>
+      <button class="fc-btn active" onclick="setForme('losange',this)">
+        <svg width="10" height="10" viewBox="0 0 44 44"><polygon points="22,2 42,22 22,42 2,22" fill="currentColor"/></svg>
+        Losange
+      </button>
+      <button class="fc-btn" onclick="setForme('carre',this)">
+        <svg width="9" height="9" viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" fill="currentColor"/></svg>
+        Carré
+      </button>
+      <button class="fc-btn" onclick="setForme('rond',this)">
+        <svg width="9" height="9" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="currentColor"/></svg>
+        Rond
+      </button>
+    </div>
+
+    <div class="art-genre">
+      <svg width="14" height="14" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="var(--tam-light)"/></svg>
+      Poésie
+    </div>
+    <h1 class="art-titre">Tislent n tmeddit</h1>
+    <p class="art-chapo">Poème bilingue de Arezki Melloul — taqbaylit et traduction française en regard.</p>
+    <div class="art-meta">
+      <svg width="16" height="16" viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="var(--tam-light)"/><text x="26" y="32" text-anchor="middle" font-family="EB Garamond,serif" font-size="14" font-weight="700" fill="white">AM</text></svg>
+      Arezki Melloul · 12 mai 2026
+    </div>
+
+    <div class="art-body">
+      <p style="color:var(--tam-light);font-style:italic;">Tmeddit teǧǧa-d aqerru-s ɣef yidurar,<br>
+      d aberkan i d-yekker ɣef wansaf n tɣawsiwin.</p>
+      <p style="color:var(--ink-faint);font-style:italic;font-size:.95rem;padding-left:1.5rem;">Le soir pose sa tête sur les montagnes,<br>
+      un noir venu d'au-delà du miel sauvage des choses.</p>
+
+      <p style="color:var(--tam-light);font-style:italic;margin-top:1.2rem;">Ur d-iteddu ara wass ɣer tafat,<br>
+      d lḥif n tmeddit i d-ittawin tifawt.</p>
+      <p style="color:var(--ink-faint);font-style:italic;font-size:.95rem;padding-left:1.5rem;">Le jour ne vient pas vers la lumière —<br>
+      c'est la nostalgie du soir qui amène l'aurore.</p>
+
+      <p style="color:var(--tam-light);font-style:italic;margin-top:1.2rem;">Awal-iw d tislent, ur d-ittili ara,<br>
+      yettwennez ɣef tegnit ur nezmir ad nerr.</p>
+      <p style="color:var(--ink-faint);font-style:italic;font-size:.95rem;padding-left:1.5rem;">Ma parole est une cloche qui ne sonne pas,<br>
+      suspendue à un silence que nous ne pouvons rendre.<span id="fin-mark" class="art-fin-losange"></span></p>
+    </div>
+
+    <!-- Légendes -->
+    <div style="margin-top:3rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);">
+      <div style="background:var(--bg);padding:1.2rem;text-align:center;">
+        <div style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.6rem;">Losange</div>
+        <span class="art-fin-losange" style="display:inline-block;"></span>
+        <div style="font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);margin-top:.6rem;">Forme recommandée<br>pour Tangalt</div>
+      </div>
+      <div style="background:var(--bg);padding:1.2rem;text-align:center;">
+        <div style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.6rem;">Carré</div>
+        <span class="art-fin-carre" style="display:inline-block;"></span>
+        <div style="font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);margin-top:.6rem;">Sobre et géométrique</div>
+      </div>
+      <div style="background:var(--bg);padding:1.2rem;text-align:center;">
+        <div style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.6rem;">Rond</div>
+        <span class="art-fin-rond" style="display:inline-block;"></span>
+        <div style="font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);margin-top:.6rem;">Plus doux</div>
+      </div>
+    </div>
+
+    <!-- Code PHP -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--flame);padding:1rem 1.3rem;margin-top:1.5rem;">
+      <div style="font-family:'Fira Sans',sans-serif;font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--flame);margin-bottom:.5rem;">Code PHP — template-parts/components/article-fin.php</div>
+      <code style="font-family:'Fira Code',monospace;font-size:.72rem;color:var(--ink-dim);line-height:1.6;">
+        &lt;?php<br>
+        // Inséré automatiquement à la fin de tout article via the_content filter<br>
+        add_filter('the_content', function($content) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;$mark = '&lt;span class="art-fin-losange"&gt;&lt;/span&gt;';<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;return $content . $mark;<br>
+        });
+      </code>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     4. DÉMO COMPLÈTE — LES 3 ENSEMBLE
+══════════════════════════════════ -->
+<div id="tpl-complet" class="tpl">
+  <div class="article-wrap">
+
+    <div class="demo-note">Un article complet simulé avec les <strong>3 éléments intégrés</strong> dans leur contexte réel : marque finale ◆, encart livre en bas, lexique inline après l'encart.</div>
+
+    <div class="art-genre">
+      <svg width="14" height="14" viewBox="0 0 44 44"><polygon points="22,4 40,22 22,40 4,22" fill="var(--ci-light, #7A50C8)"/></svg>
+      <span style="color:var(--ci-light, #7A50C8);">Critique</span>
+    </div>
+    <h1 class="art-titre">Tiziri yuker yiḍ de Rachid Oulebsir : à la recherche de l'identité perdue</h1>
+    <p class="art-chapo">Un roman sur l'exil intérieur — quand la langue maternelle est devenue une langue étrangère dans sa propre maison.</p>
+    <div class="art-meta">
+      <svg width="16" height="16" viewBox="0 0 52 52"><polygon points="26,4 48,26 26,48 4,26" fill="var(--ci-light,#7A50C8)"/><text x="26" y="31" text-anchor="middle" font-family="EB Garamond,serif" font-size="14" font-weight="700" fill="white">IA</text></svg>
+      Idir Amer · 12 mai 2026 · 8 min
+    </div>
+
+    <div class="art-body">
+      <p>Rachid Oulebsir appartient à cette génération de romanciers kabyles qui ont grandi entre deux langues. Dans <span class="tam-word">Tiziri yuker yiḍ</span>, son quatrième roman, il fait de cette situation la matière même de son écriture. Les personnages portent leur identité comme une <span class="tam-word">taɣect</span> — un fardeau doux et pesant à la fois.</p>
+      <p>Le titre lui-même est un programme : la lune a volé la nuit. Dans la cosmologie kabyle, la lune est féminine, la nuit est son domaine naturel. Quand la lune vole la nuit, c'est l'ordre des choses qui se défait. C'est l'exil. C'est la modernité telle que la vivent les <span class="tam-word">imaziɣen</span> du XXI<sup>e</sup> siècle.</p>
+      <p>Ce que réussit Oulebsir, c'est de ne pas faire de cette question une plainte. Il en fait une <span class="tam-word">tullist</span> — un récit. Et dans le récit, même la douleur a une forme, une structure, une beauté possible.<span class="art-fin-losange"></span></p>
+    </div>
+
+    <!-- ── ENCART LIVRE ── -->
+    <div class="encart-livre">
+      <div class="el-cover">
+        <div class="el-cover-title">Tiziri yuker yiḍ</div>
+      </div>
+      <div class="el-body">
+        <div class="el-label">L'ouvrage analysé</div>
+        <div class="el-titre">Tiziri yuker yiḍ</div>
+        <div class="el-auteur">Rachid Oulebsir</div>
+        <div class="el-bib">
+          <div class="el-bib-item"><span class="el-bib-label">Éditeur</span><span class="el-bib-val">Achab Éditions</span></div>
+          <div class="el-bib-item"><span class="el-bib-label">Année</span><span class="el-bib-val">2025</span></div>
+          <div class="el-bib-item"><span class="el-bib-label">Pages</span><span class="el-bib-val">218 p.</span></div>
+          <div class="el-bib-item"><span class="el-bib-label">Langue</span><span class="el-bib-val lang">Taqbaylit</span></div>
+          <div class="el-bib-item"><span class="el-bib-label">Traduction</span><span class="el-bib-val">Français</span></div>
+          <div class="el-bib-item"><span class="el-bib-label">Genre</span><span class="el-bib-val">Roman</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LEXIQUE INLINE ── -->
+    <div class="lexique-inline" style="margin-top:1.2rem;">
+      <span class="lex-head">Lexique</span>
+      <span class="lex-entry">
+        <span class="lex-mot">Tiziri yuker yiḍ</span>
+        <span class="lex-bar">‖</span>
+        <span class="lex-def">La lune a volé la nuit. Titre du roman.</span>
+        <a class="lex-link">Awalen ↗</a>
+      </span>
+      <span class="lex-sep"></span>
+      <span class="lex-entry">
+        <span class="lex-mot">taɣect</span>
+        <span class="lex-bar">‖</span>
+        <span class="lex-def">Fardeau, charge portée.</span>
+        <a class="lex-link">Awalen ↗</a>
+      </span>
+      <span class="lex-sep"></span>
+      <span class="lex-entry">
+        <span class="lex-mot">imaziɣen</span>
+        <span class="lex-bar">‖</span>
+        <span class="lex-def">Les Amazighs. Pluriel de <em style="color:var(--tam-light);">amaziɣ</em>.</span>
+        <a class="lex-link">Awalen ↗</a>
+      </span>
+      <span class="lex-sep"></span>
+      <span class="lex-entry">
+        <span class="lex-mot">tullist</span>
+        <span class="lex-bar">‖</span>
+        <span class="lex-def">Récit court, nouvelle en tamazight.</span>
+        <a class="lex-link">Awalen ↗</a>
+      </span>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  function go(id, btn) {
+    document.querySelectorAll('.tpl').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tpl-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function setForme(f, btn) {
+    document.querySelectorAll('.fc-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const mark = document.getElementById('fin-mark');
+    mark.className = 'art-fin-' + f;
+  }
+  const root = document.documentElement;
+  const btn = document.getElementById('modeBtn');
+  const saved = localStorage.getItem('tangalt-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  btn.textContent = saved === 'dark' ? '☀︎' : '☾';
+  btn.addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    localStorage.setItem('tangalt-theme', t);
+    btn.textContent = t === 'dark' ? '☀︎' : '☾';
+  });
+</script>
+</body>
+</html>

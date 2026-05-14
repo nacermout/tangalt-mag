@@ -1,0 +1,165 @@
+/**
+ * Tangalt Magazine — PDF Component Styles
+ * Classes CSS pour les boutons et blocs de téléchargement PDF.
+ * Section 11.3 du spec.
+ */
+
+/* Bouton outline */
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.pdf-btn:hover {
+  color: var(--flame);
+  border-color: var(--flame);
+}
+
+/* Bouton filled orange */
+.pdf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: var(--flame);
+  border: 1px solid var(--flame);
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.pdf-btn-primary:hover {
+  background-color: var(--ember);
+  border-color: var(--ember);
+}
+
+/* Bouton coloré par section */
+.pdf-btn-section {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+/* Bloc complet PDF avec icône géo */
+.pdf-block {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.2rem;
+  align-items: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.2rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.pdf-block-icon {
+  display: flex;
+  align-items: center;
+}
+
+.pdf-block-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.pdf-block-type {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flame);
+}
+
+.pdf-block-titre {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pdf-block-meta {
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.55rem;
+  color: var(--ink-faint);
+}
+
+.pdf-block-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* Footer d'article avec PDF */
+.article-pdf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* Badge inline dans le texte */
+.pdf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flame);
+  border: 1px solid var(--flame);
+  padding: 0.2rem 0.5rem;
+  vertical-align: middle;
+}
+
+/* Barre de téléchargements multiples */
+.download-bar {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding: 1.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Responsive PDF */
+@media (max-width: 768px) {
+  .pdf-block {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .pdf-block-actions {
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  .download-bar {
+    flex-direction: column;
+  }
+}

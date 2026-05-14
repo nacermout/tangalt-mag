@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <!-- WP: wp_head() -->
+  <title>Tangalt — Revue de littérature amazighe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ═══════════════════════════════════════════
+       VARIABLES — Mode clair (papier d'art)
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg:          #F7F3EF;
+      --surface:     #EFE7DC;
+      --card:        #E8DDD4;
+      --border:      #D5C9BC;
+      --border-light:#E8DDD4;
+      --ink:         #1A1410;
+      --ink-dim:     #6B5744;
+      --ink-faint:   #A8917E;
+      --flame:       #FF7518;
+      --ember:       #BF5700;
+      --tam:         #8B6914;
+      --cream:       #1A1410;
+      --shadow:      rgba(26,20,16,.08);
+      --shadow-md:   rgba(26,20,16,.14);
+    }
+
+    /* Mode sombre */
+    [data-theme="dark"] {
+      --bg:          #110C08;
+      --surface:     #1C1208;
+      --card:        #231608;
+      --border:      #3A2510;
+      --border-light:#2E1C0E;
+      --ink:         #E2C9A8;
+      --ink-dim:     #8A6A4A;
+      --ink-faint:   #5A4030;
+      --flame:       #f58027;
+      --ember:       #C4601A;
+      --tam:         #C8A052;
+      --cream:       #F5ECD8;
+      --shadow:      rgba(0,0,0,.25);
+      --shadow-md:   rgba(0,0,0,.4);
+    }
+
+    /* Mode auto — respecte les préférences système */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg:#110C08; --surface:#1C1208; --card:#231608;
+        --border:#3A2510; --border-light:#2E1C0E;
+        --ink:#E2C9A8; --ink-dim:#8A6A4A; --ink-faint:#5A4030;
+        --flame:#f58027; --ember:#C4601A; --tam:#C8A052; --cream:#F5ECD8;
+        --shadow:rgba(0,0,0,.25); --shadow-md:rgba(0,0,0,.4);
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      transition: background .3s ease, color .3s ease;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Tamazight inline */
+    .tam { color: var(--tam); font-style: italic; }
+
+    /* Barre de progression lecture */
+    #prog {
+      position: fixed; top: 0; left: 0; z-index: 500;
+      height: 2px; width: 0%;
+      background: linear-gradient(90deg, var(--flame), var(--ember));
+      transition: width .08s linear;
+    }
+
+    /* ═══════════════════════════════════════════
+       HEADER — 2 niveaux
+    ═══════════════════════════════════════════ */
+    .site-header {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--ink);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    /* Niveau 1 : metadata + logo + outils */
+    .header-top {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 2rem;
+      height: 56px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    /* Vol./N° — calculé en PHP */
+    .header-vol {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .header-vol .vol-num {
+      color: var(--flame);
+      font-weight: 600;
+    }
+    /* WP : echo 'Vol. '.get_vol().' / N° '.get_week_number(); */
+
+    /* Logo centré */
+    .header-logo {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-logo a {
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .logo-text {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.9rem; font-weight: 800;
+      color: #fff; letter-spacing: .04em;
+      line-height: 1;
+    }
+    .logo-text span { color: var(--flame); }
+    .logo-tagline {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .55rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+      line-height: 1.3; padding-top: .1rem;
+      border-left: 1px solid rgba(255,255,255,.15);
+      padding-left: .6rem;
+      display: none; /* visible > 768px */
+    }
+
+    /* Outils droite : recherche + langue + mode */
+    .header-tools {
+      display: flex; align-items: center; justify-content: flex-end; gap: 0;
+    }
+    .tool-search {
+      display: flex; align-items: center;
+      border: 1px solid rgba(255,255,255,.12);
+      height: 30px;
+    }
+    .tool-search input {
+      background: transparent; border: none; outline: none;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .68rem; color: rgba(255,255,255,.7);
+      padding: 0 .7rem; width: 140px;
+    }
+    .tool-search input::placeholder { color: rgba(255,255,255,.25); }
+    .tool-search button {
+      background: none; border: none; cursor: pointer;
+      padding: 0 .6rem; color: rgba(255,255,255,.4);
+      height: 100%; display: flex; align-items: center;
+      transition: color .15s;
+    }
+    .tool-search button:hover { color: var(--flame); }
+
+    /* Sélecteur de langue */
+    .lang-switch {
+      display: flex; align-items: center;
+      height: 30px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-left: none;
+    }
+    .lang-switch a {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      padding: 0 .6rem; height: 100%;
+      display: flex; align-items: center;
+      transition: color .15s;
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .lang-switch a:last-child { border-right: none; }
+    .lang-switch a.active { color: var(--flame); }
+    .lang-switch a:hover { color: rgba(255,255,255,.8); }
+
+    /* Toggle mode sombre */
+    .mode-toggle {
+      width: 30px; height: 30px;
+      background: none; border: 1px solid rgba(255,255,255,.12);
+      border-left: none; cursor: pointer;
+      color: rgba(255,255,255,.4);
+      display: flex; align-items: center; justify-content: center;
+      transition: color .15s;
+    }
+    .mode-toggle:hover { color: var(--flame); }
+
+    /* Niveau 2 : navigation principale */
+    .header-nav {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: center;
+      gap: 0;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: .3rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      padding: .75rem 1.1rem;
+      transition: color .15s;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: rgba(255,255,255,.9);
+      border-bottom-color: var(--flame);
+    }
+    .nav-link svg { opacity: .5; transition: transform .2s; }
+    .nav-item:hover .nav-link svg { transform: rotate(180deg); opacity: 1; }
+
+    /* Sous-menu */
+    .submenu {
+      position: absolute; top: 100%; left: 0;
+      background: var(--ink);
+      border: 1px solid rgba(255,255,255,.08);
+      border-top: 2px solid var(--flame);
+      min-width: 200px; padding: .5rem 0;
+      opacity: 0; pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity .18s, transform .18s;
+      z-index: 100;
+    }
+    .nav-item:hover .submenu {
+      opacity: 1; pointer-events: auto; transform: translateY(0);
+    }
+    .submenu a {
+      display: block; padding: .5rem 1.2rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .65rem; letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      transition: color .12s, padding-left .12s;
+    }
+    .submenu a:hover { color: var(--flame); padding-left: 1.5rem; }
+
+    /* Menu hamburger mobile */
+    .nav-burger {
+      display: none;
+      background: none; border: none; cursor: pointer;
+      color: rgba(255,255,255,.6); padding: .5rem;
+      margin-left: auto;
+    }
+
+    /* ═══════════════════════════════════════════
+       BREADCRUMB / ÉDITION DU JOUR
+    ═══════════════════════════════════════════ */
+    .edition-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .edition-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: .5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .edition-date {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .edition-rubrique {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--flame);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .edition-rubrique::before { content: ''; width: 14px; height: 1px; background: var(--flame); }
+
+    /* ═══════════════════════════════════════════
+       SECTION — À LA UNE
+    ═══════════════════════════════════════════ */
+    .une-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 2.5rem 2rem 0;
+    }
+    .section-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--flame);
+      display: flex; align-items: center; gap: .8rem;
+      margin-bottom: 1.6rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Layout à la une : article principal + 2 secondaires */
+    .une-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      grid-template-rows: auto auto;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    /* Article principal — grand format */
+    .une-main {
+      grid-row: 1 / 3;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      min-height: 480px;
+    }
+    .une-main-image {
+      flex: 1;
+      background: linear-gradient(160deg, #2C1A0A 0%, var(--surface) 100%);
+      position: relative;
+      min-height: 280px;
+    }
+    /* WP: the_post_thumbnail() */
+    .une-main-image .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--card) 100%);
+    }
+    .img-placeholder svg { opacity: .15; }
+    .une-main-body { padding: 1.6rem 2rem 2rem; }
+    .article-genre {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .56rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--flame); margin-bottom: .5rem;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .article-genre::before { content: ''; width: 12px; height: 1px; background: var(--flame); }
+    .une-main .article-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: .6rem;
+    }
+    .article-chapo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem; font-style: italic;
+      line-height: 1.65; color: var(--ink-dim);
+      margin-bottom: 1rem;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .62rem; color: var(--ink-faint);
+    }
+    .article-meta .author { color: var(--ember); font-weight: 500; }
+    .meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+
+    /* Articles secondaires (droite) */
+    .une-secondary {
+      display: flex; flex-direction: column;
+    }
+    .une-card {
+      background: var(--bg);
+      padding: 1.4rem 1.6rem;
+      display: flex; flex-direction: column;
+      border-bottom: 1px solid var(--border);
+      flex: 1;
+      transition: background .15s;
+      cursor: pointer;
+    }
+    .une-card:last-child { border-bottom: none; }
+    .une-card:hover { background: var(--surface); }
+    .une-card .article-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem; font-weight: 600; line-height: 1.25;
+      color: var(--cream); margin-bottom: .5rem;
+    }
+    .une-card:hover .article-titre { color: var(--flame); }
+    .une-card .article-chapo {
+      font-size: .92rem; -webkit-line-clamp: 2;
+      flex: 1;
+    }
+    .une-card-image {
+      width: 100%; height: 140px;
+      background: var(--surface);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION — CETTE SEMAINE (grille 3 colonnes)
+    ═══════════════════════════════════════════ */
+    .semaine-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .semaine-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 1.6rem;
+    }
+    .voir-tout {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ember); border-bottom: 1px solid var(--ember);
+      padding-bottom: .1rem; transition: color .15s;
+    }
+    .voir-tout:hover { color: var(--flame); border-color: var(--flame); }
+
+    .semaine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .semaine-card {
+      background: var(--bg);
+      padding: 1.6rem;
+      display: flex; flex-direction: column;
+      transition: background .15s;
+      cursor: pointer;
+    }
+    .semaine-card:hover { background: var(--surface); }
+    .semaine-card-image {
+      width: 100%; height: 160px;
+      background: var(--surface); margin-bottom: 1.1rem;
+      overflow: hidden; position: relative;
+    }
+    .semaine-card-image .genre-tag {
+      position: absolute; bottom: 0; left: 0;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .5rem; letter-spacing: .16em; text-transform: uppercase;
+      background: var(--flame); color: #fff;
+      padding: .25rem .6rem;
+    }
+    .semaine-card .article-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.12rem; font-weight: 600; line-height: 1.25;
+      color: var(--cream); margin-bottom: .5rem;
+      flex: 1;
+    }
+    .semaine-card:hover .article-titre { color: var(--flame); }
+
+    /* ═══════════════════════════════════════════
+       SECTION — DOSSIER EN COURS
+    ═══════════════════════════════════════════ */
+    .dossier-section {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      position: relative; overflow: hidden;
+    }
+    /* Motif géométrique amazigh en fond */
+    .dossier-section::before {
+      content: '';
+      position: absolute; top: 0; right: 0; width: 40%; height: 100%;
+      background:
+        repeating-linear-gradient(45deg,transparent,transparent 18px,rgba(245,128,39,.04) 18px,rgba(245,128,39,.04) 19px),
+        repeating-linear-gradient(-45deg,transparent,transparent 18px,rgba(245,128,39,.04) 18px,rgba(245,128,39,.04) 19px);
+    }
+    .dossier-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+      position: relative;
+    }
+    .dossier-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--flame); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .dossier-label::before { content: ''; width: 20px; height: 1px; background: var(--flame); }
+    .dossier-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      font-weight: 800; line-height: 1.05;
+      color: #fff; margin-bottom: .8rem;
+    }
+    .dossier-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem; font-style: italic;
+      line-height: 1.7; color: rgba(255,255,255,.55);
+      margin-bottom: 1.5rem;
+    }
+    .dossier-contrib {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-bottom: 1.8rem;
+    }
+    .contrib-chip {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; color: rgba(255,255,255,.6);
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: .22rem .7rem;
+    }
+    .dossier-cta {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+      background: var(--flame); color: #fff;
+      padding: .6rem 1.4rem;
+      transition: background .15s;
+    }
+    .dossier-cta:hover { background: var(--ember); }
+    .dossier-cta::after { content: '→'; }
+    /* Articles du dossier — liste droite */
+    .dossier-articles-list { display: flex; flex-direction: column; gap: 1px; }
+    .dossier-article-item {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+      padding: 1rem 1.2rem;
+      display: flex; align-items: baseline; gap: 1rem;
+      cursor: pointer; transition: background .15s;
+    }
+    .dossier-article-item:hover { background: rgba(255,255,255,.07); }
+    .dai-genre {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .5rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--flame); flex-shrink: 0; width: 80px;
+    }
+    .dai-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: .98rem; line-height: 1.3;
+      color: rgba(255,255,255,.7);
+      flex: 1;
+    }
+    .dossier-article-item:hover .dai-titre { color: #fff; }
+    .dai-auteur {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; color: rgba(255,255,255,.3);
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION — CRÉATION (Poésie + Chroniques)
+    ═══════════════════════════════════════════ */
+    .creation-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .creation-col-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--flame);
+      display: flex; align-items: center; gap: .7rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: .8rem;
+      border-bottom: 2px solid var(--ember);
+    }
+    /* Poème vedette */
+    .poeme-vedette {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--flame);
+      padding: 2rem;
+    }
+    .poeme-titre-vedette {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.5rem; font-weight: 700; font-style: italic;
+      color: var(--cream); margin-bottom: .3rem;
+    }
+    .poeme-auteur {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--flame); margin-bottom: 1.4rem;
+    }
+    .poeme-extrait {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem; line-height: 2;
+      color: var(--ink-dim);
+      border-left: 2px solid var(--border);
+      padding-left: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .poeme-extrait .vers { display: block; }
+    .poeme-extrait .vers.tam { color: var(--tam); font-style: italic; }
+    .lire-btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ember); border-bottom: 1px solid var(--ember);
+      padding-bottom: .1rem; transition: color .15s, gap .12s;
+    }
+    .lire-btn:hover { color: var(--flame); border-color: var(--flame); gap: .7rem; }
+    .lire-btn::after { content: '→'; }
+    /* Chroniques liste */
+    .chronique-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 50px 1fr;
+      gap: .8rem; align-items: start;
+      cursor: pointer; transition: background .12s;
+    }
+    .chronique-item:last-child { border-bottom: none; }
+    .chronique-item:hover .chron-titre { color: var(--flame); }
+    .chron-num {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--flame); opacity: .2; line-height: 1;
+    }
+    .chron-genre {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .54rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: .2rem;
+    }
+    .chron-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem; font-weight: 600; line-height: 1.25;
+      color: var(--cream); margin-bottom: .2rem;
+      transition: color .12s;
+    }
+    .chron-auteur {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; color: var(--ink-faint);
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION — GRAND ENTRETIEN (pleine largeur)
+    ═══════════════════════════════════════════ */
+    .entretien-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .entretien-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 3rem; align-items: center;
+    }
+    /* Portrait */
+    .entretien-portrait {
+      aspect-ratio: 3/4;
+      background: var(--card);
+      border: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .portrait-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, var(--card), var(--surface));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .portrait-initials {
+      font-family: 'EB Garamond', serif;
+      font-size: 4rem; font-weight: 700;
+      color: var(--flame); opacity: .2;
+    }
+    .entretien-content {}
+    .entretien-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--flame);
+      display: flex; align-items: center; gap: .7rem;
+      margin-bottom: 1rem;
+    }
+    .entretien-label::before { content: ''; width: 16px; height: 1px; background: var(--flame); }
+    .entretien-nom {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800; line-height: 1.0;
+      color: var(--cream); margin-bottom: .3rem;
+    }
+    .entretien-role {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--ink-faint); margin-bottom: 1.5rem;
+    }
+    .entretien-extrait {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.15rem; font-style: italic;
+      line-height: 1.7; color: var(--ink-dim);
+      border-left: 2px solid var(--ember);
+      padding-left: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION — BIBLIOTHÈQUE AMAZIGHE
+    ═══════════════════════════════════════════ */
+    .biblio-section {
+      max-width: 1280px; margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .biblio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .biblio-card {
+      background: var(--bg);
+      padding: 2rem 1.8rem;
+      display: flex; flex-direction: column;
+      transition: background .15s;
+      cursor: pointer;
+    }
+    .biblio-card:hover { background: var(--surface); }
+    .biblio-card-icon {
+      font-family: 'EB Garamond', serif;
+      font-size: 2.5rem; color: var(--flame); opacity: .25;
+      margin-bottom: .6rem; line-height: 1;
+    }
+    .biblio-card-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .56rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--flame); margin-bottom: .4rem;
+    }
+    .biblio-card-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--cream); margin-bottom: .5rem; line-height: 1.2;
+    }
+    .biblio-card:hover .biblio-card-titre { color: var(--flame); }
+    .biblio-card-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: .95rem; font-style: italic;
+      line-height: 1.6; color: var(--ink-dim); flex: 1;
+      margin-bottom: 1rem;
+    }
+    /* Stats dynamiques — WP: count_posts() */
+    .biblio-stat {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .62rem; color: var(--ink-faint);
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .biblio-stat strong { color: var(--ember); font-size: .78rem; }
+
+    /* ═══════════════════════════════════════════
+       SECTION — AMAWAL (bannière)
+    ═══════════════════════════════════════════ */
+    .amawal-banner {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,.06);
+      position: relative; overflow: hidden;
+    }
+    .amawal-banner::after {
+      content: 'ⴰⵡⴰⵍⴻⵏ';
+      position: absolute; right: 3rem; top: 50%;
+      transform: translateY(-50%);
+      font-size: 6rem; color: rgba(255,255,255,.03);
+      letter-spacing: .2em; line-height: 1;
+      font-family: sans-serif;
+    }
+    .amawal-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 2.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative;
+    }
+    .amawal-text {}
+    .amawal-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--flame); margin-bottom: .5rem;
+    }
+    .amawal-titre {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: #fff; margin-bottom: .3rem;
+    }
+    .amawal-titre em { color: var(--flame); font-style: normal; }
+    .amawal-desc {
+      font-family: 'EB Garamond', serif;
+      font-size: .95rem; font-style: italic;
+      color: rgba(255,255,255,.45);
+    }
+    .amawal-cta {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .62rem; letter-spacing: .14em; text-transform: uppercase;
+      border: 1px solid var(--flame); color: var(--flame);
+      padding: .7rem 1.6rem; flex-shrink: 0;
+      transition: background .15s, color .15s;
+    }
+    .amawal-cta:hover { background: var(--flame); color: #fff; }
+    .amawal-cta::after { content: '→'; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .site-footer {
+      background: var(--ink);
+      border-top: 2px solid var(--ember);
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid; grid-template-columns: 280px 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    /* Colonne logo/identité */
+    .footer-brand {}
+    .footer-logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 2rem; font-weight: 800; color: #fff;
+      margin-bottom: .4rem; letter-spacing: .04em;
+    }
+    .footer-logo span { color: var(--flame); }
+    .footer-tagline {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.25); margin-bottom: 1.2rem;
+    }
+    .footer-issn {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; color: rgba(255,255,255,.2);
+      margin-bottom: .3rem;
+    }
+    .footer-since {
+      font-family: 'EB Garamond', serif;
+      font-size: .88rem; font-style: italic;
+      color: rgba(255,255,255,.2);
+    }
+    /* Colonnes liens */
+    .footer-col-label {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .56rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--flame); margin-bottom: 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+    .footer-links a {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .68rem; color: rgba(255,255,255,.35);
+      transition: color .12s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,.8); }
+    /* Barre du bas */
+    .footer-bottom {
+      max-width: 1280px; margin: 0 auto;
+      padding: 1.2rem 2rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-copy {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .6rem; color: rgba(255,255,255,.2);
+    }
+    .footer-credit {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: .58rem; color: rgba(255,255,255,.15);
+    }
+    .footer-credit a { color: rgba(255,255,255,.3); text-decoration: underline; }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (min-width: 1024px) {
+      .logo-tagline { display: block; }
+    }
+    @media (max-width: 1024px) {
+      .une-grid { grid-template-columns: 1fr; }
+      .une-main { grid-row: auto; }
+      .une-secondary { flex-direction: row; }
+      .creation-section { grid-template-columns: 1fr; }
+      .entretien-inner { grid-template-columns: 200px 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 768px) {
+      .header-top { grid-template-columns: 1fr auto; }
+      .header-vol { display: none; }
+      .nav-inner { display: none; }
+      .nav-inner.open { display: flex; flex-direction: column; align-items: stretch; }
+      .nav-burger { display: flex; }
+      .semaine-grid { grid-template-columns: 1fr; }
+      .dossier-inner { grid-template-columns: 1fr; }
+      .biblio-grid { grid-template-columns: 1fr; }
+      .entretien-inner { grid-template-columns: 1fr; }
+      .entretien-portrait { max-width: 200px; }
+      .amawal-inner { flex-direction: column; gap: 1.5rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+<!-- WP: get_header() -->
+<div id="prog"></div>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════ -->
+<header class="site-header">
+
+  <!-- Niveau 1 -->
+  <div class="header-top">
+    <!-- WP: <div class="header-vol"><span>Vol.</span> <span class="vol-num"><?php echo get_volume(); ?></span> <span>/</span> <span class="vol-num">N° <?php echo get_week_number(); ?></span></div> -->
+    <div class="header-vol">
+      <span>Vol.</span>
+      <span class="vol-num">3</span>
+      <span>/</span>
+      <span class="vol-num">N° 142</span>
+    </div>
+
+    <div class="header-logo">
+      <a href="/">
+        <span class="logo-text">T<span>a</span>ngalt</span>
+        <div class="logo-tagline">Revue de<br>littérature amazighe</div>
+      </a>
+    </div>
+
+    <div class="header-tools">
+      <div class="tool-search">
+        <!-- WP: get_search_form() -->
+        <input type="text" placeholder="Rechercher…" aria-label="Rechercher"/>
+        <button aria-label="Lancer la recherche">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+      <div class="lang-switch">
+        <!-- WP: WPML / Polylang language switcher -->
+        <a href="#" class="active" title="Français">FR</a>
+        <a href="#" title="Tamazight latin">ZG</a>
+        <a href="#" title="English" style="opacity:.4">EN</a>
+      </div>
+      <button class="mode-toggle" id="modeBtn" aria-label="Basculer le mode d'affichage" title="Mode sombre / clair">
+        <svg id="modeIcon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Niveau 2 — Navigation principale -->
+  <nav class="header-nav" role="navigation" aria-label="Navigation principale">
+    <!-- WP: wp_nav_menu(['theme_location' => 'primary', 'walker' => new Tangalt_Walker()]) -->
+    <div class="nav-inner" id="navMain">
+      <div class="nav-item">
+        <a href="/" class="nav-link active">Accueil</a>
+      </div>
+      <div class="nav-item">
+        <a href="/revue" class="nav-link">
+          Revue
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="submenu">
+          <a href="/revue/editorial">Éditorial</a>
+          <a href="/revue/actualite">Actualité</a>
+          <a href="/revue/reportage">Reportage</a>
+          <a href="/revue/dossier">Dossier</a>
+          <a href="/revue/breves">Brèves</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/creation" class="nav-link">
+          Création
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="submenu">
+          <a href="/creation/grand-entretien">Grand entretien</a>
+          <a href="/creation/poesie">Poésie</a>
+          <a href="/creation/chronique">Chronique</a>
+          <a href="/creation/billet">Billet</a>
+          <a href="/creation/nouvelles">Nouvelles & Récits</a>
+          <a href="/creation/etude">Étude & Critique</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/bibliotheque" class="nav-link">
+          Bibliothèque
+          <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="submenu">
+          <a href="/bibliotheque/livres">Coin du livre</a>
+          <a href="/bibliotheque/librairie">Librairie</a>
+          <a href="/bibliotheque/auteurs">Auteurs</a>
+          <a href="/bibliotheque/litterature-dailleurs">Littérature d'ailleurs</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/portraits" class="nav-link">Portraits</a>
+      </div>
+      <div class="nav-item">
+        <a href="/amawal" class="nav-link" style="color:var(--tam);">
+          Amawal
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/a-propos" class="nav-link">À propos</a>
+      </div>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+
+</header><!-- /site-header -->
+
+
+<!-- Bande édition du jour -->
+<div class="edition-band">
+  <!-- WP: date_i18n('l j F Y') -->
+  <div class="edition-inner">
+    <span class="edition-date">Vendredi 8 mai 2026 · Édition hebdomadaire</span>
+    <span class="edition-rubrique">À la une cette semaine</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════ -->
+<main id="main" role="main"><!-- WP: <main id="main" role="main"> -->
+
+  <!-- ── À LA UNE ── -->
+  <!-- WP: $une_query = new WP_Query(['meta_key'=>'article_weekly','meta_value'=>'1','posts_per_page'=>3]); -->
+  <section class="une-section" aria-labelledby="une-heading">
+    <div class="section-label" id="une-heading">À la une</div>
+
+    <div class="une-grid">
+
+      <!-- Article principal -->
+      <!-- WP: <?php if($une_query->have_posts()): $une_query->the_post(); ?> -->
+      <article class="une-main">
+        <div class="une-main-image">
+          <!-- WP: <?php if(has_post_thumbnail()): the_post_thumbnail('large'); else: ?> -->
+          <div class="img-placeholder">
+            <svg width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+        </div>
+        <div class="une-main-body">
+          <!-- WP: <?php $cat = get_the_category()[0]; ?> -->
+          <div class="article-genre">Grand entretien</div>
+          <h2 class="article-titre">
+            <!-- WP: <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a> -->
+            <a href="#">« La langue n'est pas un outil que l'on range quand on émigre »</a>
+          </h2>
+          <p class="article-chapo">
+            <!-- WP: echo get_field('chapo') ?: get_the_excerpt(); -->
+            Née en Roumanie d'un père kabyle et d'une mère moldave, Mariana Bendou a grandi entre deux langues et deux rives du monde. Tangalt l'a rencontrée un soir de novembre pour parler de traduction, de mots orphelins et de la <span class="tam">tafat</span> qui résiste.
+          </p>
+          <div class="article-meta">
+            <!-- WP: the_author_meta('display_name') + the_time('j F Y') -->
+            <span class="author">Nacer Mouterfi</span>
+            <span class="meta-dot"></span>
+            <span>5 mai 2025</span>
+            <span class="meta-dot"></span>
+            <span>12 min</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 articles secondaires -->
+      <div class="une-secondary">
+        <!-- WP: <?php while($une_query->have_posts()): $une_query->the_post(); ?> -->
+
+        <article class="une-card">
+          <div class="une-card-image">
+            <div class="img-placeholder" style="height:140px;">
+              <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="article-genre">Critique littéraire</div>
+          <h2 class="article-titre"><a href="#">L'identité comme paysage — sur le roman de Mariana Bendou</a></h2>
+          <p class="article-chapo">Le premier roman de Bendou cartographie un entre-deux — cet espace incertain où l'on se retrouve quand on est né d'une langue et grandi dans une autre.</p>
+          <div class="article-meta" style="margin-top:auto;">
+            <span class="author">Lynda Oualiken</span>
+            <span class="meta-dot"></span>
+            <span>19 avr. 2025</span>
+          </div>
+        </article>
+
+        <article class="une-card">
+          <div class="une-card-image">
+            <div class="img-placeholder" style="height:140px;">
+              <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+          <div class="article-genre">Reportage</div>
+          <h2 class="article-titre"><a href="#">Au marché de Béjaïa, la langue résiste encore</a></h2>
+          <p class="article-chapo">Il est huit heures du matin au marché couvert de Béjaïa. Dans ce brouhaha commercial, une langue insiste — douce, précise, ancienne.</p>
+          <div class="article-meta" style="margin-top:auto;">
+            <span class="author">Karim Djebbour</span>
+            <span class="meta-dot"></span>
+            <span>28 avr. 2025</span>
+          </div>
+        </article>
+
+      </div>
+      <!-- WP: <?php endwhile; wp_reset_postdata(); ?> -->
+    </div>
+  </section>
+
+
+  <!-- ── CETTE SEMAINE ── -->
+  <!-- WP: $week_query = new WP_Query(['posts_per_page'=>6,'orderby'=>'date','date_query'=>[['after'=>'1 week ago']]]); -->
+  <section class="semaine-section" aria-labelledby="semaine-heading">
+    <div class="semaine-header">
+      <div class="section-label" id="semaine-heading" style="flex:1;">Cette semaine</div>
+      <a href="/revue" class="voir-tout">Voir tout</a>
+    </div>
+    <div class="semaine-grid">
+
+      <!-- WP: <?php while($week_query->have_posts()): $week_query->the_post(); ?> -->
+
+      <article class="semaine-card">
+        <div class="semaine-card-image">
+          <div class="img-placeholder"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg></div>
+          <span class="genre-tag">Poésie</span>
+        </div>
+        <h3 class="article-titre"><a href="#">Tislent n tmeddit — La fiancée du soir</a></h3>
+        <div class="article-meta" style="margin-top:auto;"><span class="author">Arezki Melloul</span><span class="meta-dot"></span><span>5 mai 2025</span></div>
+      </article>
+
+      <article class="semaine-card">
+        <div class="semaine-card-image">
+          <div class="img-placeholder"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg></div>
+          <span class="genre-tag">Chronique</span>
+        </div>
+        <h3 class="article-titre"><a href="#">Ce que la langue garde quand l'exil efface tout</a></h3>
+        <div class="article-meta" style="margin-top:auto;"><span class="author">Nacer Mouterfi</span><span class="meta-dot"></span><span>12 mai 2025</span></div>
+      </article>
+
+      <article class="semaine-card">
+        <div class="semaine-card-image">
+          <div class="img-placeholder"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg></div>
+          <span class="genre-tag">Présentation livre</span>
+        </div>
+        <h3 class="article-titre"><a href="#">Tafunast igujilen — La génisse des orphelins (INALCO, 2024)</a></h3>
+        <div class="article-meta" style="margin-top:auto;"><span class="author">Rédaction</span><span class="meta-dot"></span><span>2 mai 2025</span></div>
+      </article>
+
+      <article class="semaine-card">
+        <div class="semaine-card-image">
+          <div class="img-placeholder"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg></div>
+          <span class="genre-tag">Billet</span>
+        </div>
+        <h3 class="article-titre"><a href="#">Sur l'utilité du silence en littérature</a></h3>
+        <div class="article-meta" style="margin-top:auto;"><span class="author">Nacer Mouterfi</span><span class="meta-dot"></span><span>8 mai 2025</span></div>
+      </article>
+
+      <article class="semaine-card">
+        <div class="semaine-card-image">
+          <div class="img-placeholder"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg></div>
+          <span class="genre-tag">Brève</span>
+        </div>
+        <h3 class="article-titre"><a href="#">Colloque international sur la littérature orale amazighe — Tizi Ouzou, 15–16 mai</a></h3>
+        <div class="article-meta" style="margin-top:auto;"><span class="author">Rédaction</span><span class="meta-dot"></span><span>12 mai 2025</span></div>
+      </article>
+
+      <article class="semaine-card">
+        <div class="semaine-card-image">
+          <div class="img-placeholder"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" style="opacity:.12;"><path stroke-linecap="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14"/></svg></div>
+          <span class="genre-tag">Étude</span>
+        </div>
+        <h3 class="article-titre"><a href="#">De Dionysos à Anzar : Ameziane Kezzar et l'adaptation philosophique en kabyle</a></h3>
+        <div class="article-meta" style="margin-top:auto;"><span class="author">Idir Amer</span><span class="meta-dot"></span><span>28 avr. 2025</span></div>
+      </article>
+
+      <!-- WP: <?php endwhile; wp_reset_postdata(); ?> -->
+    </div>
+  </section>
+
+
+  <!-- ── DOSSIER EN COURS ── -->
+  <!-- WP: $dossier = get_posts(['post_type'=>'post','category_name'=>'dossier','numberposts'=>1]); -->
+  <section class="dossier-section" aria-labelledby="dossier-heading">
+    <div class="dossier-inner">
+      <div>
+        <div class="dossier-label" id="dossier-heading">Dossier nº 12 · Printemps 2025</div>
+        <h2 class="dossier-titre">Écrire la Kabylie<br>depuis l'exil</h2>
+        <p class="dossier-desc">Quand la distance devient une forme d'écriture. Regards de la diaspora sur la langue, le territoire et la mémoire <span class="tam" style="color:rgba(200,160,82,.9)">taqbaylit</span>.</p>
+        <div class="dossier-contrib">
+          <span class="contrib-chip">Mariana Bendou</span>
+          <span class="contrib-chip">Arezki Melloul</span>
+          <span class="contrib-chip">Lynda Oualiken</span>
+          <span class="contrib-chip">Nacer Mouterfi</span>
+          <span class="contrib-chip">+ 3 auteurs</span>
+        </div>
+        <a href="/revue/dossier" class="dossier-cta">Lire le dossier</a>
+      </div>
+      <div class="dossier-articles-list">
+        <div class="dossier-article-item">
+          <span class="dai-genre">Grand entretien</span>
+          <span class="dai-titre">« La langue n'est pas un outil que l'on range quand on émigre »</span>
+          <span class="dai-auteur">M. Bendou</span>
+        </div>
+        <div class="dossier-article-item">
+          <span class="dai-genre">Poème</span>
+          <span class="dai-titre">Tislent n tmeddit — La fiancée du soir</span>
+          <span class="dai-auteur">A. Melloul</span>
+        </div>
+        <div class="dossier-article-item">
+          <span class="dai-genre">Critique</span>
+          <span class="dai-titre">L'identité comme paysage : une géographie intérieure</span>
+          <span class="dai-auteur">L. Oualiken</span>
+        </div>
+        <div class="dossier-article-item">
+          <span class="dai-genre">Chronique</span>
+          <span class="dai-titre">Ce que la langue garde quand l'exil efface tout</span>
+          <span class="dai-auteur">N. Mouterfi</span>
+        </div>
+        <div class="dossier-article-item">
+          <span class="dai-genre">Présentation</span>
+          <span class="dai-titre">Tafunast igujilen — La génisse des orphelins</span>
+          <span class="dai-auteur">Rédaction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CRÉATION : Poésie + Chroniques ── -->
+  <div class="creation-section">
+
+    <!-- Poésie -->
+    <div>
+      <div class="creation-col-label">Poésie</div>
+      <!-- WP: $poeme = get_posts(['category_name'=>'poesie','numberposts'=>1])[0]; -->
+      <div class="poeme-vedette">
+        <div class="poeme-titre-vedette">Tislent n tmeddit</div>
+        <div class="poeme-auteur">Arezki Melloul · 5 mai 2025</div>
+        <div class="poeme-extrait">
+          <span class="vers tam">Tmeddit teǧǧa-d aqerru-s ɣef yidurar,</span>
+          <span class="vers" style="color:inherit;opacity:.6;font-size:.88em;padding-left:1rem;">Le soir pose sa tête sur les montagnes,</span>
+          <span class="vers tam">d aberkan i d-yekker ɣef wansaf,</span>
+          <span class="vers" style="color:inherit;opacity:.6;font-size:.88em;padding-left:1rem;">un noir venu d'au-delà du miel sauvage,</span>
+          <span class="vers tam">yessawel s tafat n tqessist.</span>
+          <span class="vers" style="color:inherit;opacity:.6;font-size:.88em;padding-left:1rem;">il appelle par la lumière du poème.</span>
+        </div>
+        <a href="/creation/poesie" class="lire-btn">Lire le poème</a>
+      </div>
+      <!-- WP: WP_Query poesie, 3 derniers -->
+      <div style="margin-top:1.5rem;">
+        <div style="font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);">Derniers poèmes</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:.4rem 0;border-bottom:1px solid var(--border-light);">
+            <a href="#" style="font-family:'EB Garamond',serif;font-size:.95rem;color:var(--cream);">Anzar — pluie de printemps</a>
+            <span style="font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);">A. Melloul</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:.4rem 0;border-bottom:1px solid var(--border-light);">
+            <a href="#" style="font-family:'EB Garamond',serif;font-size:.95rem;color:var(--cream);">Trois fragments pour le Djurdjura</a>
+            <span style="font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);">K. Belloun</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:.4rem 0;">
+            <a href="#" style="font-family:'EB Garamond',serif;font-size:.95rem;color:var(--cream);">Axxam — maison sans clé</a>
+            <span style="font-family:'Fira Sans',sans-serif;font-size:.58rem;color:var(--ink-faint);">S. Kheddaoui</span>
+          </div>
+        </div>
+        <a href="/creation/poesie" class="lire-btn" style="margin-top:1rem;display:inline-flex;">Toute la poésie</a>
+      </div>
+    </div>
+
+    <!-- Chroniques -->
+    <div>
+      <div class="creation-col-label">Chroniques & Billets</div>
+      <!-- WP: WP_Query chroniques -->
+      <div class="chronique-item">
+        <div class="chron-num">47</div>
+        <div>
+          <div class="chron-genre">Chronique</div>
+          <div class="chron-titre"><a href="#">Ce que la langue garde quand l'exil efface tout</a></div>
+          <div class="chron-auteur">Nacer Mouterfi · 12 mai 2025</div>
+        </div>
+      </div>
+      <div class="chronique-item">
+        <div class="chron-num">46</div>
+        <div>
+          <div class="chron-genre">Chronique</div>
+          <div class="chron-titre"><a href="#">La chanson kabyle comme mémoire collective</a></div>
+          <div class="chron-auteur">Tahar Ould Amar · 5 mai 2025</div>
+        </div>
+      </div>
+      <div class="chronique-item" style="border-bottom:none;">
+        <div class="chron-num">–</div>
+        <div>
+          <div class="chron-genre">Billet</div>
+          <div class="chron-titre"><a href="#">Sur l'utilité du silence en littérature</a></div>
+          <div class="chron-auteur">Nacer Mouterfi · 8 mai 2025</div>
+        </div>
+      </div>
+      <a href="/creation/chronique" class="lire-btn" style="margin-top:1.2rem;display:inline-flex;">Toutes les chroniques</a>
+    </div>
+
+  </div>
+
+
+  <!-- ── GRAND ENTRETIEN ── -->
+  <!-- WP: $entretien = get_posts(['category_name'=>'grand-entretien','numberposts'=>1])[0]; -->
+  <section class="entretien-section" aria-labelledby="entretien-heading">
+    <div class="entretien-inner">
+      <div class="entretien-portrait">
+        <!-- WP: the_post_thumbnail -->
+        <div class="portrait-placeholder">
+          <div class="portrait-initials">MB</div>
+        </div>
+      </div>
+      <div class="entretien-content">
+        <div class="entretien-label" id="entretien-heading">Grand entretien</div>
+        <h2 class="entretien-nom">Mariana Bendou</h2>
+        <div class="entretien-role">Traductrice · Militante culturelle · Bucarest — Montréal</div>
+        <blockquote class="entretien-extrait">
+          « La langue n'est pas un outil que l'on range quand on émigre. Elle est une façon d'être au monde — et quand on la perd, c'est une façon d'être au monde que l'on perd avec elle. »
+        </blockquote>
+        <div class="article-meta" style="margin-bottom:1.4rem;">
+          <span class="author">Entretien conduit par Nacer Mouterfi</span>
+          <span class="meta-dot"></span>
+          <span>Montréal, novembre 2025</span>
+        </div>
+        <a href="/creation/grand-entretien" class="lire-btn">Lire l'entretien complet</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── BIBLIOTHÈQUE AMAZIGHE ── -->
+  <section class="biblio-section" aria-labelledby="biblio-heading">
+    <div class="section-label" id="biblio-heading">Bibliothèque amazighe</div>
+    <div class="biblio-grid">
+
+      <!-- WP: $books = new WP_Query(['post_type'=>'livre','posts_per_page'=>1,'orderby'=>'rand']); -->
+      <div class="biblio-card">
+        <div class="biblio-card-icon">📖</div>
+        <div class="biblio-card-label">Coin du livre</div>
+        <h3 class="biblio-card-titre"><a href="/bibliotheque/livres">Lectures & Recensions</a></h3>
+        <p class="biblio-card-desc">Analyses approfondies des parutions en littérature amazighe — romans, recueils de poèmes, essais et traductions.</p>
+        <!-- WP: echo count_posts_in_category('coin-du-livre'); -->
+        <div class="biblio-stat"><strong>148</strong> articles publiés</div>
+      </div>
+
+      <div class="biblio-card">
+        <div class="biblio-card-icon">🏛</div>
+        <div class="biblio-card-label">Librairie</div>
+        <h3 class="biblio-card-titre"><a href="/bibliotheque/librairie">Catalogue & Références</a></h3>
+        <p class="biblio-card-desc">Le catalogue de référence des œuvres amazighes disponibles — avec liens éditeurs, ISBN et disponibilité en diaspora.</p>
+        <!-- WP: echo count_posts('livre'); -->
+        <div class="biblio-stat"><strong>312</strong> livres référencés</div>
+      </div>
+
+      <div class="biblio-card">
+        <div class="biblio-card-icon">✒</div>
+        <div class="biblio-card-label">Auteurs</div>
+        <h3 class="biblio-card-titre"><a href="/bibliotheque/auteurs">Plumes & Portraits</a></h3>
+        <p class="biblio-card-desc">Fiches biographiques et bibliographies des écrivains, poètes et chercheurs de la littérature amazighe contemporaine.</p>
+        <!-- WP: echo count_users_with_role('contributor'); -->
+        <div class="biblio-stat"><strong>87</strong> auteurs référencés</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── BANNIÈRE AMAWAL ── -->
+  <div class="amawal-banner">
+    <div class="amawal-inner">
+      <div class="amawal-text">
+        <div class="amawal-label">Projet lexicographique</div>
+        <h2 class="amawal-titre"><em>Awalen</em> Tangalt</h2>
+        <p class="amawal-desc">Le dictionnaire collaboratif du magazine — <span class="tam" style="color:rgba(200,160,82,.7)">taqbaylit</span> & français, construit par la communauté des lecteurs.</p>
+      </div>
+      <a href="/amawal" class="amawal-cta">Explorer le dictionnaire</a>
+    </div>
+  </div>
+
+</main><!-- /main -->
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<!-- WP: get_footer() -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+
+    <!-- Identité -->
+    <div class="footer-brand">
+      <div class="footer-logo">T<span>a</span>ngalt</div>
+      <div class="footer-tagline">Revue de littérature amazighe</div>
+      <div class="footer-issn">Fondée en octobre 2022</div>
+      <div class="footer-since" style="margin-top:.5rem;">
+        <!-- WP: Vol. <?php echo get_volume(); ?> · <?php echo count_posts(); ?> articles publiés -->
+        Vol. 3 · 420+ articles publiés
+      </div>
+    </div>
+
+    <!-- Revue -->
+    <div>
+      <div class="footer-col-label">Revue</div>
+      <ul class="footer-links">
+        <li><a href="/revue/editorial">Éditorial</a></li>
+        <li><a href="/revue/actualite">Actualité</a></li>
+        <li><a href="/revue/reportage">Reportage</a></li>
+        <li><a href="/revue/dossier">Dossiers</a></li>
+        <li><a href="/revue/breves">Brèves</a></li>
+      </ul>
+    </div>
+
+    <!-- Création -->
+    <div>
+      <div class="footer-col-label">Création</div>
+      <ul class="footer-links">
+        <li><a href="/creation/grand-entretien">Grands entretiens</a></li>
+        <li><a href="/creation/poesie">Poésie</a></li>
+        <li><a href="/creation/chronique">Chroniques</a></li>
+        <li><a href="/creation/etude">Études & Critiques</a></li>
+        <li><a href="/creation/nouvelles">Nouvelles</a></li>
+      </ul>
+    </div>
+
+    <!-- À propos -->
+    <div>
+      <div class="footer-col-label">À propos</div>
+      <ul class="footer-links">
+        <li><a href="/a-propos">La revue</a></li>
+        <li><a href="/comite-de-lecture">Comité de lecture</a></li>
+        <li><a href="/contribuer">Contribuer</a></li>
+        <li><a href="/amawal">Awalen Tangalt</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <!-- WP: date('Y') -->
+    <span class="footer-copy">© 2026 Tangalt — Revue de littérature amazighe. Tous droits réservés.</span>
+    <span class="footer-credit">
+      Design & développement : <a href="#">Nacer Mouterfi</a> · Thème natif WordPress
+    </span>
+  </div>
+</footer>
+
+<!-- WP: wp_footer() -->
+<script>
+  // ── Mode sombre / clair ──
+  const root = document.documentElement;
+  const btn = document.getElementById('modeBtn');
+  const icon = document.getElementById('modeIcon');
+
+  // Lire préférence sauvegardée
+  const saved = localStorage.getItem('tangalt-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+
+  function updateIcon() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    icon.innerHTML = isDark
+      ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+      : '<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>';
+  }
+  updateIcon();
+
+  btn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('tangalt-theme', next);
+    updateIcon();
+  });
+
+  // ── Menu hamburger ──
+  const burger = document.getElementById('navBurger');
+  const nav = document.getElementById('navMain');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+
+  // ── Barre de progression ──
+  const prog = document.getElementById('prog');
+  window.addEventListener('scroll', () => {
+    const st = document.documentElement.scrollTop;
+    const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    prog.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+  });
+</script>
+
+</body>
+</html>

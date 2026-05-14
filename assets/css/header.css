@@ -1,0 +1,57 @@
+/**
+ * Tangalt Magazine — Header Styles
+ * Styles complémentaires pour le header à 2 niveaux.
+ */
+
+/* Logo officiel Image */
+.main-logo-img {
+  height: 60px !important; /* Dimension optimale ajustée */
+  max-height: 60px !important;
+  width: auto !important;
+  display: block !important;
+  margin: 0 auto !important;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.header-logo a:hover .main-logo-img {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Icône de recherche animation */
+.tool-search:focus-within {
+  border-color: var(--flame);
+  background: rgba(255,255,255,.08);
+}
+
+.tool-search:focus-within input {
+  width: 160px;
+}
+
+/* Menu items hover underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--flame);
+  transition: width .2s ease, left .2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Bandeau d'édition : animation subtile */
+.edition-band {
+  animation: slideDown .4s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Tangalt — Sections spéciales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#F7F3EF; --surface:#EFE7DC; --card:#E8DDD4;
+      --border:#D5C9BC; --border-light:#E8DDD4;
+      --ink:#1A1410; --ink-dim:#6B5744; --ink-faint:#A8917E;
+      --flame:#FF7518; --ember:#BF5700;
+      --tam:#8B6914; --cream:#1A1410;
+      /* Québec — bleu ardoise chaleureux */
+      --qc:#2E5B8C; --qc-light:#4A7DB5; --qc-pale:#EEF3F9;
+      /* Afrique du Nord — ocre profond */
+      --afn:#7A3B1E; --afn-light:#B05A35; --afn-pale:#FBF0EA;
+    }
+    [data-theme="dark"] {
+      --bg:#110C08; --surface:#1C1208; --card:#231608;
+      --border:#3A2510; --border-light:#2E1C0E;
+      --ink:#E2C9A8; --ink-dim:#8A6A4A; --ink-faint:#5A4030;
+      --flame:#f58027; --ember:#C4601A; --tam:#C8A052; --cream:#F5ECD8;
+      --qc:#3A6FA0; --qc-light:#5B91C2; --qc-pale:rgba(46,91,140,.12);
+      --afn:#9B4B28; --afn-light:#C4693E; --afn-pale:rgba(122,59,30,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:16px;line-height:1.7;transition:background .3s,color .3s;}
+    a{color:inherit;text-decoration:none;}
+    img{display:block;width:100%;height:100%;object-fit:cover;}
+    .tam{color:var(--tam);font-style:italic;}
+
+    /* ── Kit nav ── */
+    .kit-bar{position:sticky;top:0;z-index:200;background:rgba(17,12,8,.97);border-bottom:1px solid rgba(255,255,255,.07);}
+    [data-theme="light"] .kit-bar{background:var(--ink);}
+    .kit-top{max-width:1280px;margin:0 auto;padding:0 2rem;height:52px;display:flex;align-items:center;justify-content:space-between;}
+    .klogo{font-family:'EB Garamond',serif;font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:.04em;text-decoration:none;}
+    .klogo span{color:var(--flame);}
+    .kit-tabs{background:rgba(0,0,0,.2);border-top:1px solid rgba(255,255,255,.06);}
+    [data-theme="light"] .kit-tabs{background:rgba(0,0,0,.15);}
+    .tabs-inner{max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;gap:0;}
+    .tab-btn{font-family:'Fira Sans',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);background:none;border:none;padding:.7rem 1.3rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;}
+    .tab-btn:hover{color:rgba(255,255,255,.8);}
+    .tab-btn.active{color:#fff;border-bottom-color:var(--flame);}
+    .kit-mode{background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.4);padding:.3rem .6rem;cursor:pointer;font-size:.6rem;transition:color .15s;}
+    .kit-mode:hover{color:var(--flame);}
+    .tpl{display:none;}
+    .tpl.active{display:block;}
+
+    /* ══════════════════════════════════════
+       SECTION QUÉBEC
+    ══════════════════════════════════════ */
+
+    /* Hero Québec */
+    .qc-hero{
+      background: linear-gradient(135deg, #1A2A3A 0%, #0D1B2A 60%, #1A1410 100%);
+      position:relative;overflow:hidden;
+    }
+    .qc-hero::before{
+      content:'';position:absolute;inset:0;
+      background:
+        repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(46,91,140,.06) 40px,rgba(46,91,140,.06) 41px),
+        repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(46,91,140,.06) 40px,rgba(46,91,140,.06) 41px);
+    }
+    /* Fleur de lys stylisée en filigrane */
+    .qc-hero::after{
+      content:'❧';
+      position:absolute;right:8%;top:50%;transform:translateY(-50%);
+      font-size:14rem;color:rgba(46,91,140,.08);line-height:1;
+      font-family:'EB Garamond',serif;
+    }
+    .qc-hero-inner{max-width:1280px;margin:0 auto;padding:5rem 2rem 4rem;position:relative;}
+    .section-badge{
+      display:inline-flex;align-items:center;gap:.6rem;
+      font-family:'Fira Sans',sans-serif;
+      font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
+      color:var(--qc-light);border:1px solid rgba(74,125,181,.4);
+      padding:.3rem 1rem;margin-bottom:1.8rem;
+    }
+    .section-badge::before{content:'';width:16px;height:1px;background:var(--qc-light);}
+    .qc-titre{
+      font-family:'EB Garamond',serif;
+      font-size:clamp(2.5rem,5vw,5rem);
+      font-weight:800;line-height:.95;
+      color:#fff;margin-bottom:.8rem;
+      letter-spacing:-.02em;
+    }
+    .qc-titre em{color:var(--qc-light);font-style:normal;}
+    .qc-sous-titre{
+      font-family:'EB Garamond',serif;
+      font-size:1.2rem;font-style:italic;
+      color:rgba(255,255,255,.5);max-width:620px;
+      line-height:1.65;margin-bottom:2.5rem;
+    }
+    /* Stats hero */
+    .hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;}
+    .hero-stat{display:flex;flex-direction:column;}
+    .hero-stat-num{
+      font-family:'EB Garamond',serif;
+      font-size:2.2rem;font-weight:700;
+      color:var(--qc-light);line-height:1;
+    }
+    .hero-stat-label{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+      color:rgba(255,255,255,.3);margin-top:.2rem;
+    }
+    /* Justification subvention */
+    .subvention-band{
+      background:rgba(46,91,140,.15);
+      border:1px solid rgba(46,91,140,.25);
+      border-left:3px solid var(--qc-light);
+      padding:.8rem 1.4rem;
+      display:flex;align-items:center;gap:1rem;
+      margin-top:2.5rem;max-width:700px;
+    }
+    .subvention-band p{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.68rem;color:rgba(255,255,255,.5);line-height:1.5;
+    }
+    .subvention-band strong{color:var(--qc-light);}
+
+    /* ── Navigation secondaire Québec ── */
+    .qc-subnav{
+      background:var(--surface);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:96px;z-index:50;
+    }
+    .qc-subnav-inner{
+      max-width:1280px;margin:0 auto;
+      padding:0 2rem;
+      display:flex;gap:0;overflow-x:auto;
+    }
+    .qc-subnav-inner::-webkit-scrollbar{height:2px;}
+    .qc-tab{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--ink-faint);
+      padding:.8rem 1.2rem;
+      border-bottom:2px solid transparent;
+      white-space:nowrap;transition:color .15s,border-color .15s;
+      cursor:pointer;
+    }
+    .qc-tab:hover{color:var(--qc);}
+    .qc-tab.active{color:var(--qc);border-bottom-color:var(--qc);}
+
+    /* ── Grille principale Québec ── */
+    .qc-body{max-width:1280px;margin:0 auto;padding:3rem 2rem;}
+
+    /* Histoire littéraire — frise chronologique */
+    .qc-section-titre{
+      font-family:'EB Garamond',serif;
+      font-size:1.8rem;font-weight:700;
+      color:var(--cream);margin-bottom:.3rem;
+    }
+    .qc-section-desc{
+      font-family:'EB Garamond',serif;
+      font-size:1rem;font-style:italic;
+      color:var(--ink-dim);margin-bottom:2rem;
+    }
+    .histoire-frise{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:1px;background:var(--border);
+      border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .frise-periode{
+      background:var(--bg);
+      padding:1.4rem 1.2rem;
+      cursor:pointer;transition:background .15s;
+      position:relative;
+    }
+    .frise-periode:hover{background:var(--surface);}
+    .frise-periode::before{
+      content:'';
+      position:absolute;top:0;left:0;right:0;
+      height:3px;background:var(--qc);
+      opacity:0;transition:opacity .15s;
+    }
+    .frise-periode:hover::before{opacity:1;}
+    .frise-annees{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--qc);margin-bottom:.4rem;
+    }
+    .frise-titre{
+      font-family:'EB Garamond',serif;
+      font-size:.98rem;font-weight:600;
+      line-height:1.25;color:var(--cream);
+      margin-bottom:.5rem;
+    }
+    .frise-desc{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.65rem;line-height:1.5;
+      color:var(--ink-dim);
+    }
+    .frise-auteurs-cles{
+      margin-top:.8rem;
+      font-family:'Fira Sans',sans-serif;
+      font-size:.58rem;color:var(--ink-faint);
+      border-top:1px solid var(--border);
+      padding-top:.6rem;
+    }
+    .frise-auteurs-cles span{color:var(--qc-light);}
+
+    /* ── Répertoire auteurs ── */
+    .repertoire-header{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;
+    }
+    .repertoire-filtres{
+      display:flex;gap:.5rem;flex-wrap:wrap;
+    }
+    .filtre-btn{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
+      padding:.3rem .8rem;
+      border:1px solid var(--border);
+      color:var(--ink-faint);background:transparent;
+      cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+    }
+    .filtre-btn:hover,.filtre-btn.active{
+      border-color:var(--qc);color:var(--qc);
+      background:var(--qc-pale);
+    }
+    .auteurs-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:1px;background:var(--border);
+      border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .auteur-card{
+      background:var(--bg);
+      padding:1.3rem;
+      display:flex;flex-direction:column;
+      transition:background .15s;cursor:pointer;
+    }
+    .auteur-card:hover{background:var(--surface);}
+    .auteur-card:hover .auteur-nom{color:var(--qc);}
+    .auteur-avatar{
+      width:52px;height:52px;border-radius:50%;
+      background:var(--surface);
+      border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:.8rem;flex-shrink:0;
+    }
+    .auteur-initials{
+      font-family:'EB Garamond',serif;
+      font-size:1.1rem;font-weight:600;color:var(--qc);
+    }
+    .auteur-nom{
+      font-family:'EB Garamond',serif;
+      font-size:1.05rem;font-weight:600;
+      color:var(--cream);transition:color .12s;margin-bottom:.2rem;
+    }
+    .auteur-dates{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.58rem;color:var(--ink-faint);margin-bottom:.4rem;
+    }
+    .auteur-genres{
+      display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.5rem;
+    }
+    .genre-chip{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;
+      padding:.15rem .5rem;
+      border:1px solid var(--border);
+      color:var(--ink-faint);
+    }
+    .auteur-desc{
+      font-family:'EB Garamond',serif;
+      font-size:.88rem;font-style:italic;
+      line-height:1.55;color:var(--ink-dim);
+      flex:1;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .auteur-nb-livres{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.55rem;color:var(--qc);margin-top:.5rem;
+    }
+
+    /* ── Section Pont Québec-Amazigh ── */
+    .pont-section{
+      background:linear-gradient(135deg,var(--qc-pale),var(--bg));
+      border:1px solid rgba(46,91,140,.2);
+      border-left:3px solid var(--qc);
+      padding:2rem;margin-bottom:3rem;
+    }
+    [data-theme="dark"] .pont-section{
+      background:rgba(46,91,140,.08);
+    }
+    .pont-titre{
+      font-family:'EB Garamond',serif;
+      font-size:1.4rem;font-weight:700;
+      color:var(--cream);margin-bottom:.5rem;
+    }
+    .pont-desc{
+      font-family:'EB Garamond',serif;
+      font-size:1rem;font-style:italic;
+      color:var(--ink-dim);max-width:700px;
+      line-height:1.65;margin-bottom:1.5rem;
+    }
+    .pont-articles{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:1rem;
+    }
+    .pont-article{
+      background:var(--bg);
+      border:1px solid var(--border);
+      padding:1.1rem;
+      cursor:pointer;transition:border-color .15s;
+    }
+    .pont-article:hover{border-color:var(--qc);}
+    .pont-article-genre{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--qc);margin-bottom:.4rem;
+    }
+    .pont-article-titre{
+      font-family:'EB Garamond',serif;
+      font-size:.98rem;font-weight:600;
+      line-height:1.25;color:var(--cream);
+    }
+    .pont-article:hover .pont-article-titre{color:var(--qc);}
+    .pont-article-auteur{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.6rem;color:var(--ink-faint);margin-top:.4rem;
+    }
+
+    /* ── Revues littéraires ── */
+    .revues-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:1px;background:var(--border);border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .revue-card{
+      background:var(--bg);padding:1.4rem;
+      display:flex;gap:1rem;align-items:start;
+      transition:background .15s;cursor:pointer;
+    }
+    .revue-card:hover{background:var(--surface);}
+    .revue-spine{
+      width:10px;flex-shrink:0;
+      align-self:stretch;
+      background:var(--qc);opacity:.4;
+    }
+    .revue-info{}
+    .revue-nom{
+      font-family:'EB Garamond',serif;
+      font-size:1.08rem;font-weight:700;
+      color:var(--cream);margin-bottom:.2rem;
+    }
+    .revue-card:hover .revue-nom{color:var(--qc);}
+    .revue-fondee{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--qc);margin-bottom:.4rem;
+    }
+    .revue-desc{
+      font-family:'EB Garamond',serif;
+      font-size:.88rem;font-style:italic;
+      line-height:1.55;color:var(--ink-dim);
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .revue-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;}
+    .rtag{font-family:'Fira Sans',sans-serif;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .45rem;background:var(--qc-pale);color:var(--qc);border:1px solid rgba(46,91,140,.2);}
+    [data-theme="dark"] .rtag{background:rgba(46,91,140,.15);color:var(--qc-light);}
+
+    /* ── Prix littéraires ── */
+    .prix-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:1px;background:var(--border);border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .prix-card{
+      background:var(--bg);padding:1.3rem;
+      transition:background .15s;cursor:pointer;
+    }
+    .prix-card:hover{background:var(--surface);}
+    .prix-annee{
+      font-family:'EB Garamond',serif;
+      font-size:2.5rem;font-weight:700;
+      color:var(--qc);opacity:.15;line-height:1;
+      margin-bottom:-.4rem;
+    }
+    .prix-nom{
+      font-family:'EB Garamond',serif;
+      font-size:1.05rem;font-weight:700;
+      color:var(--cream);margin-bottom:.2rem;
+    }
+    .prix-card:hover .prix-nom{color:var(--qc);}
+    .prix-desc{font-family:'Fira Sans',sans-serif;font-size:.65rem;color:var(--ink-faint);line-height:1.45;margin-bottom:.5rem;}
+    .prix-laureat{font-family:'EB Garamond',serif;font-size:.9rem;font-style:italic;color:var(--ink-dim);}
+    .prix-laureat strong{color:var(--cream);}
+
+    /* ══════════════════════════════════════
+       SECTION AFRIQUE DU NORD
+    ══════════════════════════════════════ */
+
+    /* Hero AFN */
+    .afn-hero{
+      background:linear-gradient(135deg,#2A0E06 0%,#1A0A04 60%,#110C08 100%);
+      position:relative;overflow:hidden;
+    }
+    .afn-hero::before{
+      content:'';position:absolute;inset:0;
+      background:
+        repeating-linear-gradient(30deg,transparent,transparent 30px,rgba(122,59,30,.06) 30px,rgba(122,59,30,.06) 31px),
+        repeating-linear-gradient(150deg,transparent,transparent 30px,rgba(122,59,30,.04) 30px,rgba(122,59,30,.04) 31px);
+    }
+    /* Motif zellige */
+    .afn-hero::after{
+      content:'◆';
+      position:absolute;right:6%;top:50%;transform:translateY(-50%);
+      font-size:18rem;color:rgba(176,90,53,.05);line-height:1;
+    }
+    .afn-hero-inner{max-width:1280px;margin:0 auto;padding:5rem 2rem 4rem;position:relative;}
+    .afn-badge{
+      display:inline-flex;align-items:center;gap:.6rem;
+      font-family:'Fira Sans',sans-serif;
+      font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
+      color:var(--afn-light);border:1px solid rgba(176,90,53,.4);
+      padding:.3rem 1rem;margin-bottom:1.8rem;
+    }
+    .afn-badge::before{content:'';width:16px;height:1px;background:var(--afn-light);}
+    .afn-titre{
+      font-family:'EB Garamond',serif;
+      font-size:clamp(2.5rem,5vw,5rem);
+      font-weight:800;line-height:.95;
+      color:#fff;margin-bottom:.8rem;
+      letter-spacing:-.02em;
+    }
+    .afn-titre em{color:var(--afn-light);font-style:normal;}
+    .afn-sous-titre{
+      font-family:'EB Garamond',serif;
+      font-size:1.2rem;font-style:italic;
+      color:rgba(255,255,255,.45);max-width:650px;
+      line-height:1.65;margin-bottom:2.5rem;
+    }
+
+    /* Langues banner */
+    .afn-langues{
+      display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;
+    }
+    .langue-pill{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+      padding:.3rem .9rem;
+      border:1px solid rgba(176,90,53,.3);
+      color:rgba(255,255,255,.4);
+      transition:border-color .15s,color .15s;
+      cursor:pointer;
+    }
+    .langue-pill:hover,.langue-pill.active{
+      border-color:var(--afn-light);color:rgba(255,255,255,.9);
+    }
+    .langue-pill.tam{border-color:rgba(200,160,82,.4);color:rgba(200,160,82,.7);}
+    .langue-pill.tam:hover,.langue-pill.tam.active{border-color:var(--tam);color:#C8A052;}
+
+    /* ── Navigation pays ── */
+    .pays-nav{
+      background:var(--surface);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:96px;z-index:50;
+    }
+    .pays-nav-inner{
+      max-width:1280px;margin:0 auto;
+      padding:0 2rem;
+      display:flex;gap:0;overflow-x:auto;
+    }
+    .pays-nav-inner::-webkit-scrollbar{height:2px;}
+    .pays-tab{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--ink-faint);
+      padding:.8rem 1.2rem;
+      border-bottom:2px solid transparent;
+      white-space:nowrap;transition:color .15s,border-color .15s;
+      cursor:pointer;display:flex;align-items:center;gap:.4rem;
+    }
+    .pays-tab:hover{color:var(--afn);}
+    .pays-tab.active{color:var(--afn);border-bottom-color:var(--afn);}
+    .pays-flag{font-size:.85rem;line-height:1;}
+
+    /* ── Corps AFN ── */
+    .afn-body{max-width:1280px;margin:0 auto;padding:3rem 2rem;}
+
+    /* Panorama Maghreb */
+    .panorama-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:1px;background:var(--border);border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .pays-card{
+      background:var(--bg);
+      padding:0;
+      cursor:pointer;transition:background .15s;
+      display:flex;flex-direction:column;
+      overflow:hidden;
+    }
+    .pays-card:hover{background:var(--surface);}
+    .pays-card-header{
+      padding:1.6rem 1.6rem 1.2rem;
+      border-bottom:1px solid var(--border);
+      position:relative;
+    }
+    .pays-card-header::before{
+      content:'';
+      position:absolute;top:0;left:0;right:0;height:3px;
+      background:var(--afn);
+    }
+    .pays-nom{
+      font-family:'EB Garamond',serif;
+      font-size:1.4rem;font-weight:700;
+      color:var(--cream);margin-bottom:.2rem;
+    }
+    .pays-card:hover .pays-nom{color:var(--afn-light);}
+    .pays-langues{
+      display:flex;flex-wrap:wrap;gap:.3rem;
+    }
+    .pl{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;
+      padding:.15rem .5rem;
+      color:var(--afn-light);
+      background:rgba(122,59,30,.08);
+      border:1px solid rgba(122,59,30,.2);
+    }
+    .pl.tam{color:var(--tam);background:rgba(139,105,20,.08);border-color:rgba(139,105,20,.2);}
+    .pays-card-body{padding:1.2rem 1.6rem;flex:1;}
+    .pays-stats{
+      display:flex;gap:1.5rem;margin-bottom:1rem;
+    }
+    .pays-stat{display:flex;flex-direction:column;}
+    .pays-stat-num{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--afn-light);line-height:1;}
+    .pays-stat-label{font-family:'Fira Sans',sans-serif;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.1rem;}
+    .pays-auteurs-vedettes{
+      font-family:'EB Garamond',serif;
+      font-size:.9rem;font-style:italic;
+      color:var(--ink-dim);line-height:1.55;
+    }
+    .pays-auteurs-vedettes strong{color:var(--cream);font-style:normal;}
+    .pays-card-footer{
+      padding:.8rem 1.6rem;
+      border-top:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .voir-pays{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--afn-light);
+      display:flex;align-items:center;gap:.3rem;
+      transition:gap .12s;
+    }
+    .voir-pays:hover{gap:.6rem;}
+    .voir-pays::after{content:'→';}
+
+    /* ── Auteurs AFN ── */
+    .afn-auteurs-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+      gap:1px;background:var(--border);border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .afn-auteur-card{
+      background:var(--bg);padding:1.2rem;
+      transition:background .15s;cursor:pointer;
+    }
+    .afn-auteur-card:hover{background:var(--surface);}
+    .afn-auteur-card:hover .afn-auteur-nom{color:var(--afn-light);}
+    .afn-av{
+      width:46px;height:46px;border-radius:50%;
+      background:linear-gradient(135deg,var(--afn),var(--afn-light));
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:.7rem;
+    }
+    .afn-av span{font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:#fff;}
+    .afn-auteur-nom{
+      font-family:'EB Garamond',serif;
+      font-size:1rem;font-weight:600;color:var(--cream);
+      margin-bottom:.15rem;line-height:1.2;
+      transition:color .12s;
+    }
+    .afn-auteur-meta{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.56rem;color:var(--ink-faint);margin-bottom:.4rem;
+    }
+    .afn-auteur-langues{display:flex;flex-wrap:wrap;gap:.25rem;margin-bottom:.4rem;}
+    .al{font-family:'Fira Sans',sans-serif;font-size:.48rem;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .4rem;border:1px solid var(--border);color:var(--ink-faint);}
+    .al.fr{color:var(--qc);}
+    .al.ar{color:var(--afn-light);}
+    .al.ber{color:var(--tam);}
+    .afn-auteur-desc{
+      font-family:'EB Garamond',serif;
+      font-size:.85rem;font-style:italic;
+      line-height:1.5;color:var(--ink-dim);
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+
+    /* ── Périodes histoire Maghreb ── */
+    .histoire-afn{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:1px;background:var(--border);border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .afn-periode{
+      background:var(--bg);padding:1.4rem;
+      cursor:pointer;transition:background .15s;
+      border-top:3px solid transparent;
+    }
+    .afn-periode:hover{background:var(--surface);border-top-color:var(--afn);}
+    .periode-epoch{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--afn-light);margin-bottom:.4rem;
+    }
+    .periode-titre{
+      font-family:'EB Garamond',serif;
+      font-size:1rem;font-weight:700;
+      color:var(--cream);margin-bottom:.4rem;line-height:1.2;
+    }
+    .afn-periode:hover .periode-titre{color:var(--afn-light);}
+    .periode-desc{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.63rem;line-height:1.5;color:var(--ink-dim);
+      margin-bottom:.6rem;
+    }
+    .periode-noms{
+      font-family:'EB Garamond',serif;
+      font-size:.82rem;font-style:italic;
+      color:var(--ink-faint);border-top:1px solid var(--border);
+      padding-top:.5rem;
+    }
+
+    /* ── Revues AFN ── */
+    .revues-afn-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:1px;background:var(--border);border:1px solid var(--border);
+      margin-bottom:3rem;
+    }
+    .revue-afn-card{
+      background:var(--bg);padding:1.3rem;
+      transition:background .15s;cursor:pointer;
+    }
+    .revue-afn-card:hover{background:var(--surface);}
+    .revue-afn-pays{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--afn-light);margin-bottom:.4rem;
+      display:flex;align-items:center;gap:.4rem;
+    }
+    .revue-afn-nom{
+      font-family:'EB Garamond',serif;
+      font-size:1.08rem;font-weight:700;
+      color:var(--cream);margin-bottom:.2rem;line-height:1.2;
+    }
+    .revue-afn-card:hover .revue-afn-nom{color:var(--afn-light);}
+    .revue-afn-langue{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.54rem;color:var(--tam);margin-bottom:.4rem;
+    }
+    .revue-afn-desc{
+      font-family:'EB Garamond',serif;
+      font-size:.88rem;font-style:italic;
+      line-height:1.55;color:var(--ink-dim);
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+
+    /* ── Section transversale diaspora ── */
+    .diaspora-banner{
+      background:linear-gradient(135deg,#0D1B2A,#2A0E06);
+      border:1px solid rgba(255,255,255,.06);
+      padding:3rem 2.5rem;
+      margin-bottom:3rem;
+      position:relative;overflow:hidden;
+      display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+    }
+    .diaspora-banner::before{
+      content:'';position:absolute;inset:0;
+      background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,.015) 20px,rgba(255,255,255,.015) 21px);
+    }
+    .diaspora-content{position:relative;}
+    .diaspora-label{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--flame);margin-bottom:.8rem;
+    }
+    .diaspora-titre{
+      font-family:'EB Garamond',serif;
+      font-size:1.8rem;font-weight:700;
+      color:#fff;line-height:1.1;margin-bottom:.6rem;
+    }
+    .diaspora-desc{
+      font-family:'EB Garamond',serif;
+      font-size:1rem;font-style:italic;
+      color:rgba(255,255,255,.45);line-height:1.65;
+    }
+    .diaspora-pays-list{
+      display:flex;flex-direction:column;gap:.5rem;
+      position:relative;
+    }
+    .diaspora-item{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+      padding:.8rem 1.1rem;
+      display:flex;align-items:center;gap:1rem;
+      cursor:pointer;transition:background .15s;
+    }
+    .diaspora-item:hover{background:rgba(255,255,255,.08);}
+    .di-pays{font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);width:80px;flex-shrink:0;}
+    .di-titre{font-family:'EB Garamond',serif;font-size:.95rem;color:rgba(255,255,255,.65);flex:1;}
+    .diaspora-item:hover .di-titre{color:#fff;}
+    .di-auteur{font-family:'Fira Sans',sans-serif;font-size:.56rem;color:rgba(255,255,255,.25);flex-shrink:0;}
+
+    /* ── Composants partagés ── */
+    .section-sep{
+      display:flex;align-items:center;gap:1rem;
+      margin:0 0 1.6rem;
+    }
+    .section-sep h2{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--flame);white-space:nowrap;
+    }
+    .section-sep::after{content:'';flex:1;height:1px;background:var(--border);}
+    .voir-tout-link{
+      font-family:'Fira Sans',sans-serif;
+      font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--ember);border-bottom:1px solid var(--ember);
+      padding-bottom:.1rem;transition:color .15s;
+      display:inline-flex;align-items:center;gap:.3rem;
+      white-space:nowrap;
+    }
+    .voir-tout-link:hover{color:var(--flame);border-color:var(--flame);}
+    .voir-tout-link::after{content:'→';}
+    .section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.6rem;}
+
+    @media(max-width:1024px){
+      .histoire-frise{grid-template-columns:repeat(3,1fr);}
+      .panorama-grid{grid-template-columns:1fr 1fr;}
+      .histoire-afn{grid-template-columns:repeat(2,1fr);}
+      .diaspora-banner{grid-template-columns:1fr;}
+    }
+    @media(max-width:768px){
+      .histoire-frise{grid-template-columns:1fr 1fr;}
+      .panorama-grid{grid-template-columns:1fr;}
+      .auteurs-grid{grid-template-columns:1fr 1fr;}
+      .afn-auteurs-grid{grid-template-columns:1fr 1fr;}
+      .histoire-afn{grid-template-columns:1fr 1fr;}
+      .qc-hero::after,.afn-hero::after{display:none;}
+    }
+    @media(max-width:480px){
+      .histoire-frise{grid-template-columns:1fr;}
+      .auteurs-grid,.afn-auteurs-grid{grid-template-columns:1fr;}
+      .histoire-afn{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Kit nav ── -->
+<div class="kit-bar">
+  <div class="kit-top">
+    <a href="#" class="klogo">T<span>a</span>ngalt</a>
+    <div style="display:flex;align-items:center;gap:.8rem;">
+      <span style="font-family:'Fira Sans',sans-serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);">Sections spéciales</span>
+      <button class="kit-mode" id="modeBtn">☀︎ / ☾</button>
+    </div>
+  </div>
+  <div class="kit-tabs">
+    <div class="tabs-inner">
+      <button class="tab-btn active" onclick="showTpl('quebec',this)">🍁 Littérature québécoise</button>
+      <button class="tab-btn" onclick="showTpl('afrique',this)">🌍 Littérature d'Afrique du Nord</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+  QUÉBEC
+══════════════════════════════════════════════ -->
+<div id="tpl-quebec" class="tpl active">
+
+  <!-- Hero -->
+  <div class="qc-hero">
+    <div class="qc-hero-inner">
+      <div class="section-badge">Section québécoise</div>
+      <h1 class="qc-titre">Littérature<br><em>québécoise</em></h1>
+      <p class="qc-sous-titre">Du récit de la Nouvelle-France aux voix plurielles d'aujourd'hui — un répertoire vivant de la littérature d'ici, en dialogue avec la création amazighe.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">Périodes historiques</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">94+</span><span class="hero-stat-label">Auteurs répertoriés</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">280+</span><span class="hero-stat-label">Œuvres référencées</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">24</span><span class="hero-stat-label">Revues littéraires</span></div>
+      </div>
+      <div class="subvention-band">
+        <svg width="20" height="20" fill="none" stroke="rgba(74,125,181,.7)" stroke-width="1.5" viewBox="0 0 24 24" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>Cette section contribue à l'exigence de <strong>10 % de contenu québécois et canadien</strong> requise pour l'admissibilité aux programmes de subvention du Conseil des arts et des lettres du Québec (CALQ) et de la SODEC.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sous-navigation -->
+  <div class="qc-subnav">
+    <div class="qc-subnav-inner">
+      <div class="qc-tab active">Histoire littéraire</div>
+      <div class="qc-tab">Auteurs</div>
+      <div class="qc-tab">Livres & Recensions</div>
+      <div class="qc-tab">Revues & Magazines</div>
+      <div class="qc-tab">Prix littéraires</div>
+      <div class="qc-tab">Éditeurs</div>
+      <div class="qc-tab" style="color:var(--qc-light)">Pont QC ↔ Amazigh</div>
+    </div>
+  </div>
+
+  <div class="qc-body">
+
+    <!-- Histoire littéraire -->
+    <div class="section-header">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Histoire littéraire du Québec</h2></div>
+      <a href="/quebec/histoire" class="voir-tout-link">Histoire complète</a>
+    </div>
+    <p class="qc-section-desc">Six siècles de littérature — des récits de voyageurs aux romans de la diversité.</p>
+
+    <div class="histoire-frise">
+      <div class="frise-periode">
+        <div class="frise-annees">1534 – 1837</div>
+        <div class="frise-titre">Origines &<br>Nouvelle-France</div>
+        <div class="frise-desc">Récits de voyage, écrits missionnaires, premières chroniques. La littérature comme témoignage d'un territoire en formation.</div>
+        <div class="frise-auteurs-cles">Auteurs clés : <span>Cartier, Champlain, Lahontan</span></div>
+      </div>
+      <div class="frise-periode">
+        <div class="frise-annees">1837 – 1900</div>
+        <div class="frise-titre">Littérature<br>patriotique</div>
+        <div class="frise-desc">Post-rébellions des Patriotes. Naissance du roman québécois. La littérature comme résistance identitaire.</div>
+        <div class="frise-auteurs-cles">Auteurs clés : <span>Garneau, Chauveau, Gérin-Lajoie</span></div>
+      </div>
+      <div class="frise-periode">
+        <div class="frise-annees">1900 – 1945</div>
+        <div class="frise-titre">Littérature<br>du terroir</div>
+        <div class="frise-desc">Valorisation de la ruralité, de la famille et de la foi catholique. Un courant dominant qui provoque aussi ses premières contestations.</div>
+        <div class="frise-auteurs-cles">Auteurs clés : <span>Hémon, Guèvremont, Ringuet</span></div>
+      </div>
+      <div class="frise-periode">
+        <div class="frise-annees">1945 – 1960</div>
+        <div class="frise-titre">Modernité &<br>Refus Global</div>
+        <div class="frise-desc">Rupture avec la tradition. Le manifeste Refus global (1948) ouvre une ère nouvelle. Poésie libre, psychologie du personnage.</div>
+        <div class="frise-auteurs-cles">Auteurs clés : <span>Borduas, Grandbois, Roy</span></div>
+      </div>
+      <div class="frise-periode">
+        <div class="frise-annees">1960 – 1980</div>
+        <div class="frise-titre">Révolution<br>tranquille</div>
+        <div class="frise-desc">Explosion créatrice. Joual, théâtre engagé, féminisme littéraire. La littérature devient acte politique de libération nationale.</div>
+        <div class="frise-auteurs-cles">Auteurs clés : <span>Tremblay, Aquin, Godbout, Hébert</span></div>
+      </div>
+      <div class="frise-periode">
+        <div class="frise-annees">1980 – Aujourd'hui</div>
+        <div class="frise-titre">Littérature<br>plurielle</div>
+        <div class="frise-desc">Écriture migrante, diversité culturelle, littérature autochtone, voix féminines contemporaines. Un Québec en dialogue avec le monde.</div>
+        <div class="frise-auteurs-cles">Auteurs clés : <span>Laferrière, Mavrikakis, Audet, Ndiaye</span></div>
+      </div>
+    </div>
+
+    <!-- Auteurs -->
+    <div class="section-header">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Répertoire des auteurs</h2></div>
+      <a href="/quebec/auteurs" class="voir-tout-link">Tous les auteurs</a>
+    </div>
+
+    <div class="repertoire-filtres" style="margin-bottom:1.2rem;">
+      <button class="filtre-btn active">Tous</button>
+      <button class="filtre-btn">Roman</button>
+      <button class="filtre-btn">Poésie</button>
+      <button class="filtre-btn">Théâtre</button>
+      <button class="filtre-btn">Essai</button>
+      <button class="filtre-btn">Nouvelle</button>
+      <button class="filtre-btn" style="border-color:rgba(46,91,140,.3);color:var(--qc);">Écriture migrante</button>
+      <button class="filtre-btn" style="border-color:rgba(139,105,20,.3);color:var(--tam);">Origines amazighes</button>
+    </div>
+
+    <div class="auteurs-grid">
+
+      <div class="auteur-card">
+        <div class="auteur-avatar"><span class="auteur-initials">MA</span></div>
+        <div class="auteur-nom">Hubert Aquin</div>
+        <div class="auteur-dates">1929 – 1977</div>
+        <div class="auteur-genres"><span class="genre-chip">Roman</span><span class="genre-chip">Essai</span></div>
+        <div class="auteur-desc">Romancier, scénariste et militant indépendantiste. Figure centrale de la littérature québécoise moderne.</div>
+        <div class="auteur-nb-livres">12 œuvres · 3 recensions Tangalt</div>
+      </div>
+
+      <div class="auteur-card">
+        <div class="auteur-avatar"><span class="auteur-initials">MT</span></div>
+        <div class="auteur-nom">Michel Tremblay</div>
+        <div class="auteur-dates">Né en 1942</div>
+        <div class="auteur-genres"><span class="genre-chip">Théâtre</span><span class="genre-chip">Roman</span></div>
+        <div class="auteur-desc">Dramaturge et romancier. Pionnier de l'usage du joual en littérature. Les Belles-Sœurs (1968) bouleverse le théâtre québécois.</div>
+        <div class="auteur-nb-livres">38 œuvres · 5 recensions Tangalt</div>
+      </div>
+
+      <div class="auteur-card">
+        <div class="auteur-avatar"><span class="auteur-initials">DL</span></div>
+        <div class="auteur-nom">Dany Laferrière</div>
+        <div class="auteur-dates">Né en 1953</div>
+        <div class="auteur-genres"><span class="genre-chip">Roman</span><span class="genre-chip">Autobio.</span></div>
+        <div class="auteur-desc">Écrivain haïtien-québécois, membre de l'Académie française. Voix majeure de l'écriture migrante et de la condition diasporique.</div>
+        <div class="auteur-nb-livres">20 œuvres · 4 recensions Tangalt</div>
+      </div>
+
+      <div class="auteur-card">
+        <div class="auteur-avatar"><span class="auteur-initials" style="color:var(--flame);">AL</span></div>
+        <div class="auteur-nom">Akira Leff</div>
+        <div class="auteur-dates">Né en 1978 · Montréal</div>
+        <div class="auteur-genres"><span class="genre-chip">Roman</span><span class="genre-chip" style="color:var(--tam);border-color:rgba(139,105,20,.3);">Orig. amazighe</span></div>
+        <div class="auteur-desc">Auteur montréalais d'origine kabyle. Œuvres à la croisure du Québec pluriel et de la diaspora berbère.</div>
+        <div class="auteur-nb-livres">3 œuvres · 2 recensions Tangalt</div>
+      </div>
+
+      <div class="auteur-card">
+        <div class="auteur-avatar"><span class="auteur-initials">GR</span></div>
+        <div class="auteur-nom">Gabrielle Roy</div>
+        <div class="auteur-dates">1909 – 1983</div>
+        <div class="auteur-genres"><span class="genre-chip">Roman</span><span class="genre-chip">Nouvelle</span></div>
+        <div class="auteur-desc">Romancière franco-manitobaine, Prix Femina 1947. Bonheur d'occasion est le premier roman québécois récompensé sur la scène internationale.</div>
+        <div class="auteur-nb-livres">14 œuvres · 2 recensions Tangalt</div>
+      </div>
+
+      <div class="auteur-card">
+        <div class="auteur-avatar"><span class="auteur-initials">AH</span></div>
+        <div class="auteur-nom">Anne Hébert</div>
+        <div class="auteur-dates">1916 – 2000</div>
+        <div class="auteur-genres"><span class="genre-chip">Poésie</span><span class="genre-chip">Roman</span></div>
+        <div class="auteur-desc">Poète et romancière. Son œuvre explore les thèmes du désir, de la mort et de la libération féminine dans le Québec traditionnel.</div>
+        <div class="auteur-nb-livres">18 œuvres · 3 recensions Tangalt</div>
+      </div>
+
+    </div>
+
+    <!-- Revues littéraires -->
+    <div class="section-header">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Revues & Magazines littéraires</h2></div>
+      <a href="/quebec/revues" class="voir-tout-link">Répertoire complet</a>
+    </div>
+
+    <div class="revues-grid">
+      <div class="revue-card">
+        <div class="revue-spine"></div>
+        <div class="revue-info">
+          <div class="revue-nom">Liberté</div>
+          <div class="revue-fondee">Fondée en 1959</div>
+          <div class="revue-desc">Revue phare de la littérature et de la pensée critique québécoises. Publication trimestrielle engagée dans les débats intellectuels contemporains.</div>
+          <div class="revue-tags"><span class="rtag">Littérature</span><span class="rtag">Essai</span><span class="rtag">Arts</span></div>
+        </div>
+      </div>
+      <div class="revue-card">
+        <div class="revue-spine"></div>
+        <div class="revue-info">
+          <div class="revue-nom">Spirale</div>
+          <div class="revue-fondee">Fondée en 1979</div>
+          <div class="revue-desc">Arts et lettres. Magazine de critique culturelle couvrant la littérature, les arts visuels, le cinéma et la musique au Québec.</div>
+          <div class="revue-tags"><span class="rtag">Critique</span><span class="rtag">Arts</span></div>
+        </div>
+      </div>
+      <div class="revue-card">
+        <div class="revue-spine"></div>
+        <div class="revue-info">
+          <div class="revue-nom">Nuit blanche</div>
+          <div class="revue-fondee">Fondée en 1982</div>
+          <div class="revue-desc">Le magazine du livre québécois. Recensions, entretiens avec des auteurs et actualités de l'édition au Québec et dans la francophonie.</div>
+          <div class="revue-tags"><span class="rtag">Livre</span><span class="rtag">Entretiens</span></div>
+        </div>
+      </div>
+      <div class="revue-card">
+        <div class="revue-spine"></div>
+        <div class="revue-info">
+          <div class="revue-nom">Moebius</div>
+          <div class="revue-fondee">Fondée en 1977</div>
+          <div class="revue-desc">Revue de création littéraire. Nouvelles, poèmes, essais et textes hybrides. L'une des plus anciennes revues de création au Québec.</div>
+          <div class="revue-tags"><span class="rtag">Création</span><span class="rtag">Nouvelle</span><span class="rtag">Poésie</span></div>
+        </div>
+      </div>
+      <div class="revue-card">
+        <div class="revue-spine"></div>
+        <div class="revue-info">
+          <div class="revue-nom">Lettres québécoises</div>
+          <div class="revue-fondee">Fondée en 1976</div>
+          <div class="revue-desc">Panorama trimestriel de la production littéraire québécoise. Recensions exhaustives et dossiers thématiques.</div>
+          <div class="revue-tags"><span class="rtag">Recension</span><span class="rtag">Panorama</span></div>
+        </div>
+      </div>
+      <div class="revue-card">
+        <div class="revue-spine" style="background:var(--flame);"></div>
+        <div class="revue-info">
+          <div class="revue-nom" style="color:var(--flame);">Tangalt — Section QC</div>
+          <div class="revue-fondee" style="color:var(--flame);">Depuis 2024</div>
+          <div class="revue-desc">La présente section de Tangalt, consacrée à la littérature québécoise, en dialogue avec les littératures amazighes de la diaspora.</div>
+          <div class="revue-tags"><span class="rtag" style="color:var(--flame);border-color:rgba(255,117,24,.3);">Amazigh-QC</span><span class="rtag" style="color:var(--flame);border-color:rgba(255,117,24,.3);">Diaspora</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prix littéraires -->
+    <div class="section-header">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Prix littéraires québécois & canadiens</h2></div>
+      <a href="/quebec/prix" class="voir-tout-link">Tous les prix</a>
+    </div>
+    <div class="prix-grid">
+      <div class="prix-card">
+        <div class="prix-annee">1959</div>
+        <div class="prix-nom">Prix du Gouverneur général</div>
+        <div class="prix-desc">Le plus prestigieux prix littéraire canadien, décerné par le Conseil des arts du Canada dans six catégories.</div>
+        <div class="prix-laureat">Dernier lauréat QC : <strong>Kim Thúy</strong></div>
+      </div>
+      <div class="prix-card">
+        <div class="prix-annee">1961</div>
+        <div class="prix-nom">Prix Athanase-David</div>
+        <div class="prix-desc">Le plus ancien prix littéraire québécois. Récompense l'ensemble d'une œuvre de langue française d'un auteur québécois.</div>
+        <div class="prix-laureat">Dernier lauréat : <strong>Naïm Kattan</strong></div>
+      </div>
+      <div class="prix-card">
+        <div class="prix-annee">1985</div>
+        <div class="prix-nom">Grand Prix du livre de Montréal</div>
+        <div class="prix-desc">Décerné par la Ville de Montréal à l'auteur d'un ouvrage littéraire publié dans l'année et dont l'auteur réside à Montréal.</div>
+        <div class="prix-laureat">Dernier lauréat : <strong>Éric Dupont</strong></div>
+      </div>
+      <div class="prix-card">
+        <div class="prix-annee">2000</div>
+        <div class="prix-nom">Prix des libraires du Québec</div>
+        <div class="prix-desc">Décerné par les libraires membres du Regroupement des libraires du Québec. Roman québécois et roman hors Québec.</div>
+        <div class="prix-laureat">Dernier lauréat : <strong>Stéphane Larue</strong></div>
+      </div>
+    </div>
+
+    <!-- Pont Québec ↔ Amazigh -->
+    <div class="section-sep"><h2>Pont Québec ↔ Amazigh</h2></div>
+    <div class="pont-section">
+      <h3 class="pont-titre">L'angle unique de Tangalt : là où deux littératures se rencontrent</h3>
+      <p class="pont-desc">Montréal abrite l'une des plus importantes communautés amazighes en Amérique du Nord. Des écrivains d'origine kabyle, rifaine ou chleuh écrivent en français québécois. Des thèmes se croisent : l'exil, la langue menacée, la mémoire collective, la diaspora. Tangalt est le lieu de cette rencontre.</p>
+      <div class="pont-articles">
+        <div class="pont-article">
+          <div class="pont-article-genre">Portrait croisé</div>
+          <div class="pont-article-titre">Écrire Montréal en kabyle : voix de la diaspora amazighe au Québec</div>
+          <div class="pont-article-auteur">Nacer Mouterfi · mars 2025</div>
+        </div>
+        <div class="pont-article">
+          <div class="pont-article-genre">Étude comparée</div>
+          <div class="pont-article-titre">Dany Laferrière et la littérature migrante — une lecture amazighe</div>
+          <div class="pont-article-auteur">Lynda Oualiken · avril 2025</div>
+        </div>
+        <div class="pont-article">
+          <div class="pont-article-genre">Traduction</div>
+          <div class="pont-article-titre">Trois poètes québécois traduits en taqbaylit — un exercice de passage</div>
+          <div class="pont-article-auteur">Arezki Melloul · mai 2025</div>
+        </div>
+        <div class="pont-article">
+          <div class="pont-article-genre">Reportage</div>
+          <div class="pont-article-titre">Salon du livre de Montréal : la littérature amazighe fait son entrée</div>
+          <div class="pont-article-auteur">Karim Djebbour · nov. 2024</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /quebec -->
+
+
+<!-- ══════════════════════════════════════════════
+  AFRIQUE DU NORD
+══════════════════════════════════════════════ -->
+<div id="tpl-afrique" class="tpl">
+
+  <!-- Hero -->
+  <div class="afn-hero">
+    <div class="afn-hero-inner">
+      <div class="afn-badge">Littératures du Maghreb & d'Afrique du Nord</div>
+      <h1 class="afn-titre">Littératures<br><em>d'Afrique du Nord</em></h1>
+      <p class="afn-sous-titre">Algérie, Maroc, Tunisie, Libye, Mauritanie — six pays, une mosaïque de langues et de voix qui traversent les siècles et les frontières.</p>
+      <div class="afn-langues">
+        <div class="langue-pill active">Toutes les langues</div>
+        <div class="langue-pill ar">Arabe</div>
+        <div class="langue-pill fr">Français</div>
+        <div class="langue-pill tam">Tamazight · <span class="tam" style="font-size:.9em;">Taqbaylit · Tarifit · Tachelhit</span></div>
+        <div class="langue-pill">Darija</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--afn-light);">6</span><span class="hero-stat-label">Pays couverts</span></div>
+        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--afn-light);">4</span><span class="hero-stat-label">Langues d'expression</span></div>
+        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--afn-light);">180+</span><span class="hero-stat-label">Auteurs répertoriés</span></div>
+        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--afn-light);">40+</span><span class="hero-stat-label">Revues référencées</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation pays -->
+  <div class="pays-nav">
+    <div class="pays-nav-inner">
+      <div class="pays-tab active"><span class="pays-flag">🌍</span> Vue d'ensemble</div>
+      <div class="pays-tab"><span class="pays-flag">🇩🇿</span> Algérie</div>
+      <div class="pays-tab"><span class="pays-flag">🇲🇦</span> Maroc</div>
+      <div class="pays-tab"><span class="pays-flag">🇹🇳</span> Tunisie</div>
+      <div class="pays-tab"><span class="pays-flag">🇱🇾</span> Libye</div>
+      <div class="pays-tab"><span class="pays-flag">🇲🇷</span> Mauritanie</div>
+      <div class="pays-tab"><span class="pays-flag">🌐</span> Diaspora</div>
+    </div>
+  </div>
+
+  <div class="afn-body">
+
+    <!-- Panorama pays -->
+    <div class="section-header">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Panorama par pays</h2></div>
+      <a href="/afrique-du-nord" class="voir-tout-link" style="color:var(--afn-light);border-color:var(--afn-light);">Vue complète</a>
+    </div>
+
+    <div class="panorama-grid">
+
+      <div class="pays-card">
+        <div class="pays-card-header">
+          <div class="pays-nom">🇩🇿 Algérie</div>
+          <div class="pays-langues">
+            <span class="pl ar">Arabe</span>
+            <span class="pl fr">Français</span>
+            <span class="pl tam">Amazigh · Taqbaylit</span>
+          </div>
+        </div>
+        <div class="pays-card-body">
+          <div class="pays-stats">
+            <div class="pays-stat"><span class="pays-stat-num">68</span><span class="pays-stat-label">Auteurs</span></div>
+            <div class="pays-stat"><span class="pays-stat-num">12</span><span class="pays-stat-label">Revues</span></div>
+            <div class="pays-stat"><span class="pays-stat-num">340+</span><span class="pays-stat-label">Œuvres</span></div>
+          </div>
+          <div class="pays-auteurs-vedettes">Auteurs phares : <strong>Kateb Yacine</strong>, <strong>Mouloud Mammeri</strong>, <strong>Assia Djebar</strong>, <strong>Boualem Sansal</strong>, <strong>Kamel Daoud</strong></div>
+        </div>
+        <div class="pays-card-footer">
+          <div style="font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);">Langue amazighe incluse</div>
+          <a href="/afrique-du-nord/algerie" class="voir-pays">Explorer</a>
+        </div>
+      </div>
+
+      <div class="pays-card">
+        <div class="pays-card-header">
+          <div class="pays-nom">🇲🇦 Maroc</div>
+          <div class="pays-langues">
+            <span class="pl ar">Arabe</span>
+            <span class="pl fr">Français</span>
+            <span class="pl tam">Tachelhit · Tarifit · Tamazight</span>
+          </div>
+        </div>
+        <div class="pays-card-body">
+          <div class="pays-stats">
+            <div class="pays-stat"><span class="pays-stat-num">54</span><span class="pays-stat-label">Auteurs</span></div>
+            <div class="pays-stat"><span class="pays-stat-num">9</span><span class="pays-stat-label">Revues</span></div>
+            <div class="pays-stat"><span class="pays-stat-num">280+</span><span class="pays-stat-label">Œuvres</span></div>
+          </div>
+          <div class="pays-auteurs-vedettes">Auteurs phares : <strong>Mohamed Choukri</strong>, <strong>Tahar Ben Jelloun</strong>, <strong>Abdellatif Laâbi</strong>, <strong>Fouad Laroui</strong></div>
+        </div>
+        <div class="pays-card-footer">
+          <div style="font-family:'Fira Sans',sans-serif;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);">3 variantes amazighes</div>
+          <a href="/afrique-du-nord/maroc" class="voir-pays">Explorer</a>
+        </div>
+      </div>
+
+      <div class="pays-card">
+        <div class="pays-card-header">
+          <div class="pays-nom">🇹🇳 Tunisie</div>
+          <div class="pays-langues">
+            <span class="pl ar">Arabe</span>
+            <span class="pl fr">Français</span>
+          </div>
+        </div>
+        <div class="pays-card-body">
+          <div class="pays-stats">
+            <div class="pays-stat"><span class="pays-stat-num">38</span><span class="pays-stat-label">Auteurs</span></div>
+            <div class="pays-stat"><span class="pays-stat-num">7</span><span class="pays-stat-label">Revues</span></div>
+            <div class="pays-stat"><span class="pays-stat-num">190+</span><span class="pays-stat-label">Œuvres</span></div>
+          </div>
+          <div class="pays-auteurs-vedettes">Auteurs phares : <strong>Albert Memmi</strong>, <strong>Abdelwahab Meddeb</strong>, <strong>Hélé Béji</strong>, <strong>Azza Filali</strong></div>
+        </div>
+        <div class="pays-card-footer">
+          <a href="/afrique-du-nord/tunisie" class="voir-pays">Explorer</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Histoire littéraire Maghreb -->
+    <div class="section-header" style="margin-top:1rem;">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Histoire littéraire — Panorama maghrébin</h2></div>
+      <a href="/afrique-du-nord/histoire" class="voir-tout-link" style="color:var(--afn-light);border-color:var(--afn-light);">Histoire complète</a>
+    </div>
+
+    <div class="histoire-afn">
+      <div class="afn-periode">
+        <div class="periode-epoch">Antiquité – VII<sup>e</sup> s.</div>
+        <div class="periode-titre">Origines berbères & latines</div>
+        <div class="periode-desc">De Apulée à Augustin d'Hippone — l'Afrique du Nord latine. La littérature orale amazighe : <span class="tam">taqbaylit</span>, contes, proverbes, izlan.</div>
+        <div class="periode-noms">Apulée · Augustin · Ibn Khaldoun</div>
+      </div>
+      <div class="afn-periode">
+        <div class="periode-epoch">VII<sup>e</sup> s. – XIX<sup>e</sup> s.</div>
+        <div class="periode-titre">Période arabo-islamique</div>
+        <div class="periode-desc">Essor de la poésie arabe classique, des chroniques et de la philosophie islamique au Maghreb. Coexistence avec l'oral amazigh.</div>
+        <div class="periode-noms">Ibn Khaldoun · Al-Maqqari</div>
+      </div>
+      <div class="afn-periode">
+        <div class="periode-epoch">1830 – 1962</div>
+        <div class="periode-titre">Période coloniale</div>
+        <div class="periode-desc">Naissance de la littérature maghrébine de langue française. Double héritage, résistance et quête identitaire. Premiers romans fondateurs.</div>
+        <div class="periode-noms">Feraoun · Mammeri · Kateb · Memmi</div>
+      </div>
+      <div class="afn-periode">
+        <div class="periode-epoch">1962 – Aujourd'hui</div>
+        <div class="periode-titre">Littératures indépendantes & plurielles</div>
+        <div class="periode-desc">Explosion créatrice post-indépendances. Multilinguisme assumé. Littératures de l'exil, renaissance amazighe écrite, voix féminines.</div>
+        <div class="periode-noms">Djebar · Daoud · Ben Jelloun · Laâbi</div>
+      </div>
+    </div>
+
+    <!-- Auteurs AFN vedettes -->
+    <div class="section-header">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Auteurs en vedette</h2></div>
+      <a href="/afrique-du-nord/auteurs" class="voir-tout-link" style="color:var(--afn-light);border-color:var(--afn-light);">Répertoire complet</a>
+    </div>
+
+    <div class="afn-auteurs-grid">
+      <div class="afn-auteur-card">
+        <div class="afn-av"><span>KY</span></div>
+        <div class="afn-auteur-nom">Kateb Yacine</div>
+        <div class="afn-auteur-meta">🇩🇿 Algérie · 1929 – 1989</div>
+        <div class="afn-auteur-langues"><span class="al fr">Français</span><span class="al ar">Arabe</span></div>
+        <div class="afn-auteur-desc">Romancier et dramaturge. Nedjma (1956) est considéré comme le roman fondateur de la littérature algérienne moderne.</div>
+      </div>
+      <div class="afn-auteur-card">
+        <div class="afn-av"><span>MM</span></div>
+        <div class="afn-auteur-nom">Mouloud Mammeri</div>
+        <div class="afn-auteur-meta">🇩🇿 Algérie · 1917 – 1989</div>
+        <div class="afn-auteur-langues"><span class="al fr">Français</span><span class="al ber">Amazigh</span></div>
+        <div class="afn-auteur-desc">Romancier, anthropologue et militant amazigh. Père de la renaissance de la littérature écrite en taqbaylit. Fondateur du CRAPE.</div>
+      </div>
+      <div class="afn-auteur-card">
+        <div class="afn-av"><span>AD</span></div>
+        <div class="afn-auteur-nom">Assia Djebar</div>
+        <div class="afn-auteur-meta">🇩🇿 Algérie · 1936 – 2015</div>
+        <div class="afn-auteur-langues"><span class="al fr">Français</span><span class="al ar">Arabe</span></div>
+        <div class="afn-auteur-desc">Romancière, cinéaste. Première femme maghrébine à l'Académie française. Œuvre magistrale sur les femmes algériennes et la mémoire coloniale.</div>
+      </div>
+      <div class="afn-auteur-card">
+        <div class="afn-av"><span>TBJ</span></div>
+        <div class="afn-auteur-nom">Tahar Ben Jelloun</div>
+        <div class="afn-auteur-meta">🇲🇦 Maroc · Né en 1944</div>
+        <div class="afn-auteur-langues"><span class="al fr">Français</span><span class="al ar">Arabe</span></div>
+        <div class="afn-auteur-desc">Romancier et poète. Prix Goncourt 1987 pour La Nuit sacrée. Voix mondiale de la littérature marocaine de langue française.</div>
+      </div>
+      <div class="afn-auteur-card">
+        <div class="afn-av"><span>KD</span></div>
+        <div class="afn-auteur-nom">Kamel Daoud</div>
+        <div class="afn-auteur-meta">🇩🇿 Algérie · Né en 1970</div>
+        <div class="afn-auteur-langues"><span class="al fr">Français</span><span class="al ar">Arabe</span></div>
+        <div class="afn-auteur-desc">Journaliste et romancier. Meursault, contre-enquête (2014) réinterprète L'Étranger de Camus depuis la voix algérienne. Prix Goncourt du premier roman.</div>
+      </div>
+      <div class="afn-auteur-card">
+        <div class="afn-av" style="background:linear-gradient(135deg,var(--tam),#6B5000);"><span>IA</span></div>
+        <div class="afn-auteur-nom">Idir Amer</div>
+        <div class="afn-auteur-meta">🇩🇿 Kabylie · Contributeur Tangalt</div>
+        <div class="afn-auteur-langues"><span class="al ber">Taqbaylit</span><span class="al fr">Français</span></div>
+        <div class="afn-auteur-desc">Auteur kabyle, critique littéraire pour Tangalt. Spécialiste du roman kabyle contemporain. Collaborateur régulier depuis 2023.</div>
+      </div>
+    </div>
+
+    <!-- Revues AFN -->
+    <div class="section-header">
+      <div class="section-sep" style="flex:1;margin:0 1rem 0 0;"><h2>Revues littéraires de la région</h2></div>
+      <a href="/afrique-du-nord/revues" class="voir-tout-link" style="color:var(--afn-light);border-color:var(--afn-light);">Répertoire complet</a>
+    </div>
+
+    <div class="revues-afn-grid">
+      <div class="revue-afn-card">
+        <div class="revue-afn-pays">🇩🇿 Algérie</div>
+        <div class="revue-afn-nom">Révolution africaine</div>
+        <div class="revue-afn-langue">Français · 1962–1980</div>
+        <div class="revue-afn-desc">Revue culturelle et politique de l'Algérie post-indépendance. Document historique sur la naissance de la littérature nationale.</div>
+      </div>
+      <div class="revue-afn-card">
+        <div class="revue-afn-pays">🇩🇿 Algérie</div>
+        <div class="revue-afn-nom">Tangalt</div>
+        <div class="revue-afn-langue tam">Taqbaylit · Français · 2022–</div>
+        <div class="revue-afn-desc">Notre revue — dédiée à la littérature d'expression amazighe. Publication hebdomadaire fondée par Tahar Ould Amar.</div>
+      </div>
+      <div class="revue-afn-card">
+        <div class="revue-afn-pays">🇲🇦 Maroc</div>
+        <div class="revue-afn-nom">Souffles / Anfas</div>
+        <div class="revue-afn-langue">Français · Arabe · 1966–1972</div>
+        <div class="revue-afn-desc">Revue fondatrice de la modernité littéraire marocaine, dirigée par Abdellatif Laâbi. Bilingue et révolutionnaire.</div>
+      </div>
+      <div class="revue-afn-card">
+        <div class="revue-afn-pays">🇲🇦 Maroc</div>
+        <div class="revue-afn-nom">Asinag — IRCAM</div>
+        <div class="revue-afn-langue tam">Tamazight · 2008–</div>
+        <div class="revue-afn-desc">Revue scientifique de l'Institut Royal de la Culture Amazighe. Linguistique, littérature et arts amazighs au Maroc.</div>
+      </div>
+      <div class="revue-afn-card">
+        <div class="revue-afn-pays">🇹🇳 Tunisie</div>
+        <div class="revue-afn-nom">Peuples méditerranéens</div>
+        <div class="revue-afn-langue">Français · 1977–1999</div>
+        <div class="revue-afn-desc">Sciences sociales et littérature du pourtour méditerranéen. Précurseur des études postcoloniales dans la région.</div>
+      </div>
+      <div class="revue-afn-card">
+        <div class="revue-afn-pays">🌐 Diaspora</div>
+        <div class="revue-afn-nom">Études littéraires africaines</div>
+        <div class="revue-afn-langue">Français · 1996–</div>
+        <div class="revue-afn-desc">Publication annuelle de la SIELAF couvrant l'ensemble des littératures africaines francophones, incluant le Maghreb.</div>
+      </div>
+    </div>
+
+    <!-- Diaspora -->
+    <div class="section-sep" style="margin-bottom:1.6rem;"><h2>Littératures de la diaspora nord-africaine</h2></div>
+    <div class="diaspora-banner">
+      <div class="diaspora-content">
+        <div class="diaspora-label">Focus éditorial</div>
+        <h3 class="diaspora-titre">Écrire depuis l'exil —<br>voix maghrébines en diaspora</h3>
+        <p class="diaspora-desc">De Paris à Montréal, de Bruxelles à Amsterdam, les auteurs d'origine maghrébine construisent une littérature de l'entre-deux. Tangalt leur donne une place particulière, en dialogue constant avec les littératures du pays d'origine.</p>
+      </div>
+      <div class="diaspora-pays-list">
+        <div class="diaspora-item">
+          <span class="di-pays">🇫🇷 France</span>
+          <span class="di-titre">Littérature beure et post-migrante — de Azouz Begag à Faïza Guène</span>
+          <span class="di-auteur">Étude Tangalt</span>
+        </div>
+        <div class="diaspora-item">
+          <span class="di-pays">🇨🇦 Canada</span>
+          <span class="di-titre">La diaspora maghrébine à Montréal — auteurs et trajectoires littéraires</span>
+          <span class="di-auteur">N. Mouterfi</span>
+        </div>
+        <div class="diaspora-item">
+          <span class="di-pays">🇧🇪 Belgique</span>
+          <span class="di-titre">Voix belges d'origine marocaine — entre Bruxelles et Tanger</span>
+          <span class="di-auteur">Dossier Tangalt</span>
+        </div>
+        <div class="diaspora-item">
+          <span class="di-pays">🌐 Amazigh</span>
+          <span class="di-titre" style="color:rgba(200,160,82,.8);">La littérature <span class="tam">taqbaylit</span> en diaspora — de Béjaïa à Montréal</span>
+          <span class="di-auteur">I. Amer</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /afrique -->
+
+
+<script>
+  function showTpl(id, btn) {
+    document.querySelectorAll('.tpl').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tpl-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  // Mode
+  const root = document.documentElement;
+  document.getElementById('modeBtn').addEventListener('click', () => {
+    const t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    localStorage.setItem('tangalt-theme', t);
+  });
+  const saved = localStorage.getItem('tangalt-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  // Filtres auteurs
+  document.querySelectorAll('.filtre-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.repertoire-filtres').querySelectorAll('.filtre-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+  // Tabs subnav
+  document.querySelectorAll('.qc-tab, .pays-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      tab.closest('.qc-subnav-inner, .pays-nav-inner').querySelectorAll('.qc-tab, .pays-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
